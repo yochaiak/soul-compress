@@ -28,7 +28,7 @@ Use Python 3.11 or newer, Git and Cargo on a checkout of the intended
 version. Packaging may fetch the locked dependency sources.
 
 ```sh
-python3 -B tools/source_kit.py ../SOUL-Compress-0.1.0-SOURCE.tar.gz --ref HEAD
+python3.11 -B tools/source_kit.py ../SOUL-Compress-0.1.0-SOURCE.tar.gz --ref HEAD
 ```
 
 Check the archive SHA-256 against the qualification record, then extract it

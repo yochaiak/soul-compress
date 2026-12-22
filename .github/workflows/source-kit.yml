@@ -7,6 +7,8 @@ on:
     branches: [main]
 permissions:
   contents: read
+env:
+  CANDIDATE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
 jobs:
   package:
     runs-on: ubuntu-24.04
@@ -17,6 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ env.CANDIDATE_COMMIT }}
       - name: Build the same archive twice
         id: kit
         shell: bash
@@ -26,8 +29,8 @@ jobs:
           export RUSTUP_TOOLCHAIN=1.97.1
           kit_path="$RUNNER_TEMP/soul-compress-kit"
           mkdir "$kit_path"
-          python3 -B tools/source_kit.py "$kit_path/SOURCE.tar.gz" --ref "$GITHUB_SHA"
-          python3 -B tools/source_kit.py "$RUNNER_TEMP/SOURCE-repeat.tar.gz" --ref "$GITHUB_SHA"
+          python3 -B tools/source_kit.py "$kit_path/SOURCE.tar.gz" --ref "$CANDIDATE_COMMIT"
+          python3 -B tools/source_kit.py "$RUNNER_TEMP/SOURCE-repeat.tar.gz" --ref "$CANDIDATE_COMMIT"
           cmp "$kit_path/SOURCE.tar.gz" "$RUNNER_TEMP/SOURCE-repeat.tar.gz"
           cd "$kit_path"
           sha256sum SOURCE.tar.gz > SHA256SUMS
@@ -97,7 +100,7 @@ jobs:
                   packed.extractall(scratch, filter="data")
               source = scratch / "soul-compress"
               manifest = json.loads((source / "SOURCE-FILES.json").read_text(encoding="utf-8"))
-              if (source / ".git").exists() or manifest["git_commit"] != os.environ["GITHUB_SHA"]:
+              if (source / ".git").exists() or manifest["git_commit"] != os.environ["CANDIDATE_COMMIT"]:
                   raise RuntimeError("Receiver expected a Git-free archive from the qualification commit")
               print(f'Checking {manifest["git_commit"]} archive {digest}', flush=True)
               cargo_home = scratch / "cargo-home"

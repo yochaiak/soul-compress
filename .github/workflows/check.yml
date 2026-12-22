@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  CANDIDATE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
 jobs:
   receiver:
     strategy:
@@ -18,6 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ env.CANDIDATE_COMMIT }}
       - name: Install toolchain and fetch pinned dependencies
         shell: bash
         run: |
