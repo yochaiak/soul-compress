@@ -1,0 +1,39 @@
+name: Archive receivers
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receiver:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install toolchain and fetch pinned dependencies
+        shell: bash
+        run: |
+          rustup toolchain install --profile minimal --component rustfmt,clippy 1.97.1
+          rustup default 1.97.1
+          cargo fetch --locked
+      - name: Check and build offline
+        shell: bash
+        run: |
+          cargo fmt --all --check
+          cargo clippy --offline --locked --all-targets -- -D warnings
+          cargo test --offline --locked --all-targets
+          cargo build --offline --locked --release
+      - name: Verify Rust archives with an independent decoder
+        shell: bash
+        run: |
+          binary=target/release/soul-compress
+          if [[ "$RUNNER_OS" == Windows ]]; then binary="$binary.exe"; fi
+          python3 tests/independent_decoder.py self-test "$binary"
