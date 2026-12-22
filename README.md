@@ -31,7 +31,7 @@ python3 tools/compare.py target/release/soul-compress benchmarks/external-develo
 
 The comparison downloads the frozen development files, checks each source digest and byte-compares every restoration. It records archive bytes, tool options, warm end-to-end timings and the smallest tested conventional archive per file. Install gzip, LZ4, Zstandard, Brotli, xz and bzip2 for all baseline rows. The published manifest pins source revisions and links each upstream license. Inputs are fetched on demand.
 
-The first [macOS arm64 run](benchmarks/external-development-v1.macos-arm64.json) restored all five external files exactly. The literal path used 225,680 archive bytes for 225,546 input bytes. The sum of the smallest tested conventional archives per file was 42,940 bytes. These are small development files. The timing includes process startup and file I/O. Milestone scoring uses a separately frozen corpus.
+The first [macOS arm64 run](benchmarks/external-development-v1.macos-arm64.json) restored all five external files exactly. The literal path used 225,680 archive bytes for 225,546 input bytes. The sum of the smallest tested conventional archives per file was 42,940 bytes. These are small development files. The timing includes process startup and file I/O. Milestone scoring uses a separately frozen corpus. The [controlled development measurements](docs/performance-development.md) record warm timings and peak RSS on generated Scope and literal inputs.
 
 ## Research and delivery
 

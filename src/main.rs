@@ -76,6 +76,9 @@ fn print_stats(stats: Stats) {
 }
 
 fn input(path: &Path) -> io::Result<BufReader<File>> {
+    if !fs::metadata(path)?.is_file() {
+        return Err(invalid("input must be a regular file"));
+    }
     let file = File::open(path)?;
     if !file.metadata()?.is_file() {
         return Err(invalid("input must be a regular file"));

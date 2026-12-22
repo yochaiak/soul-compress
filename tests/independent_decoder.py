@@ -3,6 +3,7 @@
 
 import argparse
 from io import BytesIO
+import os
 from pathlib import Path
 import random
 from struct import Struct
@@ -120,13 +121,13 @@ def make_end(data):
     return UINT32.pack(0) + UINT32.pack(crc32(data))
 
 
-def run(executable, *arguments, success=True):
+def run(executable, *arguments, success=True, timeout=30):
     result = subprocess.run(
         [str(executable), *(str(arg) for arg in arguments)],
         capture_output=True,
         text=True,
         check=False,
-        timeout=30,
+        timeout=timeout,
     )
     if (result.returncode == 0) != success:
         raise ValueError(f"unexpected result for {arguments}: {result.stderr}")
@@ -241,6 +242,15 @@ def self_test(executable):
         run(executable, "decompress", default_archive)
         if default_source.read_bytes() != partial_scope:
             raise ValueError("the archive did not recreate the default destination")
+
+        if hasattr(os, "mkfifo"):
+            pipe = root / "named pipe"
+            os.mkfifo(pipe)
+            try:
+                run(executable, "verify", pipe, success=False, timeout=3)
+            except subprocess.TimeoutExpired as error:
+                raise ValueError("candidate did not reject a named pipe promptly") from error
+            print("Rejected named-pipe input without waiting for a writer.")
 
     print(f"Verified {len(valid)} bidirectional fixtures, {len(malformed)} rejected archives, "
           "deterministic bytes, output limits, default paths and safe file handling.")
