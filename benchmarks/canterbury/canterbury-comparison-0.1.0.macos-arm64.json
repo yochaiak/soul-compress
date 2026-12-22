@@ -1,0 +1,694 @@
+{
+  "manifest_sha256": "27a2cd35b97533fecaef92750d52ec0c834edd1b9a68ebb12d384e522087f3f9",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "binary": "soul-compress 0.1.0",
+  "binary_sha256": "7ad6419effffd0cfb687701487bcb736e237675cf346957b1e13db41fe5b5ac7",
+  "timing": "one warm end-to-end run, including process launch and file I/O",
+  "methods": {
+    "gzip": {
+      "version": "Apple gzip 475",
+      "encode_args": [
+        "-n",
+        "-6",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    },
+    "lz4": {
+      "version": "*** lz4 v1.10.0 64-bit multithread, by Yann Collet ***",
+      "encode_args": [
+        "-1",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    },
+    "zstd": {
+      "version": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+      "encode_args": [
+        "-q",
+        "-3",
+        "-c"
+      ],
+      "decode_args": [
+        "-q",
+        "-dc"
+      ]
+    },
+    "brotli": {
+      "version": "brotli 1.1.0",
+      "encode_args": [
+        "-q",
+        "5",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    },
+    "xz": {
+      "version": "xz (XZ Utils) 5.8.4",
+      "encode_args": [
+        "-6",
+        "--threads=1",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    },
+    "bzip2": {
+      "version": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.",
+      "encode_args": [
+        "-6",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    }
+  },
+  "missing_methods": [],
+  "files": [
+    {
+      "file": "alice29.txt",
+      "sha256": "7467306ee0feed4971260f3c87421154a05be571d944e9cb021a5713700c38f0",
+      "original_bytes": 152089,
+      "archive_bytes": 152132,
+      "savings": -0.00028272919146021813,
+      "best_baseline": "bzip2",
+      "advantage": -2.5214110457849173,
+      "encode_seconds": 0.00849041691981256,
+      "decode_seconds": 0.007940499810501933,
+      "encode_MB_per_second": 17.913019046814675,
+      "decode_MB_per_second": 19.153580206481507,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 152089,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 54416,
+          "encode_seconds": 0.007049791980534792,
+          "decode_seconds": 0.002739249961450696,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 88718,
+          "encode_seconds": 0.0032868331763893366,
+          "decode_seconds": 0.0030469580087810755,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 55791,
+          "encode_seconds": 0.0041914579924196005,
+          "decode_seconds": 0.003877541981637478,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 52809,
+          "encode_seconds": 0.005681749898940325,
+          "decode_seconds": 0.00419804104603827,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 48492,
+          "encode_seconds": 0.026874457951635122,
+          "decode_seconds": 0.004967916989699006,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 43202,
+          "encode_seconds": 0.009413791121914983,
+          "decode_seconds": 0.005836999975144863,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "asyoulik.txt",
+      "sha256": "eaa3526fe53859f34ecdf255712f9ecf0b2c903451d4755b2edaa2e2599cb0fc",
+      "original_bytes": 125179,
+      "archive_bytes": 125213,
+      "savings": -0.0002716110529721316,
+      "best_baseline": "bzip2",
+      "advantage": -2.16442164320554,
+      "encode_seconds": 0.012264667078852654,
+      "decode_seconds": 0.007910249987617135,
+      "encode_MB_per_second": 10.206473538596073,
+      "decode_MB_per_second": 15.824910741880185,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 125179,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 48909,
+          "encode_seconds": 0.006450207903981209,
+          "decode_seconds": 0.00265716714784503,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 79672,
+          "encode_seconds": 0.0029552080668509007,
+          "decode_seconds": 0.0031508749816566706,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 49994,
+          "encode_seconds": 0.003786541987210512,
+          "decode_seconds": 0.003239166922867298,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 47583,
+          "encode_seconds": 0.005063332850113511,
+          "decode_seconds": 0.0030124580953270197,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 44536,
+          "encode_seconds": 0.02301937504671514,
+          "decode_seconds": 0.004836499923840165,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 39569,
+          "encode_seconds": 0.007607707986608148,
+          "decode_seconds": 0.004790457896888256,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "cp.html",
+      "sha256": "e0cd21cef5b6c4069461e949be100080c3ce887de6f1dd8626c480528efaaf61",
+      "original_bytes": 24603,
+      "archive_bytes": 24628,
+      "savings": -0.0010161362435474608,
+      "best_baseline": "bzip2",
+      "advantage": -2.2303252885624345,
+      "encode_seconds": 0.010575084015727043,
+      "decode_seconds": 0.007795083103701472,
+      "encode_MB_per_second": 2.3265063391847227,
+      "decode_MB_per_second": 3.1562203600263525,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 24603,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 7973,
+          "encode_seconds": 0.00286016589961946,
+          "decode_seconds": 0.0024022499565035105,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 11924,
+          "encode_seconds": 0.00265141692943871,
+          "decode_seconds": 0.003350666956976056,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 8468,
+          "encode_seconds": 0.003671791171655059,
+          "decode_seconds": 0.00374233303591609,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 7758,
+          "encode_seconds": 0.0035035829059779644,
+          "decode_seconds": 0.002846166957169771,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 7644,
+          "encode_seconds": 0.006744500016793609,
+          "decode_seconds": 0.003800000064074993,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 7624,
+          "encode_seconds": 0.0039002089761197567,
+          "decode_seconds": 0.003143042093142867,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "fields.c",
+      "sha256": "85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7",
+      "original_bytes": 11150,
+      "archive_bytes": 11175,
+      "savings": -0.0022421524663676085,
+      "best_baseline": "brotli",
+      "advantage": -2.710159362549801,
+      "encode_seconds": 0.008166583022102714,
+      "decode_seconds": 0.007752541918307543,
+      "encode_MB_per_second": 1.3653201063189735,
+      "decode_MB_per_second": 1.4382379505319922,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 11150,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 3134,
+          "encode_seconds": 0.0024609998799860477,
+          "decode_seconds": 0.00228404114022851,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 5234,
+          "encode_seconds": 0.002798209199681878,
+          "decode_seconds": 0.0029092500917613506,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 3408,
+          "encode_seconds": 0.0032647920306771994,
+          "decode_seconds": 0.0028944590594619513,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 3012,
+          "encode_seconds": 0.0027828330639749765,
+          "decode_seconds": 0.002838584128767252,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 3028,
+          "encode_seconds": 0.004557749954983592,
+          "decode_seconds": 0.0025009161327034235,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 3039,
+          "encode_seconds": 0.0027400830294936895,
+          "decode_seconds": 0.0019074170850217342,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "grammar.lsp",
+      "sha256": "1b0805dfc0ae706b35aac2bb4e15f02485efd24dda5dbd29de7b2f84d1a88c15",
+      "original_bytes": 3721,
+      "archive_bytes": 3746,
+      "savings": -0.00671862402579948,
+      "best_baseline": "brotli",
+      "advantage": -2.155855096882898,
+      "encode_seconds": 0.007671666797250509,
+      "decode_seconds": 0.007776082959026098,
+      "encode_MB_per_second": 0.48503149293887343,
+      "decode_MB_per_second": 0.47851855742882016,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 3721,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 1234,
+          "encode_seconds": 0.002322375075891614,
+          "decode_seconds": 0.002004625042900443,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 1931,
+          "encode_seconds": 0.0021011661738157272,
+          "decode_seconds": 0.002094083931297064,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 1306,
+          "encode_seconds": 0.003009374951943755,
+          "decode_seconds": 0.002734874840825796,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 1187,
+          "encode_seconds": 0.0027257499750703573,
+          "decode_seconds": 0.0028743750881403685,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 1292,
+          "encode_seconds": 0.003843334037810564,
+          "decode_seconds": 0.0029220408760011196,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 1283,
+          "encode_seconds": 0.002265332965180278,
+          "decode_seconds": 0.0020515420474112034,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "kennedy.xls",
+      "sha256": "9af47239ca29dfe20e633f80bbbb9a4cc9783d0803d7b2b5626f42e4c3790420",
+      "original_bytes": 1029744,
+      "archive_bytes": 1029904,
+      "savings": -0.0001553784241519196,
+      "best_baseline": "xz",
+      "advantage": -19.96880853489698,
+      "encode_seconds": 0.011061458848416805,
+      "decode_seconds": 0.008035416947677732,
+      "encode_MB_per_second": 93.09296487120993,
+      "decode_MB_per_second": 128.15066183934616,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 1029744,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 204004,
+          "encode_seconds": 0.019573500147089362,
+          "decode_seconds": 0.0032787921372801065,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 374723,
+          "encode_seconds": 0.004016125109046698,
+          "decode_seconds": 0.0030414999928325415,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 111828,
+          "encode_seconds": 0.004757791990414262,
+          "decode_seconds": 0.0036956670228391886,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 71496,
+          "encode_seconds": 0.010984209133312106,
+          "decode_seconds": 0.004464457975700498,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 49116,
+          "encode_seconds": 0.1611160000320524,
+          "decode_seconds": 0.009282583137974143,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 127629,
+          "encode_seconds": 0.02882454195059836,
+          "decode_seconds": 0.010923707857728004,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "lcet10.txt",
+      "sha256": "5314ba1dbb03f471df88bec6cd120a938ef60d0fd3511c5c1dce61bf7463245f",
+      "original_bytes": 426754,
+      "archive_bytes": 426833,
+      "savings": -0.00018511835858592285,
+      "best_baseline": "bzip2",
+      "advantage": -2.9629454255101852,
+      "encode_seconds": 0.012698124861344695,
+      "decode_seconds": 0.00787283293902874,
+      "encode_MB_per_second": 33.60763929004302,
+      "decode_MB_per_second": 54.20590063386358,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 426754,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 144916,
+          "encode_seconds": 0.01364775002002716,
+          "decode_seconds": 0.0027230829000473022,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 233232,
+          "encode_seconds": 0.003614916931837797,
+          "decode_seconds": 0.002958417171612382,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 141025,
+          "encode_seconds": 0.0050782079342752695,
+          "decode_seconds": 0.0031733750365674496,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 133991,
+          "encode_seconds": 0.009067249950021505,
+          "decode_seconds": 0.003798124846071005,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 119500,
+          "encode_seconds": 0.07256333390250802,
+          "decode_seconds": 0.007327457889914513,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 107706,
+          "encode_seconds": 0.020537042059004307,
+          "decode_seconds": 0.009843582985922694,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "plrabn12.txt",
+      "sha256": "07e2e0b461af78c7c647cb53dab39de560198e16f799b4516eccf0fbd69f764c",
+      "original_bytes": 481861,
+      "archive_bytes": 481949,
+      "savings": -0.0001826252799044248,
+      "best_baseline": "bzip2",
+      "advantage": -2.3106122533092455,
+      "encode_seconds": 0.012345541967079043,
+      "decode_seconds": 0.008750125067308545,
+      "encode_MB_per_second": 39.0311742720525,
+      "decode_MB_per_second": 55.06904144722309,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 481861,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 195273,
+          "encode_seconds": 0.020581583958119154,
+          "decode_seconds": 0.0037207091227173805,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 325608,
+          "encode_seconds": 0.0037969169206917286,
+          "decode_seconds": 0.0028636669740080833,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 191685,
+          "encode_seconds": 0.005672583123669028,
+          "decode_seconds": 0.0037261671386659145,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 186038,
+          "encode_seconds": 0.011845832923427224,
+          "decode_seconds": 0.0040547908283770084,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 165412,
+          "encode_seconds": 0.08789287507534027,
+          "decode_seconds": 0.008037833031266928,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 145577,
+          "encode_seconds": 0.02394370804540813,
+          "decode_seconds": 0.0119785419665277,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "ptt5",
+      "sha256": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+      "original_bytes": 513216,
+      "archive_bytes": 513304,
+      "savings": -0.00017146776406029574,
+      "best_baseline": "xz",
+      "advantage": -11.223852162316632,
+      "encode_seconds": 0.012672665994614363,
+      "decode_seconds": 0.008530249819159508,
+      "encode_MB_per_second": 40.49787157793845,
+      "decode_MB_per_second": 60.16424030715757,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 513216,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 56477,
+          "encode_seconds": 0.008626207942143083,
+          "decode_seconds": 0.0031326250173151493,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 86904,
+          "encode_seconds": 0.0029777500312775373,
+          "decode_seconds": 0.002531333127990365,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 54421,
+          "encode_seconds": 0.0036012078635394573,
+          "decode_seconds": 0.0035739580634981394,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 48407,
+          "encode_seconds": 0.00635437504388392,
+          "decode_seconds": 0.0035249581560492516,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 41992,
+          "encode_seconds": 0.059632624965161085,
+          "decode_seconds": 0.0062908330000936985,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 49759,
+          "encode_seconds": 0.009231459116563201,
+          "decode_seconds": 0.0053739589639008045,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "sum",
+      "sha256": "ee5733cd76ecc2f9d8ff156adc3c02a7a851051dcf43a2d56ff4ee4ff606bdb3",
+      "original_bytes": 38240,
+      "archive_bytes": 38265,
+      "savings": -0.0006537656903766731,
+      "best_baseline": "xz",
+      "advantage": -3.0483495556495983,
+      "encode_seconds": 0.00956429191865027,
+      "decode_seconds": 0.00796820898540318,
+      "encode_MB_per_second": 3.9982050239843057,
+      "decode_MB_per_second": 4.79907091669548,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 38240,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 13002,
+          "encode_seconds": 0.004066500114277005,
+          "decode_seconds": 0.002933833049610257,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 18831,
+          "encode_seconds": 0.0032734170090407133,
+          "decode_seconds": 0.00307991704903543,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 13393,
+          "encode_seconds": 0.0037947080563753843,
+          "decode_seconds": 0.0035353340208530426,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 11562,
+          "encode_seconds": 0.0037837079726159573,
+          "decode_seconds": 0.0035024581011384726,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 9452,
+          "encode_seconds": 0.008250499842688441,
+          "decode_seconds": 0.0037808329798281193,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 12909,
+          "encode_seconds": 0.004657375160604715,
+          "decode_seconds": 0.00357020809315145,
+          "exact": true
+        }
+      }
+    },
+    {
+      "file": "xargs.1",
+      "sha256": "c58aeb5d2d1e12751d47e7412b45784405fc30a5671b03d480fa05776e183619",
+      "original_bytes": 4227,
+      "archive_bytes": 4252,
+      "savings": -0.005914360066240798,
+      "best_baseline": "brotli",
+      "advantage": -1.5691842900302113,
+      "encode_seconds": 0.009527208050712943,
+      "decode_seconds": 0.008002750109881163,
+      "encode_MB_per_second": 0.44367667605240174,
+      "decode_MB_per_second": 0.5281934262549114,
+      "exact": true,
+      "baselines": {
+        "raw": {
+          "archive_bytes": 4227,
+          "exact": true
+        },
+        "gzip": {
+          "archive_bytes": 1748,
+          "encode_seconds": 0.0027884580194950104,
+          "decode_seconds": 0.0023726660292595625,
+          "exact": true
+        },
+        "lz4": {
+          "archive_bytes": 2677,
+          "encode_seconds": 0.0028816659469157457,
+          "decode_seconds": 0.0029775830917060375,
+          "exact": true
+        },
+        "zstd": {
+          "archive_bytes": 1834,
+          "encode_seconds": 0.0037641669623553753,
+          "decode_seconds": 0.0035972080659121275,
+          "exact": true
+        },
+        "brotli": {
+          "archive_bytes": 1655,
+          "encode_seconds": 0.0034325409214943647,
+          "decode_seconds": 0.0034642908722162247,
+          "exact": true
+        },
+        "xz": {
+          "archive_bytes": 1812,
+          "encode_seconds": 0.0045910419430583715,
+          "decode_seconds": 0.0037507920060306787,
+          "exact": true
+        },
+        "bzip2": {
+          "archive_bytes": 1762,
+          "encode_seconds": 0.0030951250810176134,
+          "decode_seconds": 0.002904583001509309,
+          "exact": true
+        }
+      }
+    }
+  ]
+}
