@@ -1,0 +1,122 @@
+name: Offline source kit
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+env:
+  CANDIDATE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      sha256: ${{ steps.kit.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ env.CANDIDATE_COMMIT }}
+      - name: Build the same archive twice
+        id: kit
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install --profile minimal 1.97.1
+          export RUSTUP_TOOLCHAIN=1.97.1
+          kit_path="$RUNNER_TEMP/soul-compress-kit"
+          mkdir "$kit_path"
+          python3 -B tools/source_kit.py "$kit_path/SOURCE.tar.gz" --ref "$CANDIDATE_COMMIT"
+          python3 -B tools/source_kit.py "$RUNNER_TEMP/SOURCE-repeat.tar.gz" --ref "$CANDIDATE_COMMIT"
+          cmp "$kit_path/SOURCE.tar.gz" "$RUNNER_TEMP/SOURCE-repeat.tar.gz"
+          cd "$kit_path"
+          sha256sum SOURCE.tar.gz > SHA256SUMS
+          read -r digest filename < SHA256SUMS
+          test "$filename" = SOURCE.tar.gz
+          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: soul-compress-source-kit
+          path: ${{ runner.temp }}/soul-compress-kit
+          if-no-files-found: error
+          retention-days: 14
+
+  receiver:
+    needs: package
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            rust_host: x86_64-unknown-linux-gnu
+          - runner: ubuntu-24.04-arm
+            rust_host: aarch64-unknown-linux-gnu
+          - runner: macos-15
+            rust_host: aarch64-apple-darwin
+          - runner: windows-2025
+            rust_host: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: soul-compress-source-kit
+          path: ${{ runner.temp }}/soul-compress-kit
+      - name: Install and check the exact archive with empty Cargo state
+        shell: python
+        env:
+          ARCHIVE_SHA: ${{ needs.package.outputs.sha256 }}
+          RUST_HOST: ${{ matrix.rust_host }}
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tarfile
+          import tempfile
+
+          runner = Path(os.environ["RUNNER_TEMP"])
+          archive = runner / "soul-compress-kit/SOURCE.tar.gz"
+          with archive.open("rb") as stream:
+              digest = hashlib.file_digest(stream, "sha256").hexdigest()
+          if digest != os.environ["ARCHIVE_SHA"]:
+              raise RuntimeError("Downloaded source archive digest mismatch")
+
+          subprocess.run(["rustup", "toolchain", "install", "--profile", "minimal", "1.97.1"], check=True)
+          cargo_env = {**os.environ, "RUSTUP_TOOLCHAIN": "1.97.1"}
+          version = subprocess.check_output(["rustc", "-vV"], text=True, env=cargo_env)
+          if f'host: {os.environ["RUST_HOST"]}' not in version.splitlines():
+              raise RuntimeError(f"Unexpected Rust receiver host: {version}")
+          print(version, flush=True)
+
+          with tempfile.TemporaryDirectory(prefix="soul-compress-receiver-", dir=runner) as directory:
+              scratch = Path(directory)
+              with tarfile.open(archive, "r:gz") as packed:
+                  packed.extractall(scratch, filter="data")
+              source = scratch / "soul-compress"
+              manifest = json.loads((source / "SOURCE-FILES.json").read_text(encoding="utf-8"))
+              if (source / ".git").exists() or manifest["git_commit"] != os.environ["CANDIDATE_COMMIT"]:
+                  raise RuntimeError("Receiver expected a Git-free archive from the qualification commit")
+              print(f'Checking {manifest["git_commit"]} archive {digest}', flush=True)
+              cargo_home = scratch / "cargo-home"
+              cargo_home.mkdir()
+              installed = scratch / "install"
+              cargo_env.update(CARGO_HOME=str(cargo_home), CARGO_NET_OFFLINE="true")
+              subprocess.run(
+                  ["cargo", "test", "--locked", "--offline", "--all-targets"],
+                  cwd=source, env=cargo_env, check=True,
+              )
+              subprocess.run(
+                  ["cargo", "install", "--locked", "--offline", "--path", ".", "--root", str(installed), "--no-track"],
+                  cwd=source, env=cargo_env, check=True,
+              )
+              executable = "soul-compress.exe" if os.name == "nt" else "soul-compress"
+              subprocess.run(
+                  [sys.executable, "-B", "tests/independent_decoder.py", "self-test", str(installed / "bin" / executable)],
+                  cwd=source, env=cargo_env, check=True,
+              )

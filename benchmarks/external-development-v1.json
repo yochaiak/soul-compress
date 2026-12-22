@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "scope": "External development smoke corpus; not a held-out or milestone-scoring corpus.",
+  "files": [
+    {
+      "file": "statistics.py",
+      "url": "https://raw.githubusercontent.com/python/cpython/067145177975eadd61a0c907d0d177f7b6a5a3de/Lib/statistics.py",
+      "license_url": "https://github.com/python/cpython/blob/067145177975eadd61a0c907d0d177f7b6a5a3de/LICENSE",
+      "bytes": 61831,
+      "sha256": "0f618d7c13e99f5289d5e2a20ba8b7340be27ab424f2bffb739ab3be291fe261"
+    },
+    {
+      "file": "statistics.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/067145177975eadd61a0c907d0d177f7b6a5a3de/Doc/library/statistics.rst",
+      "license_url": "https://github.com/python/cpython/blob/067145177975eadd61a0c907d0d177f7b6a5a3de/LICENSE",
+      "bytes": 43667,
+      "sha256": "97a7ce318597d6cb9a7f8bfc1f123cd70077249bef13e21e58e1334a72902bbb"
+    },
+    {
+      "file": "pythoncore.vcxproj",
+      "url": "https://raw.githubusercontent.com/python/cpython/067145177975eadd61a0c907d0d177f7b6a5a3de/PCbuild/pythoncore.vcxproj",
+      "license_url": "https://github.com/python/cpython/blob/067145177975eadd61a0c907d0d177f7b6a5a3de/LICENSE",
+      "bytes": 40505,
+      "sha256": "5364366d0423f1ebe3c8f101e85b3cdcac1cdbc287dbe8ad85d895249a301a7a"
+    },
+    {
+      "file": "numbers.json",
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/feb417816f418cebabafb2c86f7050517fbee5df/cldr-json/cldr-numbers-full/main/he/numbers.json",
+      "license_url": "https://github.com/unicode-org/cldr-json/blob/feb417816f418cebabafb2c86f7050517fbee5df/LICENSE",
+      "bytes": 12053,
+      "sha256": "61c48e7ede0712acb5e495d4915b39f4d294b5c5c5e59efb826f2ea50803aec8"
+    },
+    {
+      "file": "currencies.json",
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/feb417816f418cebabafb2c86f7050517fbee5df/cldr-json/cldr-numbers-full/main/en/currencies.json",
+      "license_url": "https://github.com/unicode-org/cldr-json/blob/feb417816f418cebabafb2c86f7050517fbee5df/LICENSE",
+      "bytes": 67490,
+      "sha256": "9029e17aa8f4f33a9358d00cb24b315f1046e4be92c9c0ac22a3a4155e05b023"
+    }
+  ]
+}
