@@ -8,16 +8,27 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::Instant;
 
-use soul_compress::{compress, decompress, verify, Stats};
+use soul_compress::{cm, compress, decode, Report};
 
 const DEFAULT_LIMIT: u64 = 64 * 1024 * 1024 * 1024;
 const USAGE: &str = "Usage:
-  soul-compress compress INPUT [-o ARCHIVE]
+  soul-compress compress INPUT [-o ARCHIVE] [METHOD]
   soul-compress decompress ARCHIVE [-o OUTPUT] [--max-output BYTES]
   soul-compress verify ARCHIVE [--max-output BYTES]
   soul-compress inspect ARCHIVE [--max-output BYTES]
-  soul-compress analyze INPUT
-  soul-compress benchmark DIRECTORY";
+  soul-compress analyze INPUT [METHOD]
+  soul-compress benchmark DIRECTORY [METHOD]
+
+METHOD:
+  --method scope             version 1 archive with Scope and literal blocks (default)
+  --method cm [--level 1-4]  version 2 archive with an online-learned context-mixing
+                             model; slower, and every level doubles its memory (default 4)";
+
+#[derive(Clone, Copy)]
+enum Method {
+    Scope,
+    ContextMixing(u8),
+}
 
 fn invalid(message: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidInput, message)
@@ -33,8 +44,8 @@ impl Drop for TemporaryFile {
 
 fn publish(
     destination: &Path,
-    write: impl FnOnce(&mut BufWriter<File>) -> io::Result<Stats>,
-) -> io::Result<Stats> {
+    write: impl FnOnce(&mut BufWriter<File>) -> io::Result<Report>,
+) -> io::Result<Report> {
     let directory = destination.parent().unwrap_or_else(|| Path::new("."));
     if destination.symlink_metadata().is_ok() {
         return Err(io::Error::new(
@@ -54,13 +65,13 @@ fn publish(
         };
         let temp = TemporaryFile(path);
         let mut writer = BufWriter::new(file);
-        let stats = write(&mut writer)?;
+        let report = write(&mut writer)?;
         writer.flush()?;
         writer.get_ref().sync_all()?;
         drop(writer);
         // A sibling hard link publishes the completed file without replacing a destination.
         fs::hard_link(&temp.0, destination)?;
-        return Ok(stats);
+        return Ok(report);
     }
     Err(io::Error::new(
         io::ErrorKind::AlreadyExists,
@@ -68,11 +79,28 @@ fn publish(
     ))
 }
 
-fn print_stats(stats: Stats) {
-    println!(
-        "original_bytes={} archive_bytes={} literal_blocks={} scope_blocks={}",
-        stats.original_bytes, stats.archive_bytes, stats.literal_blocks, stats.scope_blocks
-    );
+fn print_report(report: Report) {
+    match report {
+        Report::V1(stats) => println!(
+            "original_bytes={} archive_bytes={} literal_blocks={} scope_blocks={}",
+            stats.original_bytes, stats.archive_bytes, stats.literal_blocks, stats.scope_blocks
+        ),
+        Report::V2(stats) => println!(
+            "original_bytes={} archive_bytes={} method=cm coded_frames={} stored_frames={} model_bytes={}",
+            stats.original_bytes,
+            stats.archive_bytes,
+            stats.coded_frames,
+            stats.stored_frames,
+            stats.model_bytes
+        ),
+    }
+}
+
+fn sizes(report: &Report) -> (u64, u64) {
+    match report {
+        Report::V1(stats) => (stats.original_bytes, stats.archive_bytes),
+        Report::V2(stats) => (stats.original_bytes, stats.archive_bytes),
+    }
 }
 
 fn input(path: &Path) -> io::Result<BufReader<File>> {
@@ -86,10 +114,31 @@ fn input(path: &Path) -> io::Result<BufReader<File>> {
     Ok(BufReader::new(file))
 }
 
-fn benchmark(directory: &Path) -> io::Result<()> {
+fn encode(path: &Path, output: impl Write, method: Method) -> io::Result<Report> {
+    let source = input(path)?;
+    match method {
+        Method::Scope => compress(source, output).map(Report::V1),
+        Method::ContextMixing(level) => {
+            let options = cm::Options {
+                level,
+                input_bytes: Some(source.get_ref().metadata()?.len()),
+                ..cm::Options::default()
+            };
+            cm::compress(source, output, options).map(Report::V2)
+        }
+    }
+}
+
+fn benchmark(directory: &Path, method: Method) -> io::Result<()> {
     let mut entries = fs::read_dir(directory)?.collect::<Result<Vec<_>, _>>()?;
     entries.sort_by_key(|entry| entry.file_name());
-    println!("file\toriginal_bytes\tarchive_bytes\tencode_seconds\tdecode_seconds\tliteral_blocks\tscope_blocks");
+    println!(
+        "file\toriginal_bytes\tarchive_bytes\tencode_seconds\tdecode_seconds\t{}",
+        match method {
+            Method::Scope => "literal_blocks\tscope_blocks",
+            Method::ContextMixing(_) => "stored_frames\tcoded_frames",
+        }
+    );
     for entry in entries {
         if !entry.file_type()?.is_file() {
             continue;
@@ -100,28 +149,27 @@ fn benchmark(directory: &Path) -> io::Result<()> {
             std::process::id()
         ));
         let start = Instant::now();
-        let stats = publish(&archive_path, |writer| compress(input(&path)?, writer))?;
+        let report = publish(&archive_path, |writer| encode(&path, writer, method))?;
         let archive = TemporaryFile(archive_path);
-        let encode = start.elapsed();
+        let encode_time = start.elapsed();
+        let (original_bytes, archive_bytes) = sizes(&report);
         let start = Instant::now();
-        let decoded = verify(input(&archive.0)?, stats.original_bytes)?;
-        let decode = start.elapsed();
-        if stats.original_bytes != decoded.original_bytes
-            || stats.archive_bytes != decoded.archive_bytes
-        {
+        let decoded = decode(input(&archive.0)?, io::sink(), original_bytes)?;
+        let decode_time = start.elapsed();
+        if report != decoded {
             return Err(io::Error::other(
                 "benchmark archive size accounting mismatch",
             ));
         }
+        let (kept, modelled) = match report {
+            Report::V1(stats) => (stats.literal_blocks, stats.scope_blocks),
+            Report::V2(stats) => (stats.stored_frames, stats.coded_frames),
+        };
         println!(
-            "{:?}\t{}\t{}\t{:.9}\t{:.9}\t{}\t{}",
+            "{:?}\t{original_bytes}\t{archive_bytes}\t{:.9}\t{:.9}\t{kept}\t{modelled}",
             entry.file_name(),
-            stats.original_bytes,
-            stats.archive_bytes,
-            encode.as_secs_f64(),
-            decode.as_secs_f64(),
-            stats.literal_blocks,
-            stats.scope_blocks
+            encode_time.as_secs_f64(),
+            decode_time.as_secs_f64(),
         );
     }
     Ok(())
@@ -142,6 +190,8 @@ fn run() -> io::Result<()> {
     let path = PathBuf::from(args.next().ok_or_else(|| invalid(USAGE))?);
     let mut destination = None;
     let mut output_limit = None;
+    let mut method = None;
+    let mut level = None;
     while let Some(option) = args.next() {
         match option.to_str() {
             Some("-o" | "--output")
@@ -161,9 +211,33 @@ fn run() -> io::Result<()> {
                         .ok_or_else(|| invalid("--max-output requires a byte count"))?,
                 );
             }
+            Some("--method")
+                if matches!(command, "compress" | "analyze" | "benchmark") && method.is_none() =>
+            {
+                method = match args.next().as_deref().and_then(|value| value.to_str()) {
+                    Some("scope") => Some(Method::Scope),
+                    Some("cm") => Some(Method::ContextMixing(cm::Options::default().level)),
+                    _ => return Err(invalid("--method requires scope or cm")),
+                };
+            }
+            Some("--level")
+                if matches!(command, "compress" | "analyze" | "benchmark") && level.is_none() =>
+            {
+                level = Some(
+                    args.next()
+                        .and_then(|value| value.to_str().and_then(|text| text.parse::<u8>().ok()))
+                        .filter(|value| (1..=cm::Options::MAX_LEVEL).contains(value))
+                        .ok_or_else(|| invalid("--level requires a number from 1 through 4"))?,
+                );
+            }
             _ => return Err(invalid(USAGE)),
         }
     }
+    let method = match (method, level) {
+        (Some(Method::ContextMixing(_)), Some(level)) => Method::ContextMixing(level),
+        (_, Some(_)) => return Err(invalid("--level applies only to --method cm")),
+        (method, None) => method.unwrap_or(Method::Scope),
+    };
     let limit = output_limit.unwrap_or(DEFAULT_LIMIT);
     match command {
         "compress" => {
@@ -172,8 +246,8 @@ fn run() -> io::Result<()> {
                 name.push(".soul");
                 PathBuf::from(name)
             });
-            print_stats(publish(&destination, |writer| {
-                compress(input(&path)?, writer)
+            print_report(publish(&destination, |writer| {
+                encode(&path, writer, method)
             })?);
         }
         "decompress" => {
@@ -188,13 +262,13 @@ fn run() -> io::Result<()> {
                 }
                 None => return Err(invalid("use -o when the archive has no .soul extension")),
             };
-            print_stats(publish(&destination, |writer| {
-                decompress(input(&path)?, writer, limit)
+            print_report(publish(&destination, |writer| {
+                decode(input(&path)?, writer, limit)
             })?);
         }
-        "verify" | "inspect" => print_stats(verify(input(&path)?, limit)?),
-        "analyze" => print_stats(compress(input(&path)?, io::sink())?),
-        "benchmark" => benchmark(&path)?,
+        "verify" | "inspect" => print_report(decode(input(&path)?, io::sink(), limit)?),
+        "analyze" => print_report(encode(&path, io::sink(), method)?),
+        "benchmark" => benchmark(&path, method)?,
         _ => return Err(invalid(USAGE)),
     }
     Ok(())

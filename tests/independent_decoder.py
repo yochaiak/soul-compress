@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check v1 archives with a Python reader independent of the Rust codec."""
+"""Check archives of both versions with Python readers independent of the Rust codec."""
 
 import argparse
 from io import BytesIO
@@ -10,6 +10,8 @@ from struct import Struct
 import subprocess
 from tempfile import TemporaryDirectory
 from zlib import crc32
+
+import independent_context_mixing as context_mixing
 
 
 MAGIC = b"SOULCMP\x01"
@@ -65,7 +67,11 @@ def read_uint(stream):
 
 def decode(archive, max_output=None):
     """Yield complete verified blocks and check the terminal stream checksum."""
-    if read_exact(archive, len(MAGIC)) != MAGIC:
+    magic = read_exact(archive, len(MAGIC))
+    if magic == context_mixing.MAGIC:
+        yield from context_mixing.decode(archive, max_output)
+        return
+    if magic != MAGIC:
         raise ValueError("invalid archive format")
     checksum = 0
     total = 0
@@ -256,6 +262,95 @@ def self_test(executable):
           "deterministic bytes, output limits, default paths and safe file handling.")
 
 
+def context_mixing_samples():
+    """Small generated inputs that reach every context set and sample layout."""
+    rng = random.Random(29)
+    words = "the archive keeps every Byte and a model learns what comes next".split()
+    prose = "".join(rng.choice(words) + rng.choice(["  ", " ", ", ", ".\n"]) for _ in range(110))
+    rows = "".join(f"{n},{n * n % 97};item|{n % 7}\t{n / 8}\n" for n in range(40))
+    level, wave = 0, []
+    for _ in range(300):
+        level += rng.randrange(-900, 901) - level // 8
+        wave.append(level)
+    noise = bytes(rng.getrandbits(8) for _ in range(300))
+    little = b"".join(value.to_bytes(2, "little", signed=True) for value in wave)
+    big = b"".join((value * 70_000).to_bytes(4, "big", signed=True) for value in wave[:150])
+    return {
+        "empty": b"",
+        "byte": b"\xc8",
+        "prose": prose.encode(),
+        "rows": rows.encode(),
+        "little-endian": little,
+        "big-endian": big,
+        "noise": noise,
+        "mixed": noise[:256] + prose.encode()[:300] + noise[:256] + little[:300],
+    }
+
+
+def self_test_context_mixing(executable):
+    text, binary = (context_mixing.TEXT, 1, 0, 0, 0), (context_mixing.BINARY, 1, 0, 0, 0)
+    record = context_mixing.RECORD
+    structures = {
+        "prose": [text, binary, (record, 1, 0, 0, 0)],
+        "rows": [(record, 3, 17, 0, 0), text],
+        "little-endian": [(record, 2, 0, 1, 0), (record, 8, 64, 1, 0), (record, 2, 6, 1, 1)],
+        "big-endian": [(record, 4, 0, 2, 1), (record, 32, 128, 2, 1), (record, 4, 12, 2, 0)],
+        "mixed": [binary, text, (record, 6, 5, 1, 0)],
+    }
+    samples = context_mixing_samples()
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        output = root / "restored.bin"
+        for name, source in samples.items():
+            source_path = root / f"{name}.bin"
+            source_path.write_bytes(source)
+            candidate = root / f"candidate-{name}.soul"
+            run(executable, "compress", source_path, "-o", candidate, "--method", "cm")
+            compare(BytesIO(candidate.read_bytes()), BytesIO(source))
+            analyzed = run(executable, "analyze", source_path, "--method", "cm").stdout
+            if analyzed != run(executable, "inspect", candidate).stdout:
+                raise ValueError(f"analysis and inspection reported different sizes for {name}")
+
+            fixture = root / f"fixture-{name}.soul"
+            written = context_mixing.encode(source, 8, 8, structures.get(name, [text]))
+            fixture.write_bytes(written)
+            run(executable, "decompress", fixture, "-o", output, "--max-output", len(source))
+            if output.read_bytes() != source:
+                raise ValueError(f"candidate changed independent context-mixing fixture {name}")
+            output.unlink()
+
+        whole = (root / "fixture-mixed.soul").read_bytes()
+        stored = context_mixing.encode(samples["noise"][:5], 8, 8, [text])
+        malformed = {
+            "model": whole[:8] + b"\x02" + whole[9:],
+            "memory": whole[:9] + b"\x14" + whole[10:],
+            "frame-size": whole[:10] + b"\x07" + whole[11:],
+            "payload": whole[:300] + bytes([whole[300] ^ 16]) + whole[301:],
+            "checksum": whole[:-1] + bytes([whole[-1] ^ 1]),
+            "truncated": whole[:-1],
+            "trailing": whole + b"\0",
+            "reserved-flag": stored[:11] + bytes([stored[11] | 128]) + stored[12:],
+            "context-set": stored[:11] + bytes([stored[11] | 3]) + stored[12:],
+            "sample-width": stored[:11] + bytes([stored[11] | 16]) + stored[12:],
+            "long-varint": stored[:12] + b"\x85\0" + stored[13:],
+            "coded-expansion": stored[:11] + b"\x08\x05\x05" + stored[13:],
+        }
+        for name, archive in malformed.items():
+            try:
+                b"".join(decode(BytesIO(archive)))
+            except ValueError:
+                pass
+            else:
+                raise ValueError(f"independent reader accepted malformed archive {name}")
+            path = root / f"malformed-{name}.soul"
+            path.write_bytes(archive)
+            run(executable, "decompress", path, "-o", output, success=False)
+            if output.exists():
+                raise ValueError(f"candidate produced output for malformed archive {name}")
+    print(f"Verified {len(samples)} context-mixing inputs in both directions and "
+          f"{len(malformed)} rejected archives.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -270,6 +365,7 @@ def main():
             compare(archive, source)
     else:
         self_test(args.executable.resolve())
+        self_test_context_mixing(args.executable.resolve())
 
 
 if __name__ == "__main__":
