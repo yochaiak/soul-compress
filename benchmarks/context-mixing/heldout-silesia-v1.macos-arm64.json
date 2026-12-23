@@ -1,0 +1,2110 @@
+{
+ "version": 1,
+ "corpus": "Silesia compression corpus, twelve files",
+ "manifest_sha256": "2de1022636900f4c390ebbb46b6c406bc33221fd1d5595e1b526c08688dc5aef",
+ "started_utc": "2026-12-23T17:29:33+00:00",
+ "candidate": {
+  "source_commit": "b744966537bbe2207d570293cb874bf29226252f",
+  "sha256": "12347d4eb498d9c16b6e006876842c1bfa34ffaa8855fc8fc9eb0545d21db968",
+  "level": "4"
+ },
+ "host": {
+  "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 14,
+  "uptime_at_start": "19:29  up  9:01, 1 user, load averages: 22.63 39.70 43.99",
+  "uptime_at_end": "21:09  up 10:41, 1 user, load averages: 31.35 28.96 30.83"
+ },
+ "tools": {
+  "xz": "xz (XZ Utils) 5.8.4",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "brotli": "brotli 1.1.0",
+  "bzip2": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.",
+  "7z": "7-Zip [64] 17.05 : Copyright (c) 1999-2021 Igor Pavlov : 2017-08-28",
+  "zpaq": {
+   "version": "zpaq v7.15 journaling archiver, compiled Aug 17 2016",
+   "sha256": "9a5c86a496a7b428523454874446df4e615378b07b7cf81da96ef7bdeca485f0"
+  }
+ },
+ "repeats": 1,
+ "files": {
+  "dickens": {
+   "bytes": 10192446,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 2078165,
+     "archive_sha256": "6a77ee61bf713abce53a03ab24e0046f7c8f34c883bbfba4529452d4c77bbace",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 24.3517,
+       "cpu_seconds": 24.01,
+       "peak_rss_bytes": 228392960,
+       "load_1m": 20.7
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 19.0118,
+       "cpu_seconds": 18.94,
+       "peak_rss_bytes": 208994304,
+       "load_1m": 17.1
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 2831212,
+     "archive_sha256": "5f02e173d6f9582e2010934165e0a7524c04fed6986d7a7dcd77efa9f047d173",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 5.4198,
+       "cpu_seconds": 5.22,
+       "peak_rss_bytes": 158023680,
+       "load_1m": 16.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.092,
+       "cpu_seconds": 0.07,
+       "peak_rss_bytes": 12206080,
+       "load_1m": 16.6
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 2849933,
+     "archive_sha256": "8cc145f5130cc4fe3139e8a03a7d815dd79b4874ee882d9ac1abf033fb1da173",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 4.4277,
+       "cpu_seconds": 4.41,
+       "peak_rss_bytes": 96927744,
+       "load_1m": 16.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0154,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 12779520,
+       "load_1m": 16.2
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 2849101,
+     "archive_sha256": "c28b9192b2ba6212a330a2d802d406c7f81b4e1fc42b06466e28e3bc1c023a11",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 4.8335,
+       "cpu_seconds": 4.8,
+       "peak_rss_bytes": 288702464,
+       "load_1m": 15.7
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0151,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 14336000,
+       "load_1m": 15.7
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 2827777,
+     "archive_sha256": "741079fd74fd0769b42b02e2f251d2e31428f972f90531aa6ba3e7833968b226",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 12.2325,
+       "cpu_seconds": 12.21,
+       "peak_rss_bytes": 198656000,
+       "load_1m": 14.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0259,
+       "cpu_seconds": 0.01,
+       "peak_rss_bytes": 13369344,
+       "load_1m": 14.6
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 2799520,
+     "archive_sha256": "192e654a7c26c02a7d4ca741f60d4d0ec1fd450df4387a600a864c8a1d45e9c8",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.5005,
+       "cpu_seconds": 0.47,
+       "peak_rss_bytes": 7847936,
+       "load_1m": 14.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.2342,
+       "cpu_seconds": 0.22,
+       "peak_rss_bytes": 4816896,
+       "load_1m": 14.6
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 2272508,
+     "archive_sha256": "c040198e5dc34eda7dd0c54038c51d61bbb71c9eb48586bf527183ddf1fbadc3",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.3448,
+       "cpu_seconds": 1.32,
+       "peak_rss_bytes": 71680000,
+       "load_1m": 14.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.4405,
+       "cpu_seconds": 1.43,
+       "peak_rss_bytes": 72663040,
+       "load_1m": 14.4
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 2094748,
+     "archive_sha256": "c5071c7ab2f9a007fb5acaa6ecf1f468f622a3649cdaec31f08dcf4e8daa2da7",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 21.0292,
+       "cpu_seconds": 20.93,
+       "peak_rss_bytes": 309379072,
+       "load_1m": 15.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 21.8205,
+       "cpu_seconds": 21.7,
+       "peak_rss_bytes": 312459264,
+       "load_1m": 18.2
+      }
+     ]
+    }
+   }
+  },
+  "mozilla": {
+   "bytes": 51220480,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 11233603,
+     "archive_sha256": "12a8ea909c3ac468e6119f29efcbe2795b8eb09e34aa38a281cd6099de8b0165",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 132.1237,
+       "cpu_seconds": 130.51,
+       "peak_rss_bytes": 260423680,
+       "load_1m": 43.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 104.9322,
+       "cpu_seconds": 103.42,
+       "peak_rss_bytes": 240451584,
+       "load_1m": 34.8
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 13376240,
+     "archive_sha256": "9dd2b654e2194137a4df3bd2371e80eedebcd3788a3b9b9c394285f7ccbca542",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 18.7425,
+       "cpu_seconds": 17.57,
+       "peak_rss_bytes": 526434304,
+       "load_1m": 30.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.5953,
+       "cpu_seconds": 0.54,
+       "peak_rss_bytes": 53248000,
+       "load_1m": 28.3
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 15084923,
+     "archive_sha256": "ee7f848d09018ccf89f42dd7d9e3a50209d2c863174b2714f37662d092f0d7ee",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 12.3584,
+       "cpu_seconds": 12.17,
+       "peak_rss_bytes": 97320960,
+       "load_1m": 26.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0672,
+       "cpu_seconds": 0.06,
+       "peak_rss_bytes": 13664256,
+       "load_1m": 26.3
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 14923593,
+     "archive_sha256": "8669ef22e808e3c7cdfdce4cd7526d2e6207530f91b04c8fde0684619f9470eb",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 16.2195,
+       "cpu_seconds": 16.01,
+       "peak_rss_bytes": 728055808,
+       "load_1m": 26.7
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0949,
+       "cpu_seconds": 0.07,
+       "peak_rss_bytes": 56229888,
+       "load_1m": 26.7
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 13872265,
+     "archive_sha256": "d0fa5c0850d692baba9e1cd4e70313368b049e8c5677cf5131e1543f7411a9e7",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 95.6592,
+       "cpu_seconds": 91.85,
+       "peak_rss_bytes": 309690368,
+       "load_1m": 18.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.1632,
+       "cpu_seconds": 0.13,
+       "peak_rss_bytes": 24887296,
+       "load_1m": 18.0
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 17914392,
+     "archive_sha256": "3f1375c1f9ec1a3d9cef9e9fe8dbdc3e8872c176590d8e06e14d507a6935b430",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 2.2948,
+       "cpu_seconds": 2.21,
+       "peak_rss_bytes": 8732672,
+       "load_1m": 17.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.4627,
+       "cpu_seconds": 1.21,
+       "peak_rss_bytes": 4833280,
+       "load_1m": 17.4
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 16031654,
+     "archive_sha256": "89b8fbd798409be153273da0e59a918675281f3d065039e1ac4966aafe00c47c",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 7.2103,
+       "cpu_seconds": 6.96,
+       "peak_rss_bytes": 208207872,
+       "load_1m": 16.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 8.1082,
+       "cpu_seconds": 7.87,
+       "peak_rss_bytes": 208109568,
+       "load_1m": 16.5
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 12041060,
+     "archive_sha256": "f9624c78a58053c66d67c0b0da06e6cd2d52f4484e86327b9f6bbc3120fe39eb",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 104.7799,
+       "cpu_seconds": 103.45,
+       "peak_rss_bytes": 818479104,
+       "load_1m": 16.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 169.3189,
+       "cpu_seconds": 164.2,
+       "peak_rss_bytes": 854327296,
+       "load_1m": 12.3
+      }
+     ]
+    }
+   }
+  },
+  "mr": {
+   "bytes": 9970564,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 1797099,
+     "archive_sha256": "f8f28e3ee72475a9910096bae89618bdaeec4dc4046f2646120c8cc01c86b605",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 41.4621,
+       "cpu_seconds": 40.62,
+       "peak_rss_bytes": 232538112,
+       "load_1m": 12.7
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 31.1969,
+       "cpu_seconds": 30.69,
+       "peak_rss_bytes": 212451328,
+       "load_1m": 11.7
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 2751892,
+     "archive_sha256": "7f493be80e17e02b14d386205cb80b03924973a690a6d04910080a3843160ab8",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 7.9724,
+       "cpu_seconds": 7.87,
+       "peak_rss_bytes": 151977984,
+       "load_1m": 11.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.2872,
+       "cpu_seconds": 0.23,
+       "peak_rss_bytes": 11976704,
+       "load_1m": 11.5
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 3107118,
+     "archive_sha256": "7fde64df743d92b86c9e98b87408cafe6ad92abe4182df6ffd1c6575fe6b4e9c",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 4.3725,
+       "cpu_seconds": 4.24,
+       "peak_rss_bytes": 96780288,
+       "load_1m": 11.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0312,
+       "cpu_seconds": 0.02,
+       "peak_rss_bytes": 12582912,
+       "load_1m": 11.1
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 3103545,
+     "archive_sha256": "cd430ade4f8b7e2da61735dacdd780dee26584ee75971cc6b1e0bfd1c5e530e1",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 5.7734,
+       "cpu_seconds": 5.7,
+       "peak_rss_bytes": 289554432,
+       "load_1m": 10.7
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0263,
+       "cpu_seconds": 0.01,
+       "peak_rss_bytes": 14843904,
+       "load_1m": 10.7
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 2823136,
+     "archive_sha256": "53e6f7815c0ebea921219ddcb71d925f3e5a31c2dbbf37281efbe41b4c8d8481",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 24.82,
+       "cpu_seconds": 24.49,
+       "peak_rss_bytes": 183533568,
+       "load_1m": 10.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0745,
+       "cpu_seconds": 0.05,
+       "peak_rss_bytes": 13189120,
+       "load_1m": 10.0
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 2441280,
+     "archive_sha256": "b5c65c53720a4b7d933e0d96d87fbc7fab29ebe0ba1247a5ed056875a72da4ee",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.7797,
+       "cpu_seconds": 0.72,
+       "peak_rss_bytes": 7831552,
+       "load_1m": 10.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.3588,
+       "cpu_seconds": 0.34,
+       "peak_rss_bytes": 4816896,
+       "load_1m": 10.5
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 2311224,
+     "archive_sha256": "bb6ff7953ed8188a9ff48bd0148e28c6b13a988cccb5480f6d5d501317847a63",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.2209,
+       "cpu_seconds": 1.18,
+       "peak_rss_bytes": 72089600,
+       "load_1m": 10.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.4361,
+       "cpu_seconds": 1.4,
+       "peak_rss_bytes": 72007680,
+       "load_1m": 10.5
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 2181310,
+     "archive_sha256": "c3adcf84c37722ae347aaa11932c668e2c21c92fd78e341e36febcf7cdf11c75",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 31.2378,
+       "cpu_seconds": 30.88,
+       "peak_rss_bytes": 252788736,
+       "load_1m": 10.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 33.0607,
+       "cpu_seconds": 32.3,
+       "peak_rss_bytes": 246906880,
+       "load_1m": 11.1
+      }
+     ]
+    }
+   }
+  },
+  "nci": {
+   "bytes": 33553445,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 1035588,
+     "archive_sha256": "ff2d4b05a4e9c87ee5299a15f9d99d1490cca7bd01491af625276614ded44843",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 132.6886,
+       "cpu_seconds": 126.07,
+       "peak_rss_bytes": 255885312,
+       "load_1m": 26.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 110.569,
+       "cpu_seconds": 88.47,
+       "peak_rss_bytes": 230686720,
+       "load_1m": 44.6
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 1449272,
+     "archive_sha256": "e287683be80db2b84d754fdfe0657c7035f976dcd739be2c5521584fed34de10",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 25.401,
+       "cpu_seconds": 24.2,
+       "peak_rss_bytes": 345440256,
+       "load_1m": 53.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.3274,
+       "cpu_seconds": 0.27,
+       "peak_rss_bytes": 35553280,
+       "load_1m": 53.5
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 1664770,
+     "archive_sha256": "06e1f1b8cb3e9095c6465ca2ab2696c6c1d1c4495bf16eb35c7fe70a6132a172",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 20.6572,
+       "cpu_seconds": 19.87,
+       "peak_rss_bytes": 96616448,
+       "load_1m": 52.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.069,
+       "cpu_seconds": 0.03,
+       "peak_rss_bytes": 13533184,
+       "load_1m": 52.8
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 1578184,
+     "archive_sha256": "539079be559c725a42e062683ed9eb4134c3ca21e0a6118e89a15aef6daa3c4a",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 39.1702,
+       "cpu_seconds": 32.75,
+       "peak_rss_bytes": 456638464,
+       "load_1m": 50.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0614,
+       "cpu_seconds": 0.03,
+       "peak_rss_bytes": 38453248,
+       "load_1m": 50.8
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 1519768,
+     "archive_sha256": "d05234578b69503068f4597002af3cc03b1efa16f19e90fb60836406c4ce77fb",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 86.9426,
+       "cpu_seconds": 72.78,
+       "peak_rss_bytes": 211845120,
+       "load_1m": 42.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0604,
+       "cpu_seconds": 0.03,
+       "peak_rss_bytes": 19841024,
+       "load_1m": 42.0
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 1812734,
+     "archive_sha256": "5510d13d670be5bbcaf8e1c628a21a4913b3380a0de325cb1cf9010c562d2edb",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 5.3709,
+       "cpu_seconds": 4.97,
+       "peak_rss_bytes": 7847936,
+       "load_1m": 40.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.2873,
+       "cpu_seconds": 1.12,
+       "peak_rss_bytes": 4833280,
+       "load_1m": 40.0
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 2191111,
+     "archive_sha256": "dd04a58e3c8f19b44bbccbcb6eb3f8723e079d81ef8846c09da2dd9250a85f4c",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.1192,
+       "cpu_seconds": 1.0,
+       "peak_rss_bytes": 27049984,
+       "load_1m": 38.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.3784,
+       "cpu_seconds": 1.13,
+       "peak_rss_bytes": 27033600,
+       "load_1m": 38.2
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 1251109,
+     "archive_sha256": "b28c1049dabf84a1662448ad625770b1304ae66c50e1ea4687332509b619b1ca",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 91.7736,
+       "cpu_seconds": 86.95,
+       "peak_rss_bytes": 656359424,
+       "load_1m": 31.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 80.1209,
+       "cpu_seconds": 77.81,
+       "peak_rss_bytes": 712409088,
+       "load_1m": 26.5
+      }
+     ]
+    }
+   }
+  },
+  "ooffice": {
+   "bytes": 6152192,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 1806898,
+     "archive_sha256": "8c2bed1e578770e74df6f42da1df5c971f497f1ce97099fe0f57bbe4f55ed282",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 16.5949,
+       "cpu_seconds": 16.26,
+       "peak_rss_bytes": 234291200,
+       "load_1m": 27.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 13.077,
+       "cpu_seconds": 12.94,
+       "peak_rss_bytes": 210878464,
+       "load_1m": 28.5
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 2427224,
+     "archive_sha256": "86053d86be578825b5a19737a3c1ca3873afac09e80b1a3aca508ad54a54964d",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.7664,
+       "cpu_seconds": 1.58,
+       "peak_rss_bytes": 125091840,
+       "load_1m": 29.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0918,
+       "cpu_seconds": 0.08,
+       "peak_rss_bytes": 8159232,
+       "load_1m": 29.1
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 2596778,
+     "archive_sha256": "924555ef56d02c6227bc821e46c3e85213ac84f2afed82f567e1ca46e7de02c9",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.3054,
+       "cpu_seconds": 1.28,
+       "peak_rss_bytes": 94797824,
+       "load_1m": 29.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0145,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 10174464,
+       "load_1m": 29.1
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 2596600,
+     "archive_sha256": "8b00fd4d77d8b50647ac9c647b9d8e47a2d1efe41a02ac3ca7b10daeb12a1190",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.3572,
+       "cpu_seconds": 1.34,
+       "peak_rss_bytes": 149504000,
+       "load_1m": 29.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0205,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 10698752,
+       "load_1m": 29.1
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 2478855,
+     "archive_sha256": "1ff6721c78e6ce2307012081e7569be7e20c5a0b8c4b0298712ae716dd40e350",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 10.5366,
+       "cpu_seconds": 10.42,
+       "peak_rss_bytes": 136740864,
+       "load_1m": 31.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0329,
+       "cpu_seconds": 0.02,
+       "peak_rss_bytes": 9682944,
+       "load_1m": 31.8
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 2862526,
+     "archive_sha256": "cc3873fadefb2b0cf64318fa517ef8dd6265808c3f4a602320673754a3ffd176",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.3619,
+       "cpu_seconds": 0.28,
+       "peak_rss_bytes": 7847936,
+       "load_1m": 31.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.182,
+       "cpu_seconds": 0.15,
+       "peak_rss_bytes": 4833280,
+       "load_1m": 31.8
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 2524207,
+     "archive_sha256": "ca2d7496108d0b846b6fa821392b54d0259b356cbc7cf401a2c92a5a37d3e33c",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.8943,
+       "cpu_seconds": 0.86,
+       "peak_rss_bytes": 87277568,
+       "load_1m": 34.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.0826,
+       "cpu_seconds": 1.06,
+       "peak_rss_bytes": 87195648,
+       "load_1m": 34.2
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 1766555,
+     "archive_sha256": "cc3ae9f5f8c0f4b4f74f70ae9e95f2c9bc882dc5cb5f49224e9c7d0c15cc2314",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 12.9421,
+       "cpu_seconds": 12.76,
+       "peak_rss_bytes": 192856064,
+       "load_1m": 33.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 13.4269,
+       "cpu_seconds": 13.35,
+       "peak_rss_bytes": 193478656,
+       "load_1m": 31.3
+      }
+     ]
+    }
+   }
+  },
+  "osdb": {
+   "bytes": 10085684,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 2131288,
+     "archive_sha256": "da4fccf72d2ca17111d097d5854d3c45eb11df2351ac78393c846f4627db07ff",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 27.2827,
+       "cpu_seconds": 27.18,
+       "peak_rss_bytes": 233242624,
+       "load_1m": 31.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 21.9986,
+       "cpu_seconds": 21.3,
+       "peak_rss_bytes": 213516288,
+       "load_1m": 36.4
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 2844556,
+     "archive_sha256": "98acf56b2be7fff191e272de1fbbb52654e5daae62fbdcffd5f1fd48b7eb4eaf",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 3.4916,
+       "cpu_seconds": 3.31,
+       "peak_rss_bytes": 159514624,
+       "load_1m": 39.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.1159,
+       "cpu_seconds": 0.1,
+       "peak_rss_bytes": 12091392,
+       "load_1m": 39.4
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 3100175,
+     "archive_sha256": "7ffc706126c47714afdb1e568132e3f2f5dcb4431f9d7812164dcd7ca590bc3c",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 3.0932,
+       "cpu_seconds": 2.85,
+       "peak_rss_bytes": 96124928,
+       "load_1m": 39.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0555,
+       "cpu_seconds": 0.01,
+       "peak_rss_bytes": 13451264,
+       "load_1m": 39.4
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 3099939,
+     "archive_sha256": "8dc684a6e0971c7a2c8ba6269cb7c1c413efffbd72de6e2bfd42fcbd97595983",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 3.5699,
+       "cpu_seconds": 3.31,
+       "peak_rss_bytes": 285294592,
+       "load_1m": 42.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0244,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 14745600,
+       "load_1m": 42.2
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 2816278,
+     "archive_sha256": "1825e8daf3a75b12a635616fd361d83ed568dc1d5d24f210f1ea1bf34a47cda3",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 15.9777,
+       "cpu_seconds": 13.31,
+       "peak_rss_bytes": 151633920,
+       "load_1m": 40.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0382,
+       "cpu_seconds": 0.02,
+       "peak_rss_bytes": 13139968,
+       "load_1m": 40.3
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 2802792,
+     "archive_sha256": "1adaad6b614f0739f0a8401eaee34923af1284df70c1fe842dd3cab4cf334612",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.6238,
+       "cpu_seconds": 0.48,
+       "peak_rss_bytes": 7815168,
+       "load_1m": 40.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.7829,
+       "cpu_seconds": 0.53,
+       "peak_rss_bytes": 4816896,
+       "load_1m": 40.3
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 2374588,
+     "archive_sha256": "416a8a9f3c0c7361e467a7fefe36203894d5067bee2b35ed323eb3655c055549",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.4134,
+       "cpu_seconds": 1.23,
+       "peak_rss_bytes": 66322432,
+       "load_1m": 39.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.5022,
+       "cpu_seconds": 1.36,
+       "peak_rss_bytes": 66174976,
+       "load_1m": 39.2
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 2204743,
+     "archive_sha256": "9c3a955a7bd46a35c6c9fc1aa3b7c445263ed01c4c4e29c975761febc9ac666c",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 26.4608,
+       "cpu_seconds": 23.84,
+       "peak_rss_bytes": 294010880,
+       "load_1m": 37.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 23.8807,
+       "cpu_seconds": 23.34,
+       "peak_rss_bytes": 291209216,
+       "load_1m": 48.5
+      }
+     ]
+    }
+   }
+  },
+  "reymont": {
+   "bytes": 6627202,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 897476,
+     "archive_sha256": "3ca2090f597b6e3fd19e1698b1a6fff90be695b9cd25db4d00ea6b2f18638493",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 16.9929,
+       "cpu_seconds": 15.93,
+       "peak_rss_bytes": 232996864,
+       "load_1m": 42.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 11.9025,
+       "cpu_seconds": 11.56,
+       "peak_rss_bytes": 211075072,
+       "load_1m": 40.5
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 1315592,
+     "archive_sha256": "c008afe52bf1d146f25510af3d144b1afc20ba8116599701b211937a1959495b",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 2.6069,
+       "cpu_seconds": 2.57,
+       "peak_rss_bytes": 129384448,
+       "load_1m": 40.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0498,
+       "cpu_seconds": 0.03,
+       "peak_rss_bytes": 8634368,
+       "load_1m": 40.5
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 1347379,
+     "archive_sha256": "c5d41f1f49205371e362e109f4b629a04107ed9f7226ea026559cea9c82b41b6",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 2.2752,
+       "cpu_seconds": 2.23,
+       "peak_rss_bytes": 94961664,
+       "load_1m": 40.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0125,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 10616832,
+       "load_1m": 40.3
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 1347169,
+     "archive_sha256": "1c2382cd616f7ead131d386a726322154d416f65461e005e500adfc3ac5eb725",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 2.6263,
+       "cpu_seconds": 2.57,
+       "peak_rss_bytes": 149569536,
+       "load_1m": 40.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.014,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 10616832,
+       "load_1m": 40.3
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 1332158,
+     "archive_sha256": "2acbe45319983479322c7b91660a9e71f832b0be481db40b062f55f84a53b734",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 7.6633,
+       "cpu_seconds": 7.43,
+       "peak_rss_bytes": 111067136,
+       "load_1m": 37.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0175,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 9764864,
+       "load_1m": 37.9
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 1246230,
+     "archive_sha256": "15b7f599293b09997f097321191dcc30a1f5e265ed3bfc455f2fb4ed661da966",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.3045,
+       "cpu_seconds": 0.28,
+       "peak_rss_bytes": 7847936,
+       "load_1m": 37.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.1864,
+       "cpu_seconds": 0.15,
+       "peak_rss_bytes": 4816896,
+       "load_1m": 37.9
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 1071802,
+     "archive_sha256": "c0a58dcf676ca013ce606b0556a7dbf1d7365e95801fcc9646a6c364d457cec3",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.5,
+       "cpu_seconds": 0.41,
+       "peak_rss_bytes": 30900224,
+       "load_1m": 37.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.4018,
+       "cpu_seconds": 0.38,
+       "peak_rss_bytes": 30867456,
+       "load_1m": 37.9
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 956504,
+     "archive_sha256": "4dbb6dcc38aaeb3bf2b67820018d963fd14ffd6a7d5bfadf340207a13cdb3fec",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 14.648,
+       "cpu_seconds": 14.46,
+       "peak_rss_bytes": 221462528,
+       "load_1m": 39.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 14.8854,
+       "cpu_seconds": 14.78,
+       "peak_rss_bytes": 221364224,
+       "load_1m": 42.9
+      }
+     ]
+    }
+   }
+  },
+  "samba": {
+   "bytes": 21606400,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 2847680,
+     "archive_sha256": "3fbcfa1abfbd93fa7b51ea79a45dc76bfe31b43864d2e051a5eea8befda68b3f",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 49.4671,
+       "cpu_seconds": 49.05,
+       "peak_rss_bytes": 248152064,
+       "load_1m": 53.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 42.6528,
+       "cpu_seconds": 41.17,
+       "peak_rss_bytes": 224968704,
+       "load_1m": 41.1
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 3739524,
+     "archive_sha256": "4b40cabdd6ab4cd61ce116a9f4e5ed7a3c5c9698297c6eb2059c82b27523de07",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 7.8129,
+       "cpu_seconds": 7.72,
+       "peak_rss_bytes": 264192000,
+       "load_1m": 39.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.1556,
+       "cpu_seconds": 0.14,
+       "peak_rss_bytes": 23609344,
+       "load_1m": 39.5
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 3896387,
+     "archive_sha256": "c5720173bd323df872c4c85a64f0f5ece56606769128d4abadb611aeb2298a83",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 4.8642,
+       "cpu_seconds": 4.82,
+       "peak_rss_bytes": 97124352,
+       "load_1m": 37.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0277,
+       "cpu_seconds": 0.01,
+       "peak_rss_bytes": 13631488,
+       "load_1m": 37.4
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 3866650,
+     "archive_sha256": "8f44d1ca55805be6b9a997b43da89f7e8294f06904ae65be7547286ecc099872",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 8.4064,
+       "cpu_seconds": 8.33,
+       "peak_rss_bytes": 432029696,
+       "load_1m": 36.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0196,
+       "cpu_seconds": 0.01,
+       "peak_rss_bytes": 26116096,
+       "load_1m": 36.0
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 3766340,
+     "archive_sha256": "544acbbb4b6a19435f4e32c84953c98992da45dc727281be17d5b05fb14dbbac",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 21.9114,
+       "cpu_seconds": 21.75,
+       "peak_rss_bytes": 239747072,
+       "load_1m": 35.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0401,
+       "cpu_seconds": 0.02,
+       "peak_rss_bytes": 20545536,
+       "load_1m": 35.4
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 4549759,
+     "archive_sha256": "8dd75980eae4783d11e5beca713ec4210d03dc88b4d362c4d2613319806781e2",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.887,
+       "cpu_seconds": 0.87,
+       "peak_rss_bytes": 7831552,
+       "load_1m": 35.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.4022,
+       "cpu_seconds": 0.36,
+       "peak_rss_bytes": 4816896,
+       "load_1m": 35.4
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 3985763,
+     "archive_sha256": "5ebbceb65a41ab205093db1d3b919f4b652d6c5bc2b8173a797a2e9094d74213",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.43,
+       "cpu_seconds": 1.38,
+       "peak_rss_bytes": 127156224,
+       "load_1m": 33.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.6342,
+       "cpu_seconds": 1.6,
+       "peak_rss_bytes": 127090688,
+       "load_1m": 33.8
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 3053823,
+     "archive_sha256": "b353d56de965152a9f3943d696699ed72bdade08be02bc2fca086e7ad1ceb113",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 50.6745,
+       "cpu_seconds": 50.27,
+       "peak_rss_bytes": 543817728,
+       "load_1m": 26.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 50.8363,
+       "cpu_seconds": 50.72,
+       "peak_rss_bytes": 554778624,
+       "load_1m": 27.1
+      }
+     ]
+    }
+   }
+  },
+  "sao": {
+   "bytes": 7251944,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 3775302,
+     "archive_sha256": "60b9e983bd64dbba861412369b8ac1d297f20c4ce5eaac97266c8670d07c9e0e",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 22.1176,
+       "cpu_seconds": 22.04,
+       "peak_rss_bytes": 229933056,
+       "load_1m": 28.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 18.9966,
+       "cpu_seconds": 18.61,
+       "peak_rss_bytes": 210157568,
+       "load_1m": 32.4
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 4425664,
+     "archive_sha256": "e7b7385921dbdd299939447204c16f76ceb67d292b2d2b7420330c9efc0b485a",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.967,
+       "cpu_seconds": 1.95,
+       "peak_rss_bytes": 134807552,
+       "load_1m": 32.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.1591,
+       "cpu_seconds": 0.15,
+       "peak_rss_bytes": 9256960,
+       "load_1m": 32.4
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 5000576,
+     "archive_sha256": "84bcc6b8cd16e934c2adbb2dc126624af9d1456cf13bdfb3627a708a346d5558",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.4898,
+       "cpu_seconds": 1.47,
+       "peak_rss_bytes": 95617024,
+       "load_1m": 32.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0152,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 11321344,
+       "load_1m": 32.4
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 5000576,
+     "archive_sha256": "84bcc6b8cd16e934c2adbb2dc126624af9d1456cf13bdfb3627a708a346d5558",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.4219,
+       "cpu_seconds": 1.41,
+       "peak_rss_bytes": 150159360,
+       "load_1m": 32.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0148,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 11321344,
+       "load_1m": 32.9
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 4586092,
+     "archive_sha256": "b7aa3e03bf9ebbb722512d94836e7fa09ea80b5856b92a2a01c23f528e4dea69",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 10.8151,
+       "cpu_seconds": 10.76,
+       "peak_rss_bytes": 120324096,
+       "load_1m": 32.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0492,
+       "cpu_seconds": 0.03,
+       "peak_rss_bytes": 10371072,
+       "load_1m": 32.6
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 4940524,
+     "archive_sha256": "99eb682a310de9a0f1426e988bcc16b3ed024fa732100e3b6c727d45f6949075",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.4075,
+       "cpu_seconds": 0.38,
+       "peak_rss_bytes": 7831552,
+       "load_1m": 32.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.2531,
+       "cpu_seconds": 0.2,
+       "peak_rss_bytes": 4816896,
+       "load_1m": 32.6
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 4774471,
+     "archive_sha256": "749e02e3dd92379272d659509ff24f7263694f2d82aa80d06dc0dd1cb131c969",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.6093,
+       "cpu_seconds": 1.58,
+       "peak_rss_bytes": 93962240,
+       "load_1m": 32.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 2.1297,
+       "cpu_seconds": 1.95,
+       "peak_rss_bytes": 93913088,
+       "load_1m": 34.4
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 3899259,
+     "archive_sha256": "29973cf090e25205ce9170d137c0dbcf1621e0cbb70aca750d093492817bd701",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 28.9691,
+       "cpu_seconds": 22.28,
+       "peak_rss_bytes": 201474048,
+       "load_1m": 50.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 21.634,
+       "cpu_seconds": 21.42,
+       "peak_rss_bytes": 206487552,
+       "load_1m": 43.5
+      }
+     ]
+    }
+   }
+  },
+  "webster": {
+   "bytes": 41458703,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 5556999,
+     "archive_sha256": "ab792149fa02158770374117b14106ece9c1e5d2da29ed68c3b4b52e12a9e92f",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 93.7716,
+       "cpu_seconds": 93.31,
+       "peak_rss_bytes": 251379712,
+       "load_1m": 28.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 74.8974,
+       "cpu_seconds": 73.98,
+       "peak_rss_bytes": 232144896,
+       "load_1m": 27.4
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 8368672,
+     "archive_sha256": "75f205c329f629feaf515e55750fe3f0cda2e93b563b0ca3e3d9b94b3bd2882c",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 30.159,
+       "cpu_seconds": 26.57,
+       "peak_rss_bytes": 441909248,
+       "load_1m": 29.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.4031,
+       "cpu_seconds": 0.34,
+       "peak_rss_bytes": 43466752,
+       "load_1m": 29.1
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 8679940,
+     "archive_sha256": "9a9f8554993aca21abec9baacc7d22191d086ba44abe08e68a6a29ed11bf8321",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 21.2093,
+       "cpu_seconds": 19.33,
+       "peak_rss_bytes": 96862208,
+       "load_1m": 28.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0476,
+       "cpu_seconds": 0.04,
+       "peak_rss_bytes": 13041664,
+       "load_1m": 28.5
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 8430658,
+     "archive_sha256": "bbbb30ce479664904382c7fe116b0325a0be8e312824b49e31cc58aada05389a",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 29.386,
+       "cpu_seconds": 25.02,
+       "peak_rss_bytes": 712753152,
+       "load_1m": 35.7
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.047,
+       "cpu_seconds": 0.04,
+       "peak_rss_bytes": 46366720,
+       "load_1m": 35.7
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 8428575,
+     "archive_sha256": "7177f036b1fb972d10199c3fa3844f646756cebdb49fe495c2550c0c4b3418fc",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 53.6077,
+       "cpu_seconds": 53.03,
+       "peak_rss_bytes": 308822016,
+       "load_1m": 31.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0733,
+       "cpu_seconds": 0.06,
+       "peak_rss_bytes": 20086784,
+       "load_1m": 31.4
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 8644714,
+     "archive_sha256": "4001d84df5964f584daf0551a5f6a8bb8150608ceca49ff4ccbfb4dceb8ee9d6",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 2.0845,
+       "cpu_seconds": 2.05,
+       "peak_rss_bytes": 7831552,
+       "load_1m": 31.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.0023,
+       "cpu_seconds": 0.93,
+       "peak_rss_bytes": 4833280,
+       "load_1m": 31.4
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 6396369,
+     "archive_sha256": "8525b29aa9479eacc94d9d9f0877890b23d9ae8520bce55a80a5862162f94e14",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 4.6107,
+       "cpu_seconds": 4.5,
+       "peak_rss_bytes": 160481280,
+       "load_1m": 32.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 4.4822,
+       "cpu_seconds": 4.44,
+       "peak_rss_bytes": 160071680,
+       "load_1m": 32.0
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 5666837,
+     "archive_sha256": "989fd978d9ac726a49eab7a431f8007cf1d462f536610b1e39bd1d0b9b618916",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 88.3406,
+       "cpu_seconds": 85.43,
+       "peak_rss_bytes": 843808768,
+       "load_1m": 29.7
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 89.2741,
+       "cpu_seconds": 87.73,
+       "peak_rss_bytes": 860930048,
+       "load_1m": 26.8
+      }
+     ]
+    }
+   }
+  },
+  "x-ray": {
+   "bytes": 8474240,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 3482478,
+     "archive_sha256": "dd07e226be0040c0f0b67a200a796f87c782143aeab47d1bd98f99f0305dbd74",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 24.9557,
+       "cpu_seconds": 24.82,
+       "peak_rss_bytes": 237043712,
+       "load_1m": 21.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 19.3491,
+       "cpu_seconds": 19.31,
+       "peak_rss_bytes": 211271680,
+       "load_1m": 22.2
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 4491264,
+     "archive_sha256": "6e64e693062b6557102bd21384a8a0bf7e014533d91feb69580ba610e81c6811",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 2.3075,
+       "cpu_seconds": 2.28,
+       "peak_rss_bytes": 146030592,
+       "load_1m": 22.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.1718,
+       "cpu_seconds": 0.15,
+       "peak_rss_bytes": 10485760,
+       "load_1m": 22.1
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 5129827,
+     "archive_sha256": "8788e3bbd6e75f49e7c998a496eaca3ec0183f1c72702a614b5967269f520c09",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 2.2067,
+       "cpu_seconds": 2.2,
+       "peak_rss_bytes": 97042432,
+       "load_1m": 22.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0192,
+       "cpu_seconds": 0.01,
+       "peak_rss_bytes": 12533760,
+       "load_1m": 22.1
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 5129828,
+     "archive_sha256": "bafa065a90f4693463d07163627e9302a15af1106ef9335c69d54ae5e3ddebf0",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 2.3939,
+       "cpu_seconds": 2.38,
+       "peak_rss_bytes": 290013184,
+       "load_1m": 21.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0191,
+       "cpu_seconds": 0.01,
+       "peak_rss_bytes": 12550144,
+       "load_1m": 21.9
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 4682753,
+     "archive_sha256": "ce28a5fcfa7b480ba099bca3ba0a0f723c1f1828976a57aceaa045c191955d28",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 15.8147,
+       "cpu_seconds": 15.23,
+       "peak_rss_bytes": 278904832,
+       "load_1m": 25.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0572,
+       "cpu_seconds": 0.04,
+       "peak_rss_bytes": 11780096,
+       "load_1m": 25.6
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 4051112,
+     "archive_sha256": "1233211ff0d01c923f1b2d0b86d883a35b7326f58982a34d399621d85921deb2",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.3851,
+       "cpu_seconds": 0.37,
+       "peak_rss_bytes": 7831552,
+       "load_1m": 25.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.379,
+       "cpu_seconds": 0.28,
+       "peak_rss_bytes": 4833280,
+       "load_1m": 25.6
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 3850896,
+     "archive_sha256": "a92609d47dc1f1eaf13dd95b70d63a2430f135b695d60759fd0da8db1b9bac6f",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.9619,
+       "cpu_seconds": 1.87,
+       "peak_rss_bytes": 128221184,
+       "load_1m": 24.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 2.0386,
+       "cpu_seconds": 2.0,
+       "peak_rss_bytes": 129204224,
+       "load_1m": 24.1
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 3669704,
+     "archive_sha256": "c72780aca3af852daeeb2ac6b95d139efb635d3900bb29a1ec30f34cda00309a",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 18.9581,
+       "cpu_seconds": 18.8,
+       "peak_rss_bytes": 251297792,
+       "load_1m": 22.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 19.0013,
+       "cpu_seconds": 18.87,
+       "peak_rss_bytes": 248315904,
+       "load_1m": 23.3
+      }
+     ]
+    }
+   }
+  },
+  "xml": {
+   "bytes": 5345280,
+   "methods": {
+    "soul-cm": {
+     "archive_bytes": 294750,
+     "archive_sha256": "2818ae62399e2251893b055f3e0ea1e3617eea9fb9c8989c2434babe30a20ea9",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 11.6605,
+       "cpu_seconds": 11.56,
+       "peak_rss_bytes": 227688448,
+       "load_1m": 23.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 8.4354,
+       "cpu_seconds": 8.39,
+       "peak_rss_bytes": 209158144,
+       "load_1m": 25.5
+      }
+     ]
+    },
+    "xz-9e": {
+     "archive_bytes": 434892,
+     "archive_sha256": "fa536cba05ed5c3e2db62a76e605e2ecce84bbed367c4be7397983c11de06f74",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.9629,
+       "cpu_seconds": 0.94,
+       "peak_rss_bytes": 117833728,
+       "load_1m": 25.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0274,
+       "cpu_seconds": 0.01,
+       "peak_rss_bytes": 7356416,
+       "load_1m": 25.5
+      }
+     ]
+    },
+    "zstd-19": {
+     "archive_bytes": 452695,
+     "archive_sha256": "5aac68c5840b72a0c3e7cbf8be55bf0d31d989c2a6db8f7c394a4e54aceb5608",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.9677,
+       "cpu_seconds": 0.95,
+       "peak_rss_bytes": 90423296,
+       "load_1m": 25.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0105,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 8617984,
+       "load_1m": 25.5
+      }
+     ]
+    },
+    "zstd-22-long": {
+     "archive_bytes": 451132,
+     "archive_sha256": "88e8609424bcde94e58691c00323e1a5e52c66f54edd4a2634eed524224e3f2d",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.7217,
+       "cpu_seconds": 1.7,
+       "peak_rss_bytes": 145801216,
+       "load_1m": 25.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0097,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 8503296,
+       "load_1m": 25.5
+      }
+     ]
+    },
+    "brotli-11-lw24": {
+     "archive_bytes": 430566,
+     "archive_sha256": "2bf1994b02ff1c469169ae20713cbe716602cc99af2f91fe54fc000fcaee164d",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 4.1567,
+       "cpu_seconds": 4.12,
+       "peak_rss_bytes": 76726272,
+       "load_1m": 25.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0108,
+       "cpu_seconds": 0.0,
+       "peak_rss_bytes": 8454144,
+       "load_1m": 25.4
+      }
+     ]
+    },
+    "bzip2-9": {
+     "archive_bytes": 441186,
+     "archive_sha256": "0aabaf9f4690cba2e8e8bb922cc386fc202e93bb1980747530cd8408a6ee4215",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.3088,
+       "cpu_seconds": 0.3,
+       "peak_rss_bytes": 7847936,
+       "load_1m": 25.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.0774,
+       "cpu_seconds": 0.06,
+       "peak_rss_bytes": 4816896,
+       "load_1m": 25.4
+      }
+     ]
+    },
+    "7z-ppmd": {
+     "archive_bytes": 436466,
+     "archive_sha256": "b23262f20b4c2c0ed8d7933a592f120dae0e00d5114c3d165bde1deb6e662327",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.1247,
+       "cpu_seconds": 0.1,
+       "peak_rss_bytes": 23920640,
+       "load_1m": 25.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.1336,
+       "cpu_seconds": 0.12,
+       "peak_rss_bytes": 23904256,
+       "load_1m": 25.4
+      }
+     ]
+    },
+    "zpaq-m5": {
+     "archive_bytes": 326947,
+     "archive_sha256": "d59f657ed00dc1947a6fe4a7da8ace6ebbe1e04a80877d4b02bd9a7636ef51bd",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 9.871,
+       "cpu_seconds": 9.72,
+       "peak_rss_bytes": 203587584,
+       "load_1m": 26.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 10.7618,
+       "cpu_seconds": 10.53,
+       "peak_rss_bytes": 209125376,
+       "load_1m": 31.3
+      }
+     ]
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-23T19:09:41+00:00"
+}
