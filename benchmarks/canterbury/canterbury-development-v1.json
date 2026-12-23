@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "corpus": "Canterbury Corpus, standard eleven files",
+  "scope": "External development reference. Held-out scoring and milestone qualification use separate preregistered data.",
+  "frozen_utc": "2026-12-22T10:52:04.360522+00:00",
+  "official_listing": "https://corpus.canterbury.ac.nz/descriptions/",
+  "university_paper": "https://corpus.canterbury.ac.nz/research/corpus.pdf",
+  "official_archive": "https://corpus.canterbury.ac.nz/resources/cantrbry.tar.gz",
+  "official_archive_observation": "HTTP 503 on local direct request. Sizes match the University listing and table in Powell. Exact files corroborated through two pinned mirrors.",
+  "rights_source": "https://www.corpus.canterbury.ac.nz/research/evaluate.pdf#page=1",
+  "rights_note": "The curator describes public-domain material as a corpus selection criterion. File-specific redistribution rights were not audited. Corpus bytes are re-fetched for local benchmarking; only methods, provenance and numeric evidence are retained.",
+  "source_verification": "Exact byte comparison and matching SHA-256 for every file across separately hosted pinned Git repositories. Official archive contents could not be retrieved for comparison.",
+  "candidate": {
+    "version": "0.1.0",
+    "release_commit": "be43629cd2a52d06d3d1184a2c51ff6d4e3fe206",
+    "build_commit": "b1b927661342e9db4074fd6e78f0cbcb96f15ebc",
+    "tree": "d10c55fb5f00715336ebb424249504d3f90b36a5",
+    "comparator_sha256": "fdee17ed9e497dd7f1b7ba3c752a808bc208c8249f28182077f3e706e66a34e9"
+  },
+  "baseline_options": {
+    "raw": {
+      "description": "Store the source bytes verbatim"
+    },
+    "gzip": {
+      "encode_args": [
+        "-n",
+        "-6",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    },
+    "lz4": {
+      "encode_args": [
+        "-1",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    },
+    "zstd": {
+      "encode_args": [
+        "-q",
+        "-3",
+        "-c"
+      ],
+      "decode_args": [
+        "-q",
+        "-dc"
+      ]
+    },
+    "brotli": {
+      "encode_args": [
+        "-q",
+        "5",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    },
+    "xz": {
+      "encode_args": [
+        "-6",
+        "--threads=1",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    },
+    "bzip2": {
+      "encode_args": [
+        "-6",
+        "-c"
+      ],
+      "decode_args": [
+        "-dc"
+      ]
+    }
+  },
+  "files": [
+    {
+      "file": "alice29.txt",
+      "category": "English prose",
+      "bytes": 152089,
+      "sha256": "7467306ee0feed4971260f3c87421154a05be571d944e9cb021a5713700c38f0",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/alice29.txt",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/alice29.txt",
+      "mirror_sha256": [
+        "7467306ee0feed4971260f3c87421154a05be571d944e9cb021a5713700c38f0",
+        "7467306ee0feed4971260f3c87421154a05be571d944e9cb021a5713700c38f0"
+      ]
+    },
+    {
+      "file": "asyoulik.txt",
+      "category": "Shakespeare play",
+      "bytes": 125179,
+      "sha256": "eaa3526fe53859f34ecdf255712f9ecf0b2c903451d4755b2edaa2e2599cb0fc",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/asyoulik.txt",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/asyoulik.txt",
+      "mirror_sha256": [
+        "eaa3526fe53859f34ecdf255712f9ecf0b2c903451d4755b2edaa2e2599cb0fc",
+        "eaa3526fe53859f34ecdf255712f9ecf0b2c903451d4755b2edaa2e2599cb0fc"
+      ]
+    },
+    {
+      "file": "cp.html",
+      "category": "HTML",
+      "bytes": 24603,
+      "sha256": "e0cd21cef5b6c4069461e949be100080c3ce887de6f1dd8626c480528efaaf61",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/cp.html",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/cp.html",
+      "mirror_sha256": [
+        "e0cd21cef5b6c4069461e949be100080c3ce887de6f1dd8626c480528efaaf61",
+        "e0cd21cef5b6c4069461e949be100080c3ce887de6f1dd8626c480528efaaf61"
+      ]
+    },
+    {
+      "file": "fields.c",
+      "category": "C source",
+      "bytes": 11150,
+      "sha256": "85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/fields.c",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/fields.c",
+      "mirror_sha256": [
+        "85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7",
+        "85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7"
+      ]
+    },
+    {
+      "file": "grammar.lsp",
+      "category": "Lisp source",
+      "bytes": 3721,
+      "sha256": "1b0805dfc0ae706b35aac2bb4e15f02485efd24dda5dbd29de7b2f84d1a88c15",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/grammar.lsp",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/grammar.lsp",
+      "mirror_sha256": [
+        "1b0805dfc0ae706b35aac2bb4e15f02485efd24dda5dbd29de7b2f84d1a88c15",
+        "1b0805dfc0ae706b35aac2bb4e15f02485efd24dda5dbd29de7b2f84d1a88c15"
+      ]
+    },
+    {
+      "file": "kennedy.xls",
+      "category": "spreadsheet",
+      "bytes": 1029744,
+      "sha256": "9af47239ca29dfe20e633f80bbbb9a4cc9783d0803d7b2b5626f42e4c3790420",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/kennedy.xls",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/kennedy.xls",
+      "mirror_sha256": [
+        "9af47239ca29dfe20e633f80bbbb9a4cc9783d0803d7b2b5626f42e4c3790420",
+        "9af47239ca29dfe20e633f80bbbb9a4cc9783d0803d7b2b5626f42e4c3790420"
+      ]
+    },
+    {
+      "file": "lcet10.txt",
+      "category": "technical prose",
+      "bytes": 426754,
+      "sha256": "5314ba1dbb03f471df88bec6cd120a938ef60d0fd3511c5c1dce61bf7463245f",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/lcet10.txt",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/lcet10.txt",
+      "mirror_sha256": [
+        "5314ba1dbb03f471df88bec6cd120a938ef60d0fd3511c5c1dce61bf7463245f",
+        "5314ba1dbb03f471df88bec6cd120a938ef60d0fd3511c5c1dce61bf7463245f"
+      ]
+    },
+    {
+      "file": "plrabn12.txt",
+      "category": "poetry",
+      "bytes": 481861,
+      "sha256": "07e2e0b461af78c7c647cb53dab39de560198e16f799b4516eccf0fbd69f764c",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/plrabn12.txt",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/plrabn12.txt",
+      "mirror_sha256": [
+        "07e2e0b461af78c7c647cb53dab39de560198e16f799b4516eccf0fbd69f764c",
+        "07e2e0b461af78c7c647cb53dab39de560198e16f799b4516eccf0fbd69f764c"
+      ]
+    },
+    {
+      "file": "ptt5",
+      "category": "fax test data",
+      "bytes": 513216,
+      "sha256": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/ptt5",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/ptt5",
+      "mirror_sha256": [
+        "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+        "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650"
+      ]
+    },
+    {
+      "file": "sum",
+      "category": "SPARC executable bytes",
+      "bytes": 38240,
+      "sha256": "ee5733cd76ecc2f9d8ff156adc3c02a7a851051dcf43a2d56ff4ee4ff606bdb3",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/sum",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/sum",
+      "mirror_sha256": [
+        "ee5733cd76ecc2f9d8ff156adc3c02a7a851051dcf43a2d56ff4ee4ff606bdb3",
+        "ee5733cd76ecc2f9d8ff156adc3c02a7a851051dcf43a2d56ff4ee4ff606bdb3"
+      ]
+    },
+    {
+      "file": "xargs.1",
+      "category": "manual page",
+      "bytes": 4227,
+      "sha256": "c58aeb5d2d1e12751d47e7412b45784405fc30a5671b03d480fa05776e183619",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/canterbury/xargs.1",
+      "corroborating_url": "https://raw.githubusercontent.com/nabcouwer/cantrbry/110a81a54fd74b66c74ce836e44d8ca70ed346ea/xargs.1",
+      "mirror_sha256": [
+        "c58aeb5d2d1e12751d47e7412b45784405fc30a5671b03d480fa05776e183619",
+        "c58aeb5d2d1e12751d47e7412b45784405fc30a5671b03d480fa05776e183619"
+      ]
+    }
+  ]
+}
