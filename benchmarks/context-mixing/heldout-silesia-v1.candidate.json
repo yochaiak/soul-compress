@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "manifest": "heldout-silesia-v1.json",
+ "manifest_sha256": "2de1022636900f4c390ebbb46b6c406bc33221fd1d5595e1b526c08688dc5aef",
+ "frozen_utc": "2026-12-23T17:29:18+00:00",
+ "candidate": {
+  "source_commit": "b744966537bbe2207d570293cb874bf29226252f",
+  "binary_sha256": "12347d4eb498d9c16b6e006876842c1bfa34ffaa8855fc8fc9eb0545d21db968",
+  "build": "cargo build --release --offline --locked",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "encode": "soul-compress compress FILE -o ARCHIVE --method cm --level 4",
+  "decode": "soul-compress decompress ARCHIVE -o FILE"
+ },
+ "statement": "Recorded before the first run on any Silesia member. Until now the members were only hashed from the zip streams for the manifest."
+}

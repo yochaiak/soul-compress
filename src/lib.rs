@@ -1,11 +1,15 @@
-//! Streaming SOUL Compress format version 1.
+//! Streaming SOUL Compress archives.
 //!
-//! Compression, verification and decompression hold at most one block and
-//! its packed observations. File hosts should publish restored output only
-//! after decompression returns success.
+//! Version 1 ([`compress`]) stores exact Scope observations or literal blocks
+//! and holds at most one block with its packed observations. Version 2
+//! ([`cm::compress`]) codes every byte with an online-learned context-mixing
+//! model and holds that model plus two frames. [`decode`], [`decompress`] and
+//! [`verify`] read both. File hosts should publish restored output only after
+//! decompression returns success.
 
 #![forbid(unsafe_code)]
 
+pub mod cm;
 mod scope;
 
 use crc32fast::Hasher;
@@ -20,7 +24,7 @@ const SCOPE: u8 = 1;
 /// Maximum decoded size of an individual archive block.
 pub const BLOCK_BYTES: usize = 65_536;
 
-/// Complete accounting for an encoded or validated archive.
+/// Complete accounting for an encoded or validated version 1 archive.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Stats {
     pub original_bytes: u64,
@@ -29,7 +33,30 @@ pub struct Stats {
     pub scope_blocks: u64,
 }
 
-/// Write a deterministic archive of the input, returning its complete size.
+/// Complete accounting for a validated archive of either version.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Report {
+    V1(Stats),
+    V2(cm::Stats),
+}
+
+impl From<Report> for Stats {
+    /// Version 2 frames kept as raw bytes count as literal blocks. Its coded
+    /// frames have no version 1 counterpart and appear only in [`cm::Stats`].
+    fn from(report: Report) -> Self {
+        match report {
+            Report::V1(stats) => stats,
+            Report::V2(stats) => Stats {
+                original_bytes: stats.original_bytes,
+                archive_bytes: stats.archive_bytes,
+                literal_blocks: stats.stored_frames,
+                scope_blocks: 0,
+            },
+        }
+    }
+}
+
+/// Write a deterministic version 1 archive of the input, returning its complete size.
 pub fn compress(mut input: impl Read, mut output: impl Write) -> io::Result<Stats> {
     let mut stats = Stats {
         archive_bytes: MAGIC.len() as u64 + END_BYTES,
@@ -70,22 +97,39 @@ pub fn compress(mut input: impl Read, mut output: impl Write) -> io::Result<Stat
     Ok(stats)
 }
 
-/// Reconstruct an archive while enforcing the caller's total output limit.
+/// Reconstruct an archive of either version while enforcing the caller's total output limit.
 ///
 /// This writes blocks after checking each block's checksum. An error may
 /// leave previously decoded blocks in the output. Hosts publishing a file
 /// can instead stage the output until this function succeeds.
 pub fn decompress(
+    input: impl Read,
+    output: impl Write,
+    max_output_bytes: u64,
+) -> io::Result<Stats> {
+    decode(input, output, max_output_bytes).map(Stats::from)
+}
+
+/// Like [`decompress`], but report the accounting native to the archive's version.
+pub fn decode(
+    mut input: impl Read,
+    output: impl Write,
+    max_output_bytes: u64,
+) -> io::Result<Report> {
+    let mut header = [0; MAGIC.len()];
+    input.read_exact(&mut header)?;
+    match &header {
+        MAGIC => decompress_v1(input, output, max_output_bytes).map(Report::V1),
+        cm::MAGIC => cm::decompress(input, output, max_output_bytes).map(Report::V2),
+        _ => Err(invalid("unsupported archive signature or version")),
+    }
+}
+
+fn decompress_v1(
     mut input: impl Read,
     mut output: impl Write,
     max_output_bytes: u64,
 ) -> io::Result<Stats> {
-    let mut header = [0; MAGIC.len()];
-    input.read_exact(&mut header)?;
-    if &header != MAGIC {
-        return Err(invalid("unsupported archive signature or version"));
-    }
-
     let mut stats = Stats {
         archive_bytes: MAGIC.len() as u64 + END_BYTES,
         ..Stats::default()
