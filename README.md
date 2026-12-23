@@ -2,6 +2,8 @@
 
 Experimental lossless file archives built with the published SOUL Engine Rust library. The v1 archive uses exact Scope replay for blocks matching its documented coordinate layout and stores other blocks literally. Archiving one file at a time requires no service or retained model.
 
+An opt-in second method, `--method cm`, writes version 2 archives with a model that learns each file while reading it. On the held-out Silesia corpus these archives were 23.8% smaller than those of `xz -9e`, the best general-purpose command tested, and exact on every file. It is slow, at about 0.4 MB/s in both directions, and does not use SOUL Engine.
+
 ## Build and run
 
 Install Rust and Cargo. The first fetch uses the pinned dependencies in `Cargo.lock`. The executable works locally after compilation.
@@ -20,7 +22,34 @@ target/release/soul-compress benchmark dataset/
 
 On Windows, use `target/release/soul-compress.exe`. Use `-o` to choose an output path. The CLI preserves existing files and publishes a completed file through a sibling temporary file. The destination filesystem must support hard links. Decoding defaults to a 64 GiB output cap. Set a different cap with `--max-output BYTES`.
 
-`inspect` and `verify` read and check the entire archive, including reconstructed bytes, without writing a file. The CLI benchmark times archiving and verification for each direct regular file in a directory. The [archive format](docs/FORMAT.md) specifies framing, checksums, resource bounds and the Rust streaming API. Archive version 1 is experimental. A stable compatibility contract is a separate release milestone.
+`inspect` and `verify` read and check the entire archive, including reconstructed bytes, without writing a file. The CLI benchmark times archiving and verification for each direct regular file in a directory. The [archive format](docs/FORMAT.md) specifies framing, checksums, resource bounds and the Rust streaming API. Archive versions 1 and 2 are experimental. A stable compatibility contract is a separate release milestone.
+
+## Learned archives
+
+```sh
+target/release/soul-compress compress input.bin --method cm
+target/release/soul-compress decompress input.bin.soul -o restored.bin
+```
+
+`analyze` and `benchmark` accept `--method cm` as well. `decompress`, `inspect` and `verify` recognise both archive versions. Without `--method`, `compress` writes version 1 as before.
+
+The method predicts every bit from sixteen contexts of the bytes already coded, from earlier repetitions and, in records, from numeric predictions. It mixes these with weights that it keeps adjusting and codes the bit arithmetically. It parses no file format. The encoder only chooses between contexts for text, for other binary data and for fixed-length records, once per 1 MiB frame.
+
+Restoring repeats the same learning, so it takes about as much time and memory as archiving. `--level` sets the memory. Small files need less, and the largest measured file, 51 MB, reached 248 MiB at level 4:
+
+| Level | Peak memory to archive redis-7.2.4.tar | Archive bytes, from 16,732,160 |
+| --- | ---: | ---: |
+| 1 | 68 MiB | 1,735,815 |
+| 2 | 93 MiB | 1,689,774 |
+| 3 | 142 MiB | 1,658,963 |
+| 4 (default) | 233 MiB | 1,643,017 |
+
+| Corpus | Input bytes | `--method cm` | Best general-purpose total | Smaller by |
+| --- | ---: | ---: | ---: | ---: |
+| Silesia, held out and scored once | 211,938,580 | 36,937,326 | 48,456,004 (`xz -9e`) | 23.77% |
+| Canterbury, used for development | 2,810,784 | 333,804 | 490,662 (`brotli -q 11`) | 31.97% |
+
+The [benchmark report](benchmarks/context-mixing/README.md) has every file, seven compared commands, speeds, memory, losses and limits.
 
 ## Compare complete archives
 

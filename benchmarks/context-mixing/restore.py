@@ -98,6 +98,7 @@ def main():
     parser.add_argument("--warm", type=int, default=3)
     parser.add_argument("--cold", type=int, default=2)
     parser.add_argument("--work", type=Path)
+    parser.add_argument("--methods", nargs="*", choices=METHODS, default=list(METHODS))
     args = parser.parse_args()
     if args.output.exists():
         raise SystemExit(f"{args.output} exists; results are never overwritten")
@@ -128,7 +129,8 @@ def main():
 
         empty = root / "empty"
         empty.write_bytes(b"")
-        for name, options in METHODS.items():
+        for name in args.methods:
+            options = METHODS[name]
             archive = root / f"empty.{name}"
             timed([args.candidate, "compress", empty, "-o", archive, *options], out)
             runs = [timed([args.candidate, "verify", archive], out)["wall_seconds"]
@@ -140,7 +142,8 @@ def main():
             prefix(args.corpus, manifest, size * MIB, source)
             expected = digest(source)
             entry = {"bytes": size * MIB, "sha256": expected, "methods": {}}
-            for name, options in METHODS.items():
+            for name in args.methods:
+                options = METHODS[name]
                 archive = root / f"{size}.{name}"
                 encoded = timed([args.candidate, "compress", source, "-o", archive, *options], out)
                 encoded.pop("first_output_seconds")

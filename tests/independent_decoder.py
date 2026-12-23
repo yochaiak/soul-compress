@@ -8,9 +8,12 @@ from pathlib import Path
 import random
 from struct import Struct
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from zlib import crc32
 
+# Also found when this file is loaded with `runpy.run_path`.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import independent_context_mixing as context_mixing
 
 

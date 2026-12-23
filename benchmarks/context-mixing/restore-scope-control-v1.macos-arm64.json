@@ -1,0 +1,196 @@
+{
+ "version": 1,
+ "input": "Prefixes of the files of 'Generated Scope control, seed 173, from docs/performance-development.md' joined in manifest order",
+ "manifest_sha256": "90cc73fd2093cd728f8b43d19bcbc828ecb383e57ffae74bf44196735d275a16",
+ "started_utc": "2026-12-23T19:41:56+00:00",
+ "candidate": {
+  "source_commit": "b744966537bbe2207d570293cb874bf29226252f",
+  "sha256": "12347d4eb498d9c16b6e006876842c1bfa34ffaa8855fc8fc9eb0545d21db968"
+ },
+ "host": {
+  "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "uptime_at_start": "21:41  up 11:13, 1 user, load averages: 37.19 36.94 33.32"
+ },
+ "process_start": [
+  {
+   "method": "scope",
+   "archive": "empty stream",
+   "wall_seconds": [
+    0.0076,
+    0.0077,
+    0.0077,
+    0.0078,
+    0.0078,
+    0.0078,
+    0.0079,
+    0.0079,
+    0.008,
+    0.008,
+    0.008,
+    0.008,
+    0.008,
+    0.0081,
+    0.0081,
+    0.0081,
+    0.0083,
+    0.0083,
+    0.0084,
+    0.0086
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "bytes": 10485760,
+   "sha256": "1b2dbc0cd2f5cabe9f4f47425eaf06619818042c4a5cac30698cc0513b80a4a7",
+   "methods": {
+    "scope": {
+     "archive_bytes": 83376,
+     "encode": {
+      "wall_seconds": 0.0463,
+      "cpu_seconds": 0.01,
+      "peak_rss_bytes": 2048000,
+      "load_1m": 37.2
+     },
+     "warm": [
+      {
+       "wall_seconds": 0.0344,
+       "cpu_seconds": 0.01,
+       "first_output_seconds": 0.0082,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 37.2
+      },
+      {
+       "wall_seconds": 0.037,
+       "cpu_seconds": 0.01,
+       "first_output_seconds": 0.0119,
+       "peak_rss_bytes": 2048000,
+       "load_1m": 37.2
+      },
+      {
+       "wall_seconds": 0.0383,
+       "cpu_seconds": 0.01,
+       "first_output_seconds": 0.0083,
+       "peak_rss_bytes": 2048000,
+       "load_1m": 37.2
+      },
+      {
+       "wall_seconds": 0.0371,
+       "cpu_seconds": 0.01,
+       "first_output_seconds": 0.0083,
+       "peak_rss_bytes": 2048000,
+       "load_1m": 37.2
+      },
+      {
+       "wall_seconds": 0.0332,
+       "cpu_seconds": 0.01,
+       "first_output_seconds": 0.008,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 37.2
+      }
+     ],
+     "cold": [
+      {
+       "wall_seconds": 0.2816,
+       "cpu_seconds": 0.01,
+       "first_output_seconds": 0.2515,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 38.5
+      },
+      {
+       "wall_seconds": 0.0413,
+       "cpu_seconds": 0.01,
+       "first_output_seconds": 0.0112,
+       "peak_rss_bytes": 2048000,
+       "load_1m": 40.4
+      },
+      {
+       "wall_seconds": 0.0412,
+       "cpu_seconds": 0.01,
+       "first_output_seconds": 0.0112,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 40.4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bytes": 104857600,
+   "sha256": "0d7afa482dd639a412275014eef91fecdb6f1aed0b9285645d2416224d2b9505",
+   "methods": {
+    "scope": {
+     "archive_bytes": 833616,
+     "encode": {
+      "wall_seconds": 0.1972,
+      "cpu_seconds": 0.17,
+      "peak_rss_bytes": 2048000,
+      "load_1m": 40.4
+     },
+     "warm": [
+      {
+       "wall_seconds": 0.2166,
+       "cpu_seconds": 0.11,
+       "first_output_seconds": 0.0079,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 40.4
+      },
+      {
+       "wall_seconds": 0.2182,
+       "cpu_seconds": 0.11,
+       "first_output_seconds": 0.0078,
+       "peak_rss_bytes": 2048000,
+       "load_1m": 40.4
+      },
+      {
+       "wall_seconds": 0.184,
+       "cpu_seconds": 0.11,
+       "first_output_seconds": 0.0079,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 40.4
+      },
+      {
+       "wall_seconds": 0.2182,
+       "cpu_seconds": 0.11,
+       "first_output_seconds": 0.008,
+       "peak_rss_bytes": 2015232,
+       "load_1m": 40.4
+      },
+      {
+       "wall_seconds": 0.1998,
+       "cpu_seconds": 0.11,
+       "first_output_seconds": 0.0082,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 40.4
+      }
+     ],
+     "cold": [
+      {
+       "wall_seconds": 0.2849,
+       "cpu_seconds": 0.11,
+       "first_output_seconds": 0.1178,
+       "peak_rss_bytes": 2048000,
+       "load_1m": 41.1
+      },
+      {
+       "wall_seconds": 0.1612,
+       "cpu_seconds": 0.11,
+       "first_output_seconds": 0.011,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 56.4
+      },
+      {
+       "wall_seconds": 0.1596,
+       "cpu_seconds": 0.11,
+       "first_output_seconds": 0.0141,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 68.4
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "finished_utc": "2026-12-23T19:42:31+00:00"
+}
