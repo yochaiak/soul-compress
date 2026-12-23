@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "corpus": "SOUL Compress wider development set",
+  "scope": "Used for tuning the context-mixing model. Never a held-out or generalization claim.",
+  "recorded_utc": "2026-12-23T10:49:51.304115+00:00",
+  "files": [
+    {
+      "file": "calgary-bib",
+      "category": "bibliography",
+      "bytes": 111261,
+      "sha256": "0f1a13936e358191533aca4a32ff42906d1b7f641f3afb0a90458b2410419fcf",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/bib"
+    },
+    {
+      "file": "calgary-book1",
+      "category": "English novel",
+      "bytes": 768771,
+      "sha256": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/book1"
+    },
+    {
+      "file": "calgary-book2",
+      "category": "troff book",
+      "bytes": 610856,
+      "sha256": "c8538730cf2ce6a243acf3eb299c43d619b5c695d892f4884df796c13081fdf8",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/book2"
+    },
+    {
+      "file": "calgary-geo",
+      "category": "32-bit seismic floats",
+      "bytes": 102400,
+      "sha256": "913ff6f45610599020c02f543a0d5a1f46cf772412e25a568b683d23db8c447d",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/geo"
+    },
+    {
+      "file": "calgary-news",
+      "category": "Usenet batch",
+      "bytes": 377109,
+      "sha256": "7f0482f9774681429eb7021050c17966f6acf19450e170de6611e1ed953d42e8",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/news"
+    },
+    {
+      "file": "calgary-obj1",
+      "category": "VAX executable",
+      "bytes": 21504,
+      "sha256": "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/obj1"
+    },
+    {
+      "file": "calgary-obj2",
+      "category": "68k Macintosh executable",
+      "bytes": 246814,
+      "sha256": "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/obj2"
+    },
+    {
+      "file": "calgary-paper1",
+      "category": "troff paper",
+      "bytes": 53161,
+      "sha256": "8d9c42d9fa58b5bce1a8b5fae3cc27c9eb7cc7a032bc12a633d44e816497e143",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/paper1"
+    },
+    {
+      "file": "calgary-paper2",
+      "category": "troff paper",
+      "bytes": 82199,
+      "sha256": "dc4b9cf68094c632a920f4e76d0a0a8b9617b624c36928ca46a5d29798c5bbbe",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/paper2"
+    },
+    {
+      "file": "calgary-progc",
+      "category": "C source",
+      "bytes": 39611,
+      "sha256": "151377a9d6aa9b7e872000269707a15e2b038c826340628e6f4d8b4db9ec3c19",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/progc"
+    },
+    {
+      "file": "calgary-progl",
+      "category": "Lisp source",
+      "bytes": 71646,
+      "sha256": "9388db0cfb71ffbe5687d381819a5ff69cdd992d6931e0cf81a310a1caed0ba0",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/progl"
+    },
+    {
+      "file": "calgary-progp",
+      "category": "Pascal source",
+      "bytes": 49379,
+      "sha256": "d0cd70ab5f7381a8584b25fa73b3608571a17ee1042cc5c546f63b904614d1bc",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/progp"
+    },
+    {
+      "file": "calgary-trans",
+      "category": "terminal transcript",
+      "bytes": 93695,
+      "sha256": "117a00c6af3e1c57f20013a8f1b468158f70634f685a348bedb7e4069cdd576a",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/calgary/trans"
+    },
+    {
+      "file": "large-E.coli",
+      "category": "DNA",
+      "bytes": 4638690,
+      "sha256": "9125dfd87315961ef4286f3856098069e050cc3a2abe65735fe43e69d1996f40",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/large/E.coli"
+    },
+    {
+      "file": "large-bible.txt",
+      "category": "English prose",
+      "bytes": 4047392,
+      "sha256": "4e0a7e8dff7d9c82dbded57305c0ca3cdd3c4ca014db27121782fe9710f4723f",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/large/bible.txt"
+    },
+    {
+      "file": "large-world192.txt",
+      "category": "reference text",
+      "bytes": 2473400,
+      "sha256": "1aebdc97d29904b25791da9aa32be90b69d7da6dc0ac9b95512ed27ed40d2112",
+      "url": "https://raw.githubusercontent.com/pfalcon/canterbury-corpus/c380ef9dc1dc62691757fdfeebdc2f85710e1e46/large/world192.txt"
+    },
+    {
+      "file": "snappy-fireworks.jpeg",
+      "category": "JPEG control",
+      "bytes": 123093,
+      "sha256": "93b986ce7d7e361f0d3840f9d531b5f40fb6ca8c14d6d74364150e255f126512",
+      "url": "https://raw.githubusercontent.com/zlib-ng/corpora/fd01e05b0e8d1736e7178427297f3790402d4bf4/snappy/fireworks.jpeg"
+    },
+    {
+      "file": "snappy-geo.protodata",
+      "category": "protobuf",
+      "bytes": 118588,
+      "sha256": "7c2875cd6d06c954240ba644618d1e1f2a167e4541731f019de5b4c1f8080f24",
+      "url": "https://raw.githubusercontent.com/zlib-ng/corpora/fd01e05b0e8d1736e7178427297f3790402d4bf4/snappy/geo.protodata"
+    },
+    {
+      "file": "snappy-html",
+      "category": "HTML",
+      "bytes": 102400,
+      "sha256": "5912445a6d50df1079f022d7e01fa615f5d128d53bad88acbf4f49e62a7ea759",
+      "url": "https://raw.githubusercontent.com/zlib-ng/corpora/fd01e05b0e8d1736e7178427297f3790402d4bf4/snappy/html"
+    },
+    {
+      "file": "snappy-kppkn.gtb",
+      "category": "chess endgame table",
+      "bytes": 184320,
+      "sha256": "1df7e44e4ec9bad952e7716fbdba0a2208665091866ded43407d03ed9ce23c24",
+      "url": "https://raw.githubusercontent.com/zlib-ng/corpora/fd01e05b0e8d1736e7178427297f3790402d4bf4/snappy/kppkn.gtb"
+    },
+    {
+      "file": "snappy-paper-100k.pdf",
+      "category": "PDF",
+      "bytes": 102400,
+      "sha256": "60f73a051b7ca35bfec44734b2eed7736cb5c0b7f728beb7b97ade6c5e44849b",
+      "url": "https://raw.githubusercontent.com/zlib-ng/corpora/fd01e05b0e8d1736e7178427297f3790402d4bf4/snappy/paper-100k.pdf"
+    },
+    {
+      "file": "snappy-urls.10K",
+      "category": "URL list",
+      "bytes": 702087,
+      "sha256": "0319ce7fe1f51b14eace3de879fe7da15418d1525d3176c2b26c5985943a3cad",
+      "url": "https://raw.githubusercontent.com/zlib-ng/corpora/fd01e05b0e8d1736e7178427297f3790402d4bf4/snappy/urls.10K"
+    },
+    {
+      "file": "enwik8-first-16MB",
+      "category": "Wikipedia XML",
+      "bytes": 16000000,
+      "sha256": "34a534bfbe0b9c9ea5c57cb335a99f0125e8e7918e06af420e4505a348ac5ad8",
+      "url": "http://mattmahoney.net/dc/enwik8.zip",
+      "download_sha256": "547994d9980ebed1288380d652999f38a14fe291a6247c157c3d33d4932534bc",
+      "unpack": "zip",
+      "member": "enwik8",
+      "first_bytes": 16000000
+    },
+    {
+      "file": "airports.csv",
+      "category": "CSV",
+      "bytes": 12792508,
+      "sha256": "483b12afa32ba9aea47615fefef0f9250dfdc8a0bd5a53cd3d8256749b0e5204",
+      "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/0a94ee13350a96ed1572b891f7f66abe30a39b3b/airports.csv"
+    },
+    {
+      "file": "redis-7.2.4.tar",
+      "category": "source tar",
+      "bytes": 16732160,
+      "sha256": "1bf74c26a5c70fbf7099771c11a895d1257153ec5325091f0dd0356578699389",
+      "url": "https://download.redis.io/releases/redis-7.2.4.tar.gz",
+      "download_sha256": "8d104c26a154b29fd67d6568b4f375212212ad41e0c2caa3d66480e78dbd3b59",
+      "unpack": "gz"
+    },
+    {
+      "file": "python3.11-x86_64.elf",
+      "category": "x86-64 executable",
+      "bytes": 6831704,
+      "sha256": "c09bdf51cb07702306021fa676cc735e58f2673fb516ecbd63bf87e978063f95",
+      "url": "https://snapshot.debian.org/archive/debian/20240301T000000Z/pool/main/p/python3.11/python3.11-minimal_3.11.2-6_amd64.deb",
+      "download_sha256": "a72247ba64bcd1d0ace2ea8eefd7bcfaca84204def9495269526c25dd9fddc0c",
+      "unpack": "deb",
+      "member": "./usr/bin/python3.11"
+    },
+    {
+      "file": "ne_50m_countries.shp",
+      "category": "float64 geometry",
+      "bytes": 1613020,
+      "sha256": "94799b91827fb9f32c0c517d60281572abcf5e4647d19b7f52217071cc4fd30d",
+      "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries.zip",
+      "download_sha256": "5fed433373581fa648920435f937d95f2d3c0200e067409c6478dcdf1b853139",
+      "unpack": "zip",
+      "member": "ne_50m_admin_0_countries.shp"
+    },
+    {
+      "file": "ne_50m_countries.dbf",
+      "category": "fixed-width records",
+      "bytes": 786828,
+      "sha256": "4ec70fc63842df719ee1f9f7bb0469b528b1eab8099c44aea6c7339a10cacc4b",
+      "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries.zip",
+      "download_sha256": "5fed433373581fa648920435f937d95f2d3c0200e067409c6478dcdf1b853139",
+      "unpack": "zip",
+      "member": "ne_50m_admin_0_countries.dbf"
+    },
+    {
+      "file": "sipi-4.2.07.tiff",
+      "category": "24-bit RGB raster",
+      "bytes": 786572,
+      "sha256": "676c21edcc56b517ebd54764d6026d2befe7e15014ec3f0c9e6f2ce1d9ad74bf",
+      "url": "https://sipi.usc.edu/database/download.php?vol=misc&img=4.2.07"
+    },
+    {
+      "file": "sipi-5.2.10.tiff",
+      "category": "8-bit gray raster",
+      "bytes": 262278,
+      "sha256": "044ed17593bc94a5c0fff638f2c4d068f563d415980e1f61b423c778bb61c181",
+      "url": "https://sipi.usc.edu/database/download.php?vol=misc&img=5.2.10"
+    },
+    {
+      "file": "fits-uit-int16.fits",
+      "category": "16-bit astronomy raster",
+      "bytes": 538560,
+      "sha256": "facfd18c66debeb36f31f98d91440a4df9f2f79044ca788412f6453d2dd29826",
+      "url": "https://fits.gsfc.nasa.gov/samples/UITfuv2582gc.fits"
+    },
+    {
+      "file": "fits-wfpc2-float32.fits",
+      "category": "32-bit float astronomy raster",
+      "bytes": 699840,
+      "sha256": "da7c0f1b6643850856cba100e9b3e8db76b80e91583eb088635c416a2b4161b3",
+      "url": "https://fits.gsfc.nasa.gov/samples/WFPC2u5780205r_c0fx.fits"
+    },
+    {
+      "file": "esc50-1-100032-A-0.wav",
+      "category": "16-bit PCM audio",
+      "bytes": 441044,
+      "sha256": "f40a849a2375c8c63312a73dd2dd6c74007301fcc21b4be2ece29a642831e3d8",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/1-100032-A-0.wav"
+    },
+    {
+      "file": "esc50-1-17150-A-12.wav",
+      "category": "16-bit PCM audio",
+      "bytes": 441044,
+      "sha256": "3d278bc2034dfb83881491a8eec97de6f1239f0a5b8a7c02be46b5aab0a51609",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/1-17150-A-12.wav"
+    },
+    {
+      "file": "sqlite3-3450000.c",
+      "category": "C source",
+      "bytes": 9015946,
+      "sha256": "7956a38f236a6be6c0bb30c96ba4f85f19e5a69f6beb6d2c62c9d246972a6775",
+      "url": "https://www.sqlite.org/2024/sqlite-amalgamation-3450000.zip",
+      "download_sha256": "bde30d13ebdf84926ddd5e8b6df145be03a577a48fd075a087a5dd815bcdf740",
+      "unpack": "zip",
+      "member": "sqlite-amalgamation-3450000/sqlite3.c"
+    }
+  ]
+}
