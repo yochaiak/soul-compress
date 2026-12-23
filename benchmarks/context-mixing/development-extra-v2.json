@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "corpus": "SOUL Compress wider development set, additions",
+ "scope": "Used for tuning the context-mixing model. Never a held-out or generalization claim.",
+ "recorded_utc": "2026-12-23T17:22:25+00:00",
+ "note": "Fetched and used during development after development-extra-v1.json. Two ripgrep members were extracted from the release archives whose digests are given.",
+ "files": [
+  {
+   "file": "ripgrep-14.1.1-x86_64-msvc.exe",
+   "category": "Windows x64 executable (MIT/Unlicense)",
+   "bytes": 5407744,
+   "sha256": "f162b54de2adfc72d78adb1dbada2dedda111ae0a5e2f6e9500f4f909664c5d2",
+   "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-x86_64-pc-windows-msvc.zip",
+   "download_sha256": "d0f534024c42afd6cb4d38907c25cd2b249b79bbe6cc1dbee8e3e37c2b6e25a1"
+  },
+  {
+   "file": "ripgrep-14.1.1-aarch64-linux.elf",
+   "category": "Linux arm64 executable (MIT/Unlicense)",
+   "bytes": 5233424,
+   "sha256": "e07d5c85fa9ca740ff4ab8bbac60a1e11c7a5ce242435f7820a03f7c20ef6276",
+   "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-aarch64-unknown-linux-gnu.tar.gz",
+   "download_sha256": "c827481c4ff4ea10c9dc7a4022c8de5db34a5737cb74484d62eb94a95841ab2f"
+  },
+  {
+   "file": "jq-1.7.1-windows-i386.exe",
+   "category": "Windows x86 executable (MIT)",
+   "bytes": 1027584,
+   "sha256": "e4efdd6a2c463ae714ed98fd5e874fe834a3a2380e17885bd4cda1c49e5166df",
+   "url": "https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-windows-i386.exe",
+   "download_sha256": "e4efdd6a2c463ae714ed98fd5e874fe834a3a2380e17885bd4cda1c49e5166df"
+  },
+  {
+   "file": "chinook.sqlite",
+   "category": "SQLite database (MIT)",
+   "bytes": 1067008,
+   "sha256": "bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a",
+   "url": "https://github.com/lerocha/chinook-database/releases/download/v1.4.5/Chinook_Sqlite.sqlite",
+   "download_sha256": "bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a"
+  }
+ ]
+}
