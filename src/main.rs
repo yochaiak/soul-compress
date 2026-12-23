@@ -22,7 +22,8 @@ const USAGE: &str = "Usage:
 METHOD:
   --method scope             version 1 archive with Scope and literal blocks (default)
   --method cm [--level 1-4]  version 2 archive with an online-learned context-mixing
-                             model; slower, and every level doubles its memory (default 4)";
+                             model; about 0.5 MB/s, with 70 to 250 MiB of memory for
+                             levels 1 to 4 (default 4)";
 
 #[derive(Clone, Copy)]
 enum Method {

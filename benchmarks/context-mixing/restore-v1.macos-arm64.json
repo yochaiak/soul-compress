@@ -1,0 +1,276 @@
+{
+ "version": 1,
+ "input": "Prefixes of the files of 'Silesia compression corpus, twelve files' joined in manifest order",
+ "manifest_sha256": "2de1022636900f4c390ebbb46b6c406bc33221fd1d5595e1b526c08688dc5aef",
+ "started_utc": "2026-12-23T19:10:08+00:00",
+ "candidate": {
+  "source_commit": "b744966537bbe2207d570293cb874bf29226252f",
+  "sha256": "12347d4eb498d9c16b6e006876842c1bfa34ffaa8855fc8fc9eb0545d21db968"
+ },
+ "host": {
+  "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "uptime_at_start": "21:10  up 10:42, 1 user, load averages: 25.40 27.69 30.30"
+ },
+ "process_start": [
+  {
+   "method": "cm",
+   "archive": "empty stream",
+   "wall_seconds": [
+    0.0061,
+    0.0062,
+    0.0063,
+    0.0063,
+    0.0063,
+    0.0064,
+    0.0064,
+    0.0064,
+    0.0064,
+    0.0064,
+    0.0065,
+    0.0065,
+    0.0065,
+    0.0065,
+    0.0065,
+    0.0065,
+    0.0065,
+    0.0066,
+    0.0066,
+    0.0066
+   ]
+  },
+  {
+   "method": "scope",
+   "archive": "empty stream",
+   "wall_seconds": [
+    0.0059,
+    0.006,
+    0.0061,
+    0.0061,
+    0.0061,
+    0.0062,
+    0.0062,
+    0.0063,
+    0.0063,
+    0.0063,
+    0.0063,
+    0.0063,
+    0.0063,
+    0.0063,
+    0.0064,
+    0.0064,
+    0.0064,
+    0.0065,
+    0.0067,
+    0.0067
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "bytes": 10485760,
+   "sha256": "2ddda655a43d3432c65c94efb783f7aad697b62eca6cdcbea83de0184cbd58ee",
+   "methods": {
+    "cm": {
+     "archive_bytes": 2214913,
+     "encode": {
+      "wall_seconds": 23.7867,
+      "cpu_seconds": 23.68,
+      "peak_rss_bytes": 235143168,
+      "load_1m": 26.6
+     },
+     "warm": [
+      {
+       "wall_seconds": 18.3048,
+       "cpu_seconds": 18.26,
+       "first_output_seconds": 1.7853,
+       "peak_rss_bytes": 215351296,
+       "load_1m": 23.6
+      },
+      {
+       "wall_seconds": 18.2622,
+       "cpu_seconds": 18.23,
+       "first_output_seconds": 1.8113,
+       "peak_rss_bytes": 215384064,
+       "load_1m": 23.7
+      },
+      {
+       "wall_seconds": 18.2478,
+       "cpu_seconds": 18.21,
+       "first_output_seconds": 1.7753,
+       "peak_rss_bytes": 214253568,
+       "load_1m": 21.0
+      }
+     ],
+     "cold": [
+      {
+       "wall_seconds": 19.0907,
+       "cpu_seconds": 18.7,
+       "first_output_seconds": 2.1197,
+       "peak_rss_bytes": 214237184,
+       "load_1m": 23.3
+      },
+      {
+       "wall_seconds": 19.055,
+       "cpu_seconds": 18.88,
+       "first_output_seconds": 1.8341,
+       "peak_rss_bytes": 213991424,
+       "load_1m": 21.1
+      }
+     ]
+    },
+    "scope": {
+     "archive_bytes": 10487216,
+     "encode": {
+      "wall_seconds": 0.0298,
+      "cpu_seconds": 0.0,
+      "peak_rss_bytes": 2048000,
+      "load_1m": 21.1
+     },
+     "warm": [
+      {
+       "wall_seconds": 0.0193,
+       "cpu_seconds": 0.0,
+       "first_output_seconds": 0.0068,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 21.1
+      },
+      {
+       "wall_seconds": 0.0318,
+       "cpu_seconds": 0.0,
+       "first_output_seconds": 0.0068,
+       "peak_rss_bytes": 2015232,
+       "load_1m": 21.1
+      },
+      {
+       "wall_seconds": 0.0298,
+       "cpu_seconds": 0.0,
+       "first_output_seconds": 0.0067,
+       "peak_rss_bytes": 2015232,
+       "load_1m": 21.1
+      }
+     ],
+     "cold": [
+      {
+       "wall_seconds": 0.133,
+       "cpu_seconds": 0.0,
+       "first_output_seconds": 0.108,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 21.1
+      },
+      {
+       "wall_seconds": 0.0241,
+       "cpu_seconds": 0.0,
+       "first_output_seconds": 0.0116,
+       "peak_rss_bytes": 2031616,
+       "load_1m": 21.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "bytes": 104857600,
+   "sha256": "f724d929204404af6ef42b3aef5dc8a372ddb2aa8c594cf9685bbb0e1a7696d4",
+   "methods": {
+    "cm": {
+     "archive_bytes": 16266068,
+     "encode": {
+      "wall_seconds": 250.6647,
+      "cpu_seconds": 246.82,
+      "peak_rss_bytes": 263159808,
+      "load_1m": 27.4
+     },
+     "warm": [
+      {
+       "wall_seconds": 181.3512,
+       "cpu_seconds": 180.84,
+       "first_output_seconds": 1.8466,
+       "peak_rss_bytes": 240173056,
+       "load_1m": 35.0
+      },
+      {
+       "wall_seconds": 188.486,
+       "cpu_seconds": 187.43,
+       "first_output_seconds": 1.8767,
+       "peak_rss_bytes": 240156672,
+       "load_1m": 12.8
+      },
+      {
+       "wall_seconds": 181.4156,
+       "cpu_seconds": 181.0,
+       "first_output_seconds": 1.9014,
+       "peak_rss_bytes": 240173056,
+       "load_1m": 11.7
+      }
+     ],
+     "cold": [
+      {
+       "wall_seconds": 178.4002,
+       "cpu_seconds": 177.61,
+       "first_output_seconds": 2.2439,
+       "peak_rss_bytes": 240746496,
+       "load_1m": 21.1
+      },
+      {
+       "wall_seconds": 184.4912,
+       "cpu_seconds": 184.05,
+       "first_output_seconds": 1.9176,
+       "peak_rss_bytes": 240107520,
+       "load_1m": 35.1
+      }
+     ]
+    },
+    "scope": {
+     "archive_bytes": 104872016,
+     "encode": {
+      "wall_seconds": 0.1075,
+      "cpu_seconds": 0.02,
+      "peak_rss_bytes": 2048000,
+      "load_1m": 35.1
+     },
+     "warm": [
+      {
+       "wall_seconds": 0.1057,
+       "cpu_seconds": 0.02,
+       "first_output_seconds": 0.0079,
+       "peak_rss_bytes": 1998848,
+       "load_1m": 35.1
+      },
+      {
+       "wall_seconds": 0.0809,
+       "cpu_seconds": 0.02,
+       "first_output_seconds": 0.0082,
+       "peak_rss_bytes": 2015232,
+       "load_1m": 35.1
+      },
+      {
+       "wall_seconds": 0.0941,
+       "cpu_seconds": 0.02,
+       "first_output_seconds": 0.0077,
+       "peak_rss_bytes": 2015232,
+       "load_1m": 35.1
+      }
+     ],
+     "cold": [
+      {
+       "wall_seconds": 0.6666,
+       "cpu_seconds": 0.03,
+       "first_output_seconds": 0.5531,
+       "peak_rss_bytes": 2015232,
+       "load_1m": 36.8
+      },
+      {
+       "wall_seconds": 0.155,
+       "cpu_seconds": 0.03,
+       "first_output_seconds": 0.0365,
+       "peak_rss_bytes": 2015232,
+       "load_1m": 36.8
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "finished_utc": "2026-12-23T19:31:57+00:00"
+}
