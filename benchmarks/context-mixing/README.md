@@ -11,7 +11,7 @@ the method.
 | Further files, 39 | Development | 94,798,040 | 16,433,333 | 22,589,188 (`xz -9e`) | 27.25% |
 
 The archives are smaller than those of every general-purpose command on all 62
-files. The price is speed: about 0.4 MB/s in each direction and up to 248 MiB of
+files. The price is speed: 0.4 to 0.5 MB/s in each direction and up to 248 MiB of
 memory, while `xz` restored Silesia at 86 MB/s and `zstd` at more than 500 MB/s.
 
 **0 B of this saving is attributable to SOUL Engine.** Version 2 makes no Engine
@@ -32,7 +32,7 @@ general-purpose commands. `7z` PPMd and `zpaq -m5` predict bytes statistically, 
 this method does, and are reported as references beside it.
 
 Host: Apple M4 Pro, 24 GiB, macOS 27.3.1, shared with other work at a load average
-of 10 to 54. Each result file records the load next to every timing.
+of 10 to 54, and up to 177 for short periods of the timing repeat. Each result file records the load next to every timing.
 
 ## Held-out result: Silesia
 
@@ -87,6 +87,10 @@ corpus whose composition was known; no member had been opened, run or tuned on.
   this method has nothing comparable. On `dickens` and `webster` the lead over `zpaq`
   is only 0.8% and 1.9%. `zpaq` used 821 MiB.
 - Peak memory stayed below the 256 MiB fixed in the protocol.
+- **Timing repeat:** the scored run was partly on battery power, and the computer
+  hibernated once during it. A [second run](heldout-silesia-v1.timing-repeat.macos-arm64.json)
+  of the same build on mains power wrote identical archives, at 0.41 MB/s to archive
+  and 0.53 MB/s to restore. `xz` restored at 94 MB/s and `zpaq` at 0.46 MB/s.
 
 ## Development result: Canterbury
 

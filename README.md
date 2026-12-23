@@ -2,7 +2,7 @@
 
 Experimental lossless file archives built with the published SOUL Engine Rust library. The v1 archive uses exact Scope replay for blocks matching its documented coordinate layout and stores other blocks literally. Archiving one file at a time requires no service or retained model.
 
-An opt-in second method, `--method cm`, writes version 2 archives with a model that learns each file while reading it. On the held-out Silesia corpus these archives were 23.8% smaller than those of `xz -9e`, the best general-purpose command tested, and exact on every file. It is slow, at about 0.4 MB/s in both directions, and does not use SOUL Engine.
+An opt-in second method, `--method cm`, writes version 2 archives with a model that learns each file while reading it. On the held-out Silesia corpus these archives were 23.8% smaller than those of `xz -9e`, the best general-purpose command tested, and exact on every file. It is slow, at 0.4 to 0.5 MB/s in both directions, and does not use SOUL Engine.
 
 ## Build and run
 
