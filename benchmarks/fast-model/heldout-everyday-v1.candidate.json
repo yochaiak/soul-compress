@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "manifest": "heldout-everyday-v1.json",
+ "manifest_sha256": "6f3caf7970bb1b03a3f0d20bd8d459cb809af7ebab7fb66fa96ddec8999825a2",
+ "frozen_utc": "2026-12-24T08:35:32+00:00",
+ "candidate": {
+  "source_commit": "de833ea340c65018de037515e4295de7017216ea",
+  "binary_sha256": "23a15a497c3b95af0f34db6904d5663755cb907433669ef7be4393594715c746",
+  "build": "cargo build --release --offline --locked",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "target": "aarch64-apple-darwin",
+  "encode": [
+   "soul-compress compress FILE -o ARCHIVE --method fast --level 1 --threads N",
+   "soul-compress compress FILE -o ARCHIVE --method fast --level 2 --threads N"
+  ],
+  "decode": "soul-compress decompress ARCHIVE -o FILE --threads N"
+ },
+ "measure_py_sha256": "f71a102228d5fbad25b0724f5efdc25d89fce1e87e29cee52837b1fb1b50b4c8",
+ "statement": "Recorded before the first run on any file of the set. Until now the files were only downloaded and hashed. Archive bytes do not depend on N; the primary comparison and the speed goal use N = 1."
+}
