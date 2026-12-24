@@ -2,6 +2,8 @@
 
 Experimental lossless file archives built with the published SOUL Engine Rust library. The v1 archive uses exact Scope replay for blocks matching its documented coordinate layout and stores other blocks literally. Archiving one file at a time requires no service or retained model.
 
+**Current version:** [0.2.0](https://github.com/yochaiak/soul-compress/releases/tag/v0.2.0), an experimental pre-release of 23 December 2026. `--method fast` and archive version 3 are newer than this release and need a build from source, see [#21](https://github.com/yochaiak/soul-compress/issues/21).
+
 Two opt-in methods learn each file while reading it. `--method cm` writes the smallest archives: on the held-out Silesia corpus they were 23.8% smaller than those of `xz -9e`, the best general-purpose command tested, at 0.4 to 0.5 MB/s. `--method fast` is about twenty times as fast on one thread and uses all cores. On 26 held-out everyday files its archives were 10.2% smaller than those of `xz -9e` in total, and smaller on 22 of them. Neither method uses SOUL Engine.
 
 ## Build and run
@@ -91,8 +93,8 @@ The first [macOS arm64 run](benchmarks/external-development-v1.macos-arm64.json)
 SOUL Research maintains hypotheses, experiments and independent reports. SOUL Engine owns reusable mathematical capabilities. The GitHub Project tracks product qualification and scientific targets. Source is available under AGPL-3.0-only.
 
 - [SOUL Compress Project](https://github.com/users/yochaiak/projects/5)
-- [Engine 0.3.1](https://github.com/yochaiak/soul-engine/releases/tag/v0.3.1)
-- [First compression study](https://github.com/yochaiak/soul-research/pull/59)
+- [Engine 0.3.1](https://github.com/yochaiak/soul-engine/releases/tag/v0.3.1), the version this crate is pinned to. The current Engine release is [0.4.0](https://github.com/yochaiak/soul-engine/releases/tag/v0.4.0).
+- Compression studies in SOUL Research, from the first, [COMPRESS-001](https://github.com/yochaiak/soul-research/tree/main/reproductions/soul-compress-001), to the latest, [COMPRESS-017](https://github.com/yochaiak/soul-research/tree/main/reproductions/soul-compress-017)
 
 ## Rehearse an offline source kit
 
