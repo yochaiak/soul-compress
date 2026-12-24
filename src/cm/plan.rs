@@ -10,6 +10,8 @@ use super::Bits;
 use crate::records::lags;
 
 const SAMPLE_BYTES: usize = 32_768;
+/// Bytes whose statistics reveal the lengths of records.
+const STATISTICS_BYTES: usize = 65_536;
 
 /// Share of the best cost, in 1/1000, that a more elaborate choice must save.
 const SET_MARGIN: usize = 10;
@@ -35,7 +37,7 @@ pub(super) fn choose(frame: &[u8], previous: Shape) -> Shape {
     if previous.mode == Mode::Record && previous != plain {
         record.consider(previous, STRUCTURE_MARGIN);
     }
-    let (items, rows) = lags(frame);
+    let (items, rows) = lags(frame, STATISTICS_BYTES, 1);
     for &item in items.iter().take(2) {
         record.consider(Shape { item, ..plain }, STRUCTURE_MARGIN);
     }

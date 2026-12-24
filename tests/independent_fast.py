@@ -26,13 +26,14 @@ NONE, X86, ARM64 = range(3)
 
 
 class Size:
-    def __init__(self, contexts, runs, slot_bits, run_bits):
+    def __init__(self, contexts, runs, slot_bits, first_bits, run_bits, row_bits):
         self.contexts, self.runs = contexts, runs
-        self.slot_bits, self.run_bits = slot_bits, run_bits
+        self.slot_bits, self.first_bits = slot_bits, first_bits
+        self.run_bits, self.row_bits = run_bits, row_bits
         self.inputs = contexts + runs + 1
 
 
-SMALL, LARGE = Size(8, 3, 15, 16), Size(16, 7, 16, 15)
+SMALL, LARGE = Size(8, 3, 15, 20, 16, 13), Size(16, 7, 17, 21, 16, 14)
 
 
 class Plan:
@@ -239,13 +240,13 @@ class Places:
             h = hashed(text.value(number))
             tag = h >> 14 & 0xE0E0E0E0
             self.slots.append((h >> (64 - size.slot_bits), tag))
-        self.rows = [hashed(text.value(number)) >> 51 for number in plan.direct]
+        self.rows = [hashed(text.value(number)) >> (64 - size.row_bits) for number in plan.direct]
         self.runs = []
         for i, number in enumerate(plan.runs):
             h = hashed(text.value(number))
             if i == 0:
                 known = text.recent >> 8 & ((1 << 8 * (number - 1)) - 1)
-                index = 8 * (hashed(known) >> 47) + (h >> 61)
+                index = 8 * (hashed(known) >> (67 - size.first_bits)) + (h >> 61)
             else:
                 index = h >> (64 - size.run_bits)
             tag = h >> 24 & 0xFFFF

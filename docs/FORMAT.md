@@ -556,10 +556,10 @@ that works on several frames at once can combine their separate checksums.
 | --- | ---: | ---: |
 | Contexts `C` | 8 | 16 |
 | Runs `K` | 3 | 7 |
-| Slots of each context | `2^15` | `2^16` |
-| Entries of the first run | `2^20` | `2^20` |
-| Entries of each other run | `2^16` | `2^15` |
-| Rows of each direct context | `2^13` | `2^13` |
+| Slots of each context | `2^15` | `2^17` |
+| Entries of the first run | `2^20` | `2^21` |
+| Entries of each other run | `2^16` | `2^16` |
+| Rows of each direct context | `2^13` | `2^14` |
 
 The writer may choose any valid plan; it affects only the size.
 
@@ -681,14 +681,14 @@ The entry for the value `v` of a run is number `h(v) >> 64 - s` of `2^s`. The
 tag is `(h(v) >> 24) mod 2^16`. If the tag of the entry differs, the byte and
 the state count as zero.
 
-The first run also stores a position. If its number is `k`, its entry has the
-number `8 * (h(u) >> 47) + (h(v) >> 61)`, where `u = R >> 8 & 2^(8 * (k - 1)) - 1`
-consists of the bytes of `v` without the last one. (Therefore its place in memory
-is known a byte in advance.)
+The first run also stores a position. If its number is `k`, its entry is number
+`8 * (h(u) >> 67 - s) + (h(v) >> 61)` of `2^s`, where
+`u = R >> 8 & 2^(8 * (k - 1)) - 1` consists of the bytes of `v` without the last
+one. (Therefore its place in memory is known a byte in advance.)
 
 **Direct rows.** A row has sixteen signed 16-bit numbers. The row of the upper
-half is number `h(v) >> 51` in the part of the context, and that of the lower
-half has the same number, `^ CHILD[upper]`.
+half is number `h(v) >> 64 - s` of the `2^s` rows of the context, and that of the
+lower half has the same number, `^ CHILD[upper]`.
 
 **Weights.** There are `C + K + 1` inputs: the contexts, then the runs, then the
 match. Three lists of weight vectors, `W1` with 16 vectors and `W2` and `W3` with
@@ -919,6 +919,6 @@ structures, second spellings of a number or a frame, payloads that do not end as
 stated, mismatched checksums, truncation, and bytes after the last checksum.
 Enforce the caller's decoded-byte limit before decoding each frame.
 
-The tables take 13.5 MiB for the small and 25.8 MiB for the large model. A
+The tables take 13.5 MiB for the small and 51.5 MiB for the large model. A
 reader needs them once for each frame that it decodes at the same time, together
 with the payload and the decoded bytes of that frame.

@@ -26,11 +26,12 @@ METHOD:
   --method cm [--level 1-4]    version 2 archive with an online-learned context-mixing
                                model; about 0.5 MB/s, with 70 to 250 MiB of memory for
                                levels 1 to 4 (default 4)
-  --method fast [--level 1-2]  version 3 archive with a fast learned model; about 12 MB/s
-                               for each thread, or 6 MB/s with level 2 (default 1)
+  --method fast [--level 1-2]  version 3 archive with a fast learned model; about 10 MB/s
+                               for each thread, or 5 MB/s with level 2 (default 1)
 
 Version 3 archives use all processor cores, or as many threads as --threads allows. Each
-thread needs about 40 MiB. The number of threads does not change the archive.";
+thread needs about 55 MiB, or 95 MiB with level 2. The number of threads does not change
+the archive.";
 
 #[derive(Clone, Copy)]
 enum Method {

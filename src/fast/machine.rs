@@ -40,7 +40,7 @@ macro_rules! sized {
     ($size:expr, $module:ident::$function:ident $arguments:tt) => {
         match $size {
             Size::Small => sized!($module::$function, 8, 3, 2, 15, 16, 13, 20, $arguments),
-            Size::Large => sized!($module::$function, 16, 7, 3, 16, 15, 13, 20, $arguments),
+            Size::Large => sized!($module::$function, 16, 7, 3, 17, 16, 14, 21, $arguments),
         }
     };
     ($module:ident::$function:ident, $n:literal, $r:literal, $w:literal, $slots:literal,

@@ -5,18 +5,19 @@
 
 use std::cmp::Reverse;
 
-const STATISTICS_BYTES: usize = 65_536;
 const MAX_ITEM: usize = 32;
 const MAX_ROW: usize = 8_192;
 const MIN_ROW: usize = 5;
 
-/// Plausible item lengths and row lengths, most promising first.
-pub(crate) fn lags(frame: &[u8]) -> (Vec<usize>, Vec<usize>) {
+/// Plausible item lengths and row lengths, most promising first, from
+/// statistics of so many bytes. The first look at row lengths takes one part
+/// in `sparse` of them.
+pub(crate) fn lags(frame: &[u8], bytes: usize, sparse: usize) -> (Vec<usize>, Vec<usize>) {
     if frame.len() < 1024 {
         return (Vec::new(), Vec::new());
     }
     let longest = (frame.len() / 4).min(MAX_ROW);
-    let sample = &frame[..frame.len().min(STATISTICS_BYTES + longest)];
+    let sample = &frame[..frame.len().min(bytes + longest)];
 
     let mut items: Vec<_> = (1..=MAX_ITEM).map(|lag| (cost(sample, lag), lag)).collect();
     let single = items[0].0;
@@ -24,7 +25,7 @@ pub(crate) fn lags(frame: &[u8]) -> (Vec<usize>, Vec<usize>) {
     items.sort_unstable();
 
     let mut rows: Vec<_> = (MIN_ROW..=longest)
-        .map(|lag| (Reverse(similarity(sample, lag)), lag))
+        .map(|lag| (Reverse(similarity(sample, lag, sparse)), lag))
         .collect();
     rows.sort_unstable();
     let mut rows: Vec<_> = rows[..rows.len().min(24)]
@@ -37,12 +38,15 @@ pub(crate) fn lags(frame: &[u8]) -> (Vec<usize>, Vec<usize>) {
 }
 
 /// Share of bytes within two of the byte one lag earlier, in 1/65536.
-fn similarity(sample: &[u8], lag: usize) -> u64 {
+fn similarity(sample: &[u8], lag: usize, sparse: usize) -> u64 {
     let (later, earlier) = (&sample[lag..], &sample[..sample.len() - lag]);
+    let mut looked = 0;
     let close: u64 = later
         .chunks(4096)
         .zip(earlier.chunks(4096))
+        .step_by(sparse)
         .map(|(later, earlier)| {
+            looked += later.len() as u64;
             let close: u32 = later
                 .iter()
                 .zip(earlier)
@@ -51,7 +55,7 @@ fn similarity(sample: &[u8], lag: usize) -> u64 {
             u64::from(close)
         })
         .sum();
-    (close << 16) / later.len() as u64
+    (close << 16) / looked
 }
 
 /// Average bits per byte, in 1/65536, given the byte one lag earlier. The
@@ -113,9 +117,9 @@ mod tests {
             table.extend_from_slice(&(index * index % 977).to_le_bytes());
             table.extend_from_slice(b"ok\0\0");
         }
-        let (items, rows) = lags(&table);
+        let (items, rows) = lags(&table, 65_536, 1);
         assert!(items.contains(&12));
         assert!(rows[0] % 12 == 0);
-        assert_eq!(lags(&[7; 100]), (Vec::new(), Vec::new()));
+        assert_eq!(lags(&[7; 100], 65_536, 1), (Vec::new(), Vec::new()));
     }
 }
