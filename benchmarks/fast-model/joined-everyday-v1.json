@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "corpus": "The 26 everyday files joined into one",
+ "scope": "Speed with several threads on one large file. Not part of the scored evaluation.",
+ "construction": "The files of heldout-everyday-v1.json one after the other, in the order of the manifest, without separators: cat FILE1 FILE2 ... > everyday-26-files",
+ "files": [
+  {
+   "file": "everyday-26-files",
+   "bytes": 451304289,
+   "sha256": "079b459b340deef6ab2f98cc9740b64edca3bb914cb1aea99a3bf64c034acbc8"
+  }
+ ]
+}

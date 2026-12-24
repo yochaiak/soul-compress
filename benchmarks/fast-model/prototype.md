@@ -1,23 +1,13 @@
-# The fast method
+# Development note: what speed costs
 
-`--method fast` writes [archive version 3](../../docs/FORMAT.md). This directory holds
-its measurements.
-
-- [`heldout-everyday-v1.json`](heldout-everyday-v1.json) fixes 26 files that were never
-  used for tuning, the commands and the scoring. The evaluation has not been run yet.
-- [`measure.py`](measure.py) downloads and checks the files, runs every method and
-  prints the tables.
-- The note below describes the prototype that came before the format. Its numbers are
-  not those of the product.
-
-## Development note: what speed costs
+Written before the format existed. The product is measured in the [report](README.md).
 
 **Development data and a prototype.** The model below was designed and tuned on
 these same files, so the table shows a trade-off, not a generalization claim. The
 prototype has no file format and cannot be reached from the command line. A frozen
 build on a new held-out set has to confirm any of it.
 
-### The curve
+## The curve
 
 50 real files, 97,608,824 bytes: Canterbury and the two further development sets of
 [context-mixing](../context-mixing/README.md). One thread, one block per file.
@@ -39,7 +29,7 @@ row archives 31 times and restores 21 times as fast as version 2, for 14% more b
 Restoring stays 7 times slower than `xz` and 19 times slower than `zstd`. This is the
 speed class of PPMd.
 
-### What the numbers leave out
+## What the numbers leave out
 
 - **The choice of contexts is not in the archive time.** It came from a slow offline
   search per file, on the middle 3 MB of each file. The evidence tables were fitted on
@@ -56,7 +46,7 @@ speed class of PPMd.
 All restorations were exact. Portable integer code and NEON gave identical archives
 for all four shapes, checked on excerpts of all 50 files (43,909,256 bytes).
 
-### Where the speed comes from
+## Where the speed comes from
 
 - Half bytes instead of bits: two predictions per byte, each over 16 values at once.
 - Each context keeps a 5-bit state per value. Fixed tables turn states into evidence,
@@ -67,7 +57,7 @@ for all four shapes, checked on excerpts of all 50 files (43,909,256 bytes).
   when the decoded one differs. That raised restoring from 8.9 to 10.7 MB/s for 8
   contexts and 3 runs without changing the archive.
 
-### What did not help
+## What did not help
 
 - Restoring two blocks alternately on one thread: faster than one before the previous
   change, slower or equal after it, and it needs two blocks. Removed.

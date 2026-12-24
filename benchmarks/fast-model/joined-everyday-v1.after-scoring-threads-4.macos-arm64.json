@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "corpus": "The 26 everyday files joined into one",
+ "manifest_sha256": "7efc40c4d0a7c4ccc24e66ce9ed549f21df10e9af2798d87d1d449b994e4f900",
+ "started_utc": "2026-12-24T12:20:01+00:00",
+ "candidate": {
+  "source_commit": "01a960dfc63ddbea4ab4bcb8bbf8760ab3d0d7c2",
+  "sha256": "59af1cf7022e6f41a1f00a87c2e72af2ee88f583c760c92c01fb49643ddf5195"
+ },
+ "host": {
+  "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 14,
+  "uptime_at_start": "14:20  up 1 day,  3:52, 2 users, load averages: 19.42 14.49 14.82",
+  "power_at_start": "Now drawing from 'AC Power'",
+  "uptime_at_end": "14:21  up 1 day,  3:53, 2 users, load averages: 13.46 14.08 14.63",
+  "power_at_end": "Now drawing from 'AC Power'"
+ },
+ "tools": {
+  "xz": "xz (XZ Utils) 5.8.4",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "brotli": "brotli 1.1.0",
+  "bzip2": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.",
+  "7z": "7-Zip [64] 17.05 : Copyright (c) 1999-2021 Igor Pavlov : 2017-08-28"
+ },
+ "threads": 4,
+ "repeats": 1,
+ "files": {
+  "everyday-26-files": {
+   "bytes": 451304289,
+   "methods": {
+    "soul-fast-1": {
+     "archive_bytes": 124815767,
+     "archive_sha256": "4e9a4c9ea69c85d5e95447d32b03319c7e9614a050f1b936295605acdc8bfa90",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 12.4087,
+       "cpu_seconds": 48.54,
+       "peak_rss_bytes": 153272320,
+       "load_1m": 17.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 15.4818,
+       "cpu_seconds": 58.91,
+       "peak_rss_bytes": 150061056,
+       "load_1m": 17.6
+      }
+     ]
+    },
+    "soul-fast-2": {
+     "archive_bytes": 121370408,
+     "archive_sha256": "88a208e87f770f20622579739964dc3435a580a0e5fc30024a5eadd4fca303a1",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 40.1055,
+       "cpu_seconds": 152.33,
+       "peak_rss_bytes": 312655872,
+       "load_1m": 16.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 32.092,
+       "cpu_seconds": 124.74,
+       "peak_rss_bytes": 305479680,
+       "load_1m": 13.5
+      }
+     ]
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-24T12:21:42+00:00"
+}

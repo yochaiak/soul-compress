@@ -1,0 +1,220 @@
+{
+ "version": 1,
+ "corpus": "SOUL Compress wider development set, additions",
+ "manifest_sha256": "f832d690db7d3f251fece5e6e4aea1b4741299fc525d6da14af2b1578bd7ded7",
+ "started_utc": "2026-12-24T09:59:25+00:00",
+ "candidate": {
+  "source_commit": "de833ea340c65018de037515e4295de7017216ea",
+  "sha256": "23a15a497c3b95af0f34db6904d5663755cb907433669ef7be4393594715c746"
+ },
+ "host": {
+  "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 14,
+  "uptime_at_start": "11:59  up 1 day,  1:31, 2 users, load averages: 11.09 13.20 18.51",
+  "power_at_start": "Now drawing from 'AC Power'",
+  "uptime_at_end": "11:59  up 1 day,  1:31, 2 users, load averages: 11.48 13.21 18.45",
+  "power_at_end": "Now drawing from 'AC Power'"
+ },
+ "tools": {
+  "xz": "xz (XZ Utils) 5.8.4",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "brotli": "brotli 1.1.0",
+  "bzip2": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.",
+  "7z": "7-Zip [64] 17.05 : Copyright (c) 1999-2021 Igor Pavlov : 2017-08-28"
+ },
+ "threads": 1,
+ "repeats": 1,
+ "files": {
+  "ripgrep-14.1.1-x86_64-msvc.exe": {
+   "bytes": 5407744,
+   "methods": {
+    "soul-fast-1": {
+     "archive_bytes": 1155767,
+     "archive_sha256": "255e07d430bf7f3a762660b5a617734d56060982c49fc99a377d61f3df5b96b6",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.6781,
+       "cpu_seconds": 0.64,
+       "peak_rss_bytes": 25460736,
+       "load_1m": 11.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.7591,
+       "cpu_seconds": 0.72,
+       "peak_rss_bytes": 23543808,
+       "load_1m": 11.1
+      }
+     ]
+    },
+    "soul-fast-2": {
+     "archive_bytes": 1078843,
+     "archive_sha256": "86905ef56de08297506aa87f2f2922a3ecf752fad9b3529b1ad8cb1a0792bfa4",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.8654,
+       "cpu_seconds": 1.84,
+       "peak_rss_bytes": 66322432,
+       "load_1m": 11.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.5636,
+       "cpu_seconds": 1.5,
+       "peak_rss_bytes": 63356928,
+       "load_1m": 11.0
+      }
+     ]
+    }
+   }
+  },
+  "ripgrep-14.1.1-aarch64-linux.elf": {
+   "bytes": 5233424,
+   "methods": {
+    "soul-fast-1": {
+     "archive_bytes": 1112545,
+     "archive_sha256": "ba0365f7b9591d6a1ae8237c885e0b06f5b940ed70edb6b997ff89ccba65487c",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.6892,
+       "cpu_seconds": 0.66,
+       "peak_rss_bytes": 27328512,
+       "load_1m": 11.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.6962,
+       "cpu_seconds": 0.67,
+       "peak_rss_bytes": 23298048,
+       "load_1m": 11.0
+      }
+     ]
+    },
+    "soul-fast-2": {
+     "archive_bytes": 1044021,
+     "archive_sha256": "773f7eb7e137ffcf4575fa6d1d727b7754536dcf12190662eb47c5572316f95e",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 1.7721,
+       "cpu_seconds": 1.74,
+       "peak_rss_bytes": 64241664,
+       "load_1m": 11.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 1.5512,
+       "cpu_seconds": 1.48,
+       "peak_rss_bytes": 63143936,
+       "load_1m": 11.0
+      }
+     ]
+    }
+   }
+  },
+  "jq-1.7.1-windows-i386.exe": {
+   "bytes": 1027584,
+   "methods": {
+    "soul-fast-1": {
+     "archive_bytes": 249160,
+     "archive_sha256": "6de32f844a7376a126b01fd771eca4ff70e23033b132c8bd994fdd6a355bbcb7",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.2072,
+       "cpu_seconds": 0.18,
+       "peak_rss_bytes": 19644416,
+       "load_1m": 11.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.1681,
+       "cpu_seconds": 0.14,
+       "peak_rss_bytes": 18219008,
+       "load_1m": 11.5
+      }
+     ]
+    },
+    "soul-fast-2": {
+     "archive_bytes": 235976,
+     "archive_sha256": "e5e79e98a6093c1a36e17482843ce8b32eb8ce65701ca087679668712181e555",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.4459,
+       "cpu_seconds": 0.42,
+       "peak_rss_bytes": 59539456,
+       "load_1m": 11.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.307,
+       "cpu_seconds": 0.28,
+       "peak_rss_bytes": 58114048,
+       "load_1m": 11.5
+      }
+     ]
+    }
+   }
+  },
+  "chinook.sqlite": {
+   "bytes": 1067008,
+   "methods": {
+    "soul-fast-1": {
+     "archive_bytes": 166294,
+     "archive_sha256": "b95823135a70e6aeeb2a9692f65cdbba1fa5cbc0991818492422b068ef0f4356",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.1875,
+       "cpu_seconds": 0.17,
+       "peak_rss_bytes": 20152320,
+       "load_1m": 11.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.1266,
+       "cpu_seconds": 0.11,
+       "peak_rss_bytes": 18219008,
+       "load_1m": 11.5
+      }
+     ]
+    },
+    "soul-fast-2": {
+     "archive_bytes": 151414,
+     "archive_sha256": "44043d607319b9a9671cf72b08e9daeca9e8a0131dc277b5f796581c0744a72d",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 0.4051,
+       "cpu_seconds": 0.38,
+       "peak_rss_bytes": 60030976,
+       "load_1m": 11.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 0.2885,
+       "cpu_seconds": 0.27,
+       "peak_rss_bytes": 58081280,
+       "load_1m": 11.5
+      }
+     ]
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-24T09:59:37+00:00"
+}
