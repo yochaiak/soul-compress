@@ -37,15 +37,17 @@ of 10 to 54, and up to 177 for short periods of the timing repeat. Each result f
 ## Held-out result: Silesia
 
 - [`heldout-silesia-v1.json`](heldout-silesia-v1.json) fixed the files, commands and
-  scoring in commit `5cb7da9`, before the model was tuned.
+  scoring before the model was tuned.
 - [`heldout-silesia-v1.candidate.json`](heldout-silesia-v1.candidate.json) recorded
-  the build (source `b744966`, its binary digest and level) in commit `a915afe`,
-  before the first run on any member.
+  the build, the digest of its executable and the level before the first run on any
+  member.
 - [`heldout-silesia-v1.macos-arm64.json`](heldout-silesia-v1.macos-arm64.json) is the
   only scored evaluation. The model has not changed since.
 
-The author kept this custody without an outside reviewer. Silesia is a public
-corpus whose composition was known; no member had been opened, run or tuned on.
+The author kept this custody without an outside reviewer. The history that shows the
+order of these steps [is not public](../README.md#what-you-cannot-check-here), so readers
+cannot check it. Silesia is a public corpus whose composition was known; no member had
+been opened, run or tuned on.
 
 | File | Input | soul-cm | xz-9e | zstd-19 | zstd-22-long | brotli-11-lw24 | bzip2-9 | 7z-ppmd | zpaq-m5 | against best general |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -74,8 +76,8 @@ corpus whose composition was known; no member had been opened, run or tuned on.
 | 7z-ppmd | 48,221,059 | 1.820 | 23.4% | 12 of 12 | 9.04 | 8.22 | 199 | 198 |
 | zpaq-m5 | 39,112,599 | 1.476 | 5.6% | 11 of 12 | 0.42 | 0.39 | 805 | 821 |
 
-- **Ladder:** parity, 1%, 3%, 5%, 10% and 20% are reached. 30% is not: it needs
-  33,919,202 bytes, another 8.2% less.
+- **Of the steps set in advance,** 1%, 3%, 5%, 10% and 20% smaller are reached. 30% is
+  not: it needs 33,919,202 bytes, another 8.2% less.
 - **Against the best general-purpose command chosen per file** (47,558,096 bytes in
   total, selector cost excluded) the archives are 22.33% smaller.
 - **Against stronger `xz` settings**, checked after scoring: the smallest of thirteen
@@ -169,15 +171,16 @@ blocks on output of the generator in
 [performance-development.md](../../docs/performance-development.md). No natural file
 measured here contains such blocks, so these rows say nothing about storage.
 
-`cm` misses the first throughput step, 10 MB/s, by a factor of 17. Version 1 passes it
-easily because it stores these files literally and saves nothing. The first output of
+`cm` is 17 times too slow for the goal of 10 MB/s. The [fast method](../fast-model/README.md)
+was built for that reason. Version 1 is far quicker because it stores these files
+literally and saves nothing. The first output of
 `cm` waits for a whole 1 MiB frame, since a frame is checked before it is written.
 Starting the process and verifying an empty archive takes 6 ms with either method.
 
 ## Limits and negative results
 
 - **Speed.** Restoring takes 3,200 to 3,400 instructions per bit on three Canterbury
-  files. The 10 MB/s step of the throughput ladder is out of reach for this method;
+  files. 10 MB/s are out of reach for this method;
   link-time optimisation and single-unit builds changed nothing.
 - **Restoring costs as much as archiving**, in time and in memory. This suits
   archives that are read rarely.
@@ -193,20 +196,22 @@ Starting the process and verifying an empty archive takes 6 ms with either metho
   predictor, a weight set chosen by the expected byte, separate learning rates per
   frame type, learned starting weights and 8-byte samples. Frames smaller than 1 MiB
   cost up to 6.7% on `kennedy.xls`.
-- One host was measured. The tests compare archive digests on every CI platform.
+- One host was measured. The tests compare archive digests on every hosted platform.
 
 ## Reproduce
 
-Corpus files are never stored in this repository. Download them from the addresses
-in the manifests; `measure.py` refuses files with other digests.
+The files are not stored in this repository. Download them from the addresses in the
+manifests; `measure.py` refuses files with other digests. It needs macOS and the
+compared programs. `--methods` limits the run to some of them, for example
+`--methods soul-cm xz-9e`. Version 0.3.1 writes the same archives as the scored build.
 
 ```sh
-git checkout b744966 && cargo build --release --offline --locked
+cargo build --release --locked
 python3 benchmarks/context-mixing/measure.py run target/release/soul-compress \
   benchmarks/context-mixing/heldout-silesia-v1.json SILESIA_DIR result.json \
-  --source-commit b744966 --zpaq ZPAQ
+  --source-commit 0.3.1 --zpaq ZPAQ
 python3 benchmarks/context-mixing/measure.py table result.json
 python3 benchmarks/context-mixing/restore.py target/release/soul-compress \
   benchmarks/context-mixing/heldout-silesia-v1.json SILESIA_DIR restore.json \
-  --source-commit b744966
+  --source-commit 0.3.1
 ```

@@ -1,13 +1,14 @@
 //! Streaming SOUL Compress archives.
 //!
 //! Version 1 ([`compress`]) stores exact Scope observations or literal blocks
-//! and holds at most one block with its packed observations. Version 2
-//! ([`cm::compress`]) codes every byte with an online-learned context-mixing
-//! model and holds that model plus two frames. Version 3 ([`fast::compress`])
-//! does the same with a model for vector instructions, which is many times
-//! faster, and with independent frames for several threads. [`decode`],
-//! [`decompress`] and [`verify`] read all of them. File hosts should publish
-//! restored output only after decompression returns success.
+//! and holds at most one block with its packed observations. It does not make
+//! ordinary files smaller. Version 2 ([`cm::compress`]) codes every byte with
+//! an online-learned context-mixing model and holds that model plus two
+//! frames. Version 3 ([`fast::compress`]) does the same with a model for
+//! vector instructions, which is many times faster, and with independent
+//! frames for several threads. [`decode`], [`decompress`] and [`verify`] read
+//! all of them. File hosts should publish restored output only after
+//! decompression returns success.
 
 #![deny(unsafe_code)]
 

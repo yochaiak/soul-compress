@@ -23,21 +23,22 @@ other compressors. This is a product result, not a new compression principle.
 ## Held-out result: 26 everyday files
 
 - [`heldout-everyday-v1.json`](heldout-everyday-v1.json) fixed the files, commands and
-  scoring in commit `d6e2fca`, while the large model was still being tuned.
+  scoring while the large model was still being tuned.
 - [`heldout-everyday-v1.candidate.json`](heldout-everyday-v1.candidate.json) recorded
-  the build (source `de833ea` and the digest of its executable) in commit `b4dbc78`,
-  before its first run on any of the files.
+  the build and the digest of its executable before its first run on any of the files.
 - The `scored` files hold the only scored evaluation: the
   [fast method](heldout-everyday-v1.scored-fast.macos-arm64.json),
   [`xz`, `zstd`, `bzip2` and `7z`](heldout-everyday-v1.scored-general.macos-arm64.json),
   [`brotli` and version 2](heldout-everyday-v1.scored-slow.macos-arm64.json) and
   [`zpaq`](heldout-everyday-v1.scored-zpaq.macos-arm64.json).
-- The model has not changed since. Commit `01a960d` only reserves buffers differently, to
-  save memory. All 52 archives of [that build](heldout-everyday-v1.after-scoring.macos-arm64.json)
-  are identical to the scored ones.
+- The model has not changed since. A [later build](heldout-everyday-v1.after-scoring.macos-arm64.json)
+  reserves its buffers differently, to save memory. All 52 of its archives are identical
+  to the scored ones, and so are those of version 0.3.1.
 
 The author chose the files by kind, name and size and kept this custody without an
-outside reviewer. The terminal stopped the first start of the evaluation within
+outside reviewer. The history that shows the order of these steps
+[is not public](../README.md#what-you-cannot-check-here), so readers cannot check it.
+The terminal stopped the first start of the evaluation within
 minutes, before any result was written or shown. It was started again with the same
 executable.
 
@@ -231,7 +232,7 @@ The peak depends on the number of frames in work and hardly on the size of the f
 
 The scored build did worse. Its buffers grew step by step, and the macOS allocator kept
 what they left behind: archiving the joined file with one thread took between 89 and
-336 MiB at level 1. Commit `01a960d` reserves every buffer once. The table shows that
+336 MiB at level 1. Since then, every buffer is reserved once. The table shows the later
 build, one run each.
 
 ## Development result
@@ -286,15 +287,18 @@ that led to this design.
 
 ## Reproduce
 
-Corpus files are never stored in this repository. `fetch` downloads them from the
+The files are not stored in this repository. `fetch` downloads them from the
 addresses in the manifest, and every command refuses files with other digests.
+`measure.py` needs macOS and the compared programs. `--methods` limits the run to some of
+them, for example `--methods soul-fast-1 xz-9e`. Version 0.3.1 writes the same archives as
+the scored build.
 
 ```sh
-git checkout de833ea && cargo build --release --offline --locked
+cargo build --release --locked
 python3 benchmarks/fast-model/measure.py fetch \
   benchmarks/fast-model/heldout-everyday-v1.json CORPUS_DIR
 python3 benchmarks/fast-model/measure.py run target/release/soul-compress \
   benchmarks/fast-model/heldout-everyday-v1.json CORPUS_DIR result.json \
-  --source-commit de833ea --repeats 3 --zpaq ZPAQ
+  --source-commit 0.3.1 --repeats 3 --zpaq ZPAQ
 python3 benchmarks/fast-model/measure.py table result.json
 ```
