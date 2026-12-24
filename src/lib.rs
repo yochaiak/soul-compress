@@ -7,9 +7,10 @@
 //! [`verify`] read both. File hosts should publish restored output only after
 //! decompression returns success.
 
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 pub mod cm;
+pub mod fast;
 mod scope;
 
 use crc32fast::Hasher;
