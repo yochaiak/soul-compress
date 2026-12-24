@@ -48,4 +48,6 @@ All six compressors and SOUL Compress reconstructed every file byte-for-byte. Ra
 
 This corpus is a public development reference. Held-out scoring, matched resource budgets and domain-specific baselines remain open for the M1 gate.
 
+**Note of 24 December 2026.** This page records version 0.1.0. Version 0.2.0 was scored on held-out files, see the [benchmark report](../context-mixing/README.md). Matched resource budgets and domain-specific baselines are still open in [#20](https://github.com/yochaiak/soul-compress/issues/20).
+
 To rerun the comparison from the pinned source tree, build with `cargo build --release --locked`, then run `python3.11 -B tools/compare.py target/release/soul-compress /path/to/canterbury-development-v1.json`. The comparator checks every downloaded file against its frozen size and digest.
