@@ -220,7 +220,7 @@ class Text:
         if row:
             north, northwest, column = self.back(row), self.back(row + item), p % row
         if name == "row":
-            around = (self.back(row - 1), self.back(row + 1), self.back(2 * row)) if row else (0,) * 3
+            around = (self.back(row - 1), self.back(row + 1), self.back(2 * row)) if row else (0, r1, 0)
             return (north | r1 << 8 | r2 << 16 | around[0] << 24 | around[1] << 32
                     | around[2] << 40 | column << 48)
         if name == "item":

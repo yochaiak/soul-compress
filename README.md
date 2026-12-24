@@ -24,7 +24,7 @@ target/release/soul-compress benchmark dataset/
 
 On Windows, use `target/release/soul-compress.exe`. Use `-o` to choose an output path. The CLI preserves existing files and publishes a completed file through a sibling temporary file. The destination filesystem must support hard links. Decoding defaults to a 64 GiB output cap. Set a different cap with `--max-output BYTES`.
 
-`inspect` and `verify` read and check the entire archive, including reconstructed bytes, without writing a file. The CLI benchmark times archiving and verification for each direct regular file in a directory. The [archive format](docs/FORMAT.md) specifies framing, checksums, resource bounds and the Rust streaming API. Archive versions 1, 2 and 3 are experimental. A stable compatibility contract is a separate release milestone.
+`inspect` and `verify` read and check the entire archive, including reconstructed bytes, without writing a file. `compress` does not check its own archive, so run `verify` before you delete an original. An archive holds the contents of a file, not its date, permissions or other attributes. An interrupted command can leave a hidden `.soul-compress-*.tmp` file beside the output, which you can delete. The CLI benchmark times archiving and verification for each direct regular file in a directory. The [archive format](docs/FORMAT.md) specifies framing, checksums, resource bounds and the Rust streaming API. Archive versions 1, 2 and 3 are experimental. A stable compatibility contract is a separate release milestone.
 
 ## Learned archives
 

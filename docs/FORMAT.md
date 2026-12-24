@@ -608,8 +608,8 @@ A context is a source, reduced by a mask: its value is `source & mask`.
 All values are taken modulo `2^64`, and `D = 0x123456789abcdef1`. `back(d)` is the
 byte `d` positions before the next one, or zero if `d = 0` or `d > P`.
 `N = back(row)`, `W = back(item)` and `NW = back(row + item)`. If the row is
-zero, `N`, `NW`, `back(row - 1)`, `back(row + 1)`, `back(2 * row)` and
-`P mod row` are zero.
+zero, `N`, `NW`, `back(row - 1)`, `back(2 * row)` and `P mod row` are zero, while
+`back(row + 1)` is `r1`.
 
 For `cell`, let `q = above[min(field, 63)] + P - origin`. Then `a` is the byte at
 `q` if `q < line` and `b` the one at `q + 1` if `q + 1 < line`. Each is zero

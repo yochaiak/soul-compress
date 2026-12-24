@@ -421,6 +421,20 @@ def self_test_fast(executable):
         if used != set(fast.CONTEXTS):
             raise ValueError(f"fixtures without contexts {set(fast.CONTEXTS) - used}")
 
+        # Without a row, context 46 holds the last byte twice. Its slots collide in this input,
+        # so that a reader with another value for it fails.
+        short = bytes((index * 37 + rng.getrandbits(3)) & 255 for index in range(1000))
+        choice = fast.Plan(bytes([46] * 8), bytes([1, 46, 46]), bytes([46] * 4), bytes([154] * 22))
+        archive = fast.encode(short, 16, [choice])
+        if archive[10] & 1:
+            raise ValueError("the version 3 fixture without a row is stored and tests nothing")
+        fixture = root / "fixture-no-row.soul"
+        fixture.write_bytes(archive)
+        run(executable, "decompress", fixture, "-o", output)
+        if output.read_bytes() != short:
+            raise ValueError("candidate changed the independent version 3 fixture without a row")
+        output.unlink()
+
         whole = (root / "fixture-prose-8.soul").read_bytes()
         stored = fast.encode(samples["noise"][:5], 16, [])
         malformed = {
