@@ -176,21 +176,23 @@ work (load average 16 to 109). `xz` and `zstd -19` gained from more threads only
 joined file.
 
 Other processors, measured on hosted virtual machines with the first 32 MiB of the
-Rust compiler library of each platform (two runs, so rough):
+Rust compiler library of each platform (three runs in all, so rough):
 
 | Processor | Logical processors | Threads | Level 1 archive / restore MB/s | Level 2 archive / restore MB/s |
 | --- | ---: | ---: | ---: | ---: |
-| Apple M2 Pro, macOS | 5 | 1 | 7.9 to 9.5 / 7.3 to 8.8 | 3.3 to 4.5 / 3.4 to 4.4 |
-| Apple M2 Pro, macOS | 5 | 5 | 29.6 to 30.8 / 28.4 to 29.0 | 10.5 to 11.3 / 10.6 to 11.5 |
+| Apple M2 Pro, macOS | 5 | 1 | 7.6 to 9.5 / 7.0 to 8.8 | 2.8 to 4.5 / 3.0 to 4.4 |
+| Apple M2 Pro, macOS | 5 | 5 | 26.6 to 30.8 / 25.5 to 29.0 | 8.1 to 11.3 / 8.2 to 11.5 |
 | AMD EPYC 7763, Linux | 2 | 1 | 3.2 to 3.7 / 3.2 | 1.2 to 1.4 / 1.3 to 1.5 |
 | AMD EPYC 7763, Linux | 2 | 2 | 3.3 to 4.3 / 3.8 to 4.6 | 1.4 to 1.6 / 1.6 to 1.8 |
-| AMD EPYC 7763 or 9V74, Windows | 2 | 1 | 3.4 to 4.4 / 3.5 to 4.5 | 1.3 to 1.6 / 1.5 to 1.7 |
+| AMD EPYC 9V45, Linux, one run | 2 | 1 | 5.2 / 5.5 | 2.2 / 2.3 |
+| AMD EPYC 9V45, Linux, one run | 2 | 2 | 7.6 / 7.4 | 2.3 / 2.8 |
+| AMD EPYC 7763 or 9V74, Windows | 2 | 1 | 3.4 to 4.4 / 3.5 to 4.5 | 1.3 to 1.7 / 1.5 to 1.9 |
 | AMD EPYC 7763 or 9V74, Windows | 2 | 2 | 4.1 to 4.8 / 3.9 to 5.5 | 1.6 to 1.9 / 1.7 to 2.2 |
-| ARM64 server, Linux | 2 | 1 | 3.1 to 3.4 / 3.3 to 3.6 | 1.3 to 1.5 / 1.3 to 1.5 |
-| ARM64 server, Linux | 2 | 2 | 6.1 to 6.3 / 6.1 | 2.3 to 2.4 / 2.3 to 2.5 |
+| ARM64 server, Linux | 2 | 1 | 3.1 to 3.7 / 3.3 to 3.8 | 1.3 to 1.7 / 1.3 to 1.9 |
+| ARM64 server, Linux | 2 | 2 | 6.1 to 7.0 / 6.1 to 7.1 | 2.3 to 3.2 / 2.3 to 3.4 |
 
-**The 10 MB/s are shown for the M4 Pro only.** A virtual M2 Pro restored at 7.3 and
-8.8 MB/s on one thread, and the hosted servers at 3.2 to 4.5 MB/s. x86-64 processors
+**The 10 MB/s are shown for the M4 Pro only.** A virtual M2 Pro restored at 7.0 to
+8.8 MB/s on one thread, and the hosted servers at 3.2 to 5.5 MB/s. x86-64 processors
 without AVX2 use portable code, which took about 4.5 times the cycles of the fast path
 on the M4 Pro.
 

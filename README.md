@@ -37,7 +37,7 @@ The test used 26 real files of 26 kinds, 451 MB together. They were chosen befor
 - **Where `fast` loses to `xz`:** an archive of related programs became 26% larger, a network capture 13%, a PDF 5% and a video 0.1%.
 - **`cm` was smaller than `xz` for all 26 files,** but it needs between half an hour and an hour for 1 GB, in each direction.
 - **More cores help `fast` with files above 8 MiB.** With ten cores it archived one file of 451 MB at 58 MB/s and restored it at 52 MB/s. That took 319 MiB of memory.
-- **Other computers can be slower.** On rented servers one core restored only 3 to 5 MB/s.
+- **Other computers can be slower.** On rented servers one core restored only 3 to 6 MB/s.
 - **Similar programs exist.** `zpaq -m5` belongs to the same family. It needed 122.2 MB here, at 0.3 MB/s and with 885 MiB of memory. Slower ones, such as paq8px and cmix, were not tested. Expect them to make smaller archives.
 
 The reports show every file, every loss and the exact commands: [`fast`](benchmarks/fast-model/README.md) and [`cm`](benchmarks/context-mixing/README.md).
