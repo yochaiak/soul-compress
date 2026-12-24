@@ -22,7 +22,14 @@ import tempfile
 import time
 
 MIB = 1 << 20
-METHODS = {"cm": ["--method", "cm", "--level", "4"], "scope": ["--method", "scope"]}
+METHODS = {"cm": ["--method", "cm", "--level", "4"], "scope": ["--method", "scope"],
+           "fast-1": ["--method", "fast", "--level", "1"],
+           "fast-2": ["--method", "fast", "--level", "2"]}
+
+
+def single(name):
+    """Version 3 would use every core. Releases before it do not know the option."""
+    return ["--threads", "1"] if name.startswith("fast") else []
 
 
 def digest(path):
@@ -98,7 +105,7 @@ def main():
     parser.add_argument("--warm", type=int, default=3)
     parser.add_argument("--cold", type=int, default=2)
     parser.add_argument("--work", type=Path)
-    parser.add_argument("--methods", nargs="*", choices=METHODS, default=list(METHODS))
+    parser.add_argument("--methods", nargs="*", choices=METHODS, default=["cm", "scope"])
     args = parser.parse_args()
     if args.output.exists():
         raise SystemExit(f"{args.output} exists; results are never overwritten")
@@ -120,8 +127,8 @@ def main():
         out = root / "out"
         out.mkdir()
 
-        def restore(binary, archive, expected):
-            result = timed([binary, "decompress", archive, "-o", out / "restored"], out)
+        def restore(binary, archive, expected, threads):
+            result = timed([binary, "decompress", archive, "-o", out / "restored", *threads], out)
             if digest(out / "restored") != expected:
                 raise RuntimeError("the restored bytes differ")
             (out / "restored").unlink()
@@ -130,10 +137,10 @@ def main():
         empty = root / "empty"
         empty.write_bytes(b"")
         for name in args.methods:
-            options = METHODS[name]
+            options = [*METHODS[name], *single(name)]
             archive = root / f"empty.{name}"
             timed([args.candidate, "compress", empty, "-o", archive, *options], out)
-            runs = [timed([args.candidate, "verify", archive], out)["wall_seconds"]
+            runs = [timed([args.candidate, "verify", archive, *single(name)], out)["wall_seconds"]
                     for _ in range(20)]
             report["process_start"].append({"method": name, "archive": "empty stream",
                                             "wall_seconds": sorted(runs)})
@@ -143,7 +150,7 @@ def main():
             expected = digest(source)
             entry = {"bytes": size * MIB, "sha256": expected, "methods": {}}
             for name in args.methods:
-                options = METHODS[name]
+                options = [*METHODS[name], *single(name)]
                 archive = root / f"{size}.{name}"
                 encoded = timed([args.candidate, "compress", source, "-o", archive, *options], out)
                 encoded.pop("first_output_seconds")
@@ -152,7 +159,8 @@ def main():
                 for _ in range(args.warm):
                     archive.read_bytes()
                     args.candidate.read_bytes()
-                    result["warm"].append(restore(args.candidate, archive, expected))
+                    result["warm"].append(restore(args.candidate, archive, expected,
+                                                  single(name)))
                 image, mount = root / "cold.dmg", root / "mount"
                 room = result["archive_bytes"] // MIB + 40
                 hdiutil("create", "-size", f"{room}m", "-fs", "HFS+", "-volname", "cold", image)
@@ -164,7 +172,7 @@ def main():
                     hdiutil("attach", image, "-mountpoint", mount, "-nobrowse")
                     try:
                         result["cold"].append(
-                            restore(mount / "candidate", mount / "archive", expected))
+                            restore(mount / "candidate", mount / "archive", expected, single(name)))
                     finally:
                         detach(mount)
                 image.unlink()
