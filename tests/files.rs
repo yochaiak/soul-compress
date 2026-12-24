@@ -130,19 +130,34 @@ fn a_source_that_another_program_keeps_open_is_archived() {
 }
 
 #[test]
-fn the_default_method_names_a_better_one() {
+fn the_default_method_makes_ordinary_files_smaller() {
     let folder = Folder::new("default");
     let source = folder.file("notes.txt", &b"the same line again\n".repeat(99));
-    let arguments = ["compress".as_ref(), source.as_ref(), "-o".as_ref()];
-    let default = folder.0.join("default.soul");
-    let message = success(program(arguments).arg(&default).output().unwrap());
+    let compress = |name: &str, options: &[&str]| {
+        let archive = folder.0.join(name);
+        let arguments = ["compress".as_ref(), source.as_ref(), "-o".as_ref()];
+        let mut command = program(arguments);
+        let message = success(command.arg(&archive).args(options).output().unwrap());
+        (fs::read(&archive).unwrap(), message)
+    };
+    let original = fs::read(&source).unwrap();
+
+    let (default, message) = compress("default.soul", &[]);
+    assert!(
+        default.len() < original.len() && message.is_empty(),
+        "{message}"
+    );
+    assert_eq!(default, compress("fast.soul", &["--method", "fast"]).0);
+    let second = compress("level-2.soul", &["--level", "2"]).0;
+    assert_eq!(
+        second,
+        compress("fast-2.soul", &["--method", "fast", "--level", "2"]).0
+    );
+
+    // The method for data of SOUL Engine says that it is the wrong one here.
+    let (scope, message) = compress("scope.soul", &["--method", "scope"]);
+    assert!(scope.len() > original.len());
     assert!(message.contains("try --method fast"), "{message}");
-    let fast = folder.0.join("fast.soul");
-    let mut command = program(arguments);
-    command.arg(&fast).args(["--method", "fast"]);
-    assert_eq!(success(command.output().unwrap()), "");
-    assert!(fs::metadata(&fast).unwrap().len() < fs::metadata(&source).unwrap().len());
-    assert!(fs::metadata(&default).unwrap().len() > fs::metadata(&source).unwrap().len());
 }
 
 #[cfg(unix)]

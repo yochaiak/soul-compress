@@ -1,6 +1,6 @@
 # Canterbury corpus with version 0.1.0
 
-This page records the first version, which had only the method now called `scope`. It is still the default, and its archives have not changed. **It saves nothing on ordinary files.** For the two later methods, see the reports on [`fast`](../fast-model/README.md) and [`cm`](../context-mixing/README.md).
+This page records the first version, which had only the method now called `scope`. It was the default up to version 0.3.0, and its archives have not changed. **It saves nothing on ordinary files.** For the two later methods, see the reports on [`fast`](../fast-model/README.md) and [`cm`](../context-mixing/README.md).
 
 The 11 files have 2,810,784 bytes together. SOUL Compress stored all of them unchanged. Its archives had 2,811,401 bytes, 0.022% more than the files. Those of `xz` had 492,276 bytes, so the archives of SOUL Compress were 5.7 times as large.
 

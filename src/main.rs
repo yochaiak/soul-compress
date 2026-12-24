@@ -25,12 +25,12 @@ const USAGE: &str = "Usage:
   soul-compress benchmark FOLDER [METHOD] [--threads N]
 
 METHOD:
-  --method fast [--level 1-2]  Small archives. About 10 MB/s for each core of an Apple
-                               M4 Pro, or 5 MB/s with level 2. Normally level 1.
+  --method fast [--level 1-2]  The default, with level 1. Small archives. About 10 MB/s
+                               for each core of an Apple M4 Pro, or 5 MB/s with level 2.
   --method cm [--level 1-4]    The smallest archives, at about 0.5 MB/s. Needs 70 to
                                250 MiB of memory for levels 1 to 4. Normally level 4.
-  --method scope               The default. Only for data of SOUL Engine. It does not
-                               make ordinary files smaller.
+  --method scope               Only for data of SOUL Engine. It does not make ordinary
+                               files smaller.
 
 The method fast uses all cores, or as many as --threads allows. Each one needs up to
 45 MiB of memory, or 85 MiB with level 2. The number does not change the archive.
@@ -234,12 +234,14 @@ fn run() -> io::Result<()> {
         (Some(Method::ContextMixing(_)), Some(level @ 1..=cm::Options::MAX_LEVEL)) => {
             Method::ContextMixing(level)
         }
-        (Some(Method::Fast(_)), Some(level @ 1..=fast::Options::MAX_LEVEL)) => Method::Fast(level),
+        (None | Some(Method::Fast(_)), Some(level @ 1..=fast::Options::MAX_LEVEL)) => {
+            Method::Fast(level)
+        }
         (_, Some(_)) => {
-            let message = "--level is 1 to 4 with --method cm and 1 or 2 with --method fast";
+            let message = "--level is 1 or 2 with --method fast and 1 to 4 with --method cm";
             return Err(invalid(message));
         }
-        (method, None) => method.unwrap_or(Method::Scope),
+        (method, None) => method.unwrap_or(Method::Fast(fast::Options::default().level)),
     };
     let threads = threads.unwrap_or_else(all_cores);
     let limit = output_limit.unwrap_or(DEFAULT_LIMIT);

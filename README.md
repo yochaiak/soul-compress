@@ -48,13 +48,13 @@ You need [Rust](https://www.rust-lang.org/tools/install) 1.93 or newer. The firs
 
 ```sh
 cargo build --release --locked
-target/release/soul-compress compress FILE --method fast
+target/release/soul-compress compress FILE
 target/release/soul-compress decompress FILE.soul -o RESTORED
 ```
 
 The second command writes `FILE.soul` beside your file, and the third restores it under a new name. On Windows the program is `target\release\soul-compress.exe`. To call it from any folder, install it with `cargo install --locked --path .`
 
-**Always choose a method.** Without `--method` the program uses `scope`, which makes ordinary files slightly larger. It is the default only because it came first.
+The program uses the method `fast`. For the smallest archives, add `--method cm` and give it much more time.
 
 | Command | What it does |
 | --- | --- |
@@ -86,7 +86,7 @@ Access control lists are not copied, and a folder can add its own to new files. 
 
 ## The three methods
 
-| | `fast` | `cm` | `scope`, the default |
+| | `fast`, the default | `cm` | `scope` |
 | --- | --- | --- | --- |
 | Use it for | Most files | The smallest archives | Nothing but `Scope` data of SOUL Engine |
 | Levels | 1 or 2, normally 1 | 1 to 4, normally 4 | None |

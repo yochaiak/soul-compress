@@ -205,8 +205,8 @@ def self_test(executable):
 
             candidate = root / f"candidate-{name}.soul"
             retry = root / f"retry-{name}.soul"
-            run(executable, "compress", input_path, "-o", candidate)
-            run(executable, "compress", input_path, "-o", retry)
+            run(executable, "compress", input_path, "-o", candidate, "--method", "scope")
+            run(executable, "compress", input_path, "-o", retry, "--method", "scope")
             written = candidate.read_bytes()
             if written != retry.read_bytes():
                 raise ValueError(f"candidate encoded the same input inconsistently for {name}")
