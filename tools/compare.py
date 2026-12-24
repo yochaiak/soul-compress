@@ -74,7 +74,7 @@ def measure(binary, row, source, scratch, installed):
     size = source.stat().st_size
     archive = scratch / "archive"
     restored = scratch / "restored"
-    encode = timed([binary, "compress", source, "-o", archive])
+    encode = timed([binary, "compress", source, "-o", archive, "--method", "scope"])
     decode = timed([binary, "decompress", archive, "-o", restored, "--max-output", str(size)])
     exact(source, restored)
     archive_size = archive.stat().st_size

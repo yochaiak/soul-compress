@@ -1,9 +1,14 @@
-# Warm CLI performance on two development controls
+# Speed of the first version on generated data
 
-Measured commit `89223c891f587089cd00085c3b4b785cdec71e29` built with Rust
-1.97.1 in release mode. Host was an Apple M4 Pro with 24 GiB RAM, macOS
-26.2 (25C56), and local APFS storage. Each CLI command ran in a fresh
-process with one codec thread.
+This page records version 0.1.0, which had only the method now called `scope`.
+Both inputs are generated. One is made to suit the method and the other is
+random, so **these numbers say nothing about ordinary files**. The reports on
+[`fast`](../benchmarks/fast-model/README.md) and
+[`cm`](../benchmarks/context-mixing/README.md) measure real files.
+
+The program was built with Rust 1.97.1 in release mode. Host was an Apple M4
+Pro with 24 GiB RAM, macOS 26.2 (25C56), and local APFS storage. Each command
+ran in a fresh process with one codec thread.
 
 | Input | Source bytes | Complete archive bytes | Saved | Encode median ms (range) | Decode median ms (range) | Encode / decode MB/s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -23,20 +28,13 @@ separately instrumented RSS pairs. Elapsed wall time includes process launch,
 file reads, checksums, writes, output synchronization and publication.
 Throughput divides original bytes by median elapsed seconds in decimal MB/s.
 Every pair restored the source byte-for-byte, and all archives for each input
-were byte-identical. These are single-host warm development measurements on
-a known generator and a pseudorandom control. Cold-cache, concurrent
-and held-out data performance remain open.
-
-**Note of 24 December 2026.** This page records the first archive version. For
-version 0.2.0, held-out files and restores with a cold cache were measured, see
-the [benchmark report](../benchmarks/context-mixing/README.md).
+were byte-identical. One computer was measured, with all files in its cache.
 
 ## Reproduction
 
-From the measured commit, build `cargo build --release --locked --offline`
-after installing Rust 1.97.1 and fetching the dependencies. Run the following
-with Python 3.11 on macOS. The existing Python verifier supplies the
-independent Scope fixture generator.
+Build with `cargo build --release --locked`. Then run the following with Python
+3.11 or newer on macOS, in the folder of this repository. Version 0.3.1 writes
+the same archives. The Python reader supplies the generator for the first input.
 
 ```python
 from pathlib import Path

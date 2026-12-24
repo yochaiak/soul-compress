@@ -35,7 +35,7 @@ STREAMS = {
     ),
     "bzip2-9": (["bzip2", "-9", "-c"], ["bzip2", "-dc"]),
 }
-LADDER = [0, 1, 3, 5, 10, 20, 30, 50]
+STEPS = [0, 1, 3, 5, 10, 20, 30, 50]
 
 
 def sha256(path):
@@ -226,9 +226,9 @@ def table(args):
             f"{peak('encode'):.0f}", f"{peak('decode'):.0f}")
     minimum = sum(min(size[name][file] for name in general) for file in files)
     saving = 100 * (1 - total[CANDIDATE] / best)
-    reached = [step for step in LADDER if saving >= step]
+    reached = [step for step in STEPS if saving >= step]
     print(f"\nPrimary comparison: {total[CANDIDATE]:,} against {best:,} bytes, {saving:.2f}% smaller. "
-          f"Ladder steps reached: {', '.join(f'{step}%' if step else 'parity' for step in reached)}. "
+          f"Steps reached: {', '.join(f'{step}%' if step else 'parity' for step in reached)}. "
           f"Smaller than every general-purpose command on {wins} of {len(files)} files, and "
           f"{100 * (1 - total[CANDIDATE] / minimum):.2f}% smaller than the sum of their per-file "
           f"minima ({minimum:,}).")

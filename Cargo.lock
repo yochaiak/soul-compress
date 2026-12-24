@@ -19,7 +19,7 @@ dependencies = [
 
 [[package]]
 name = "soul-compress"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "crc32fast",
  "soul-runtime",
@@ -28,4 +28,4 @@ dependencies = [
 [[package]]
 name = "soul-runtime"
 version = "0.3.1"
-source = "git+https://github.com/yochaiak/soul-engine?rev=6f0b14dcd1c9d95f8560e614985d11563474fa37#6f0b14dcd1c9d95f8560e614985d11563474fa37"
+source = "git+https://github.com/yochaiak/soul-engine?rev=6dd068fbaac97f207edb0e5cf2750c8126d1aec4#6dd068fbaac97f207edb0e5cf2750c8126d1aec4"

@@ -23,21 +23,22 @@ other compressors. This is a product result, not a new compression principle.
 ## Held-out result: 26 everyday files
 
 - [`heldout-everyday-v1.json`](heldout-everyday-v1.json) fixed the files, commands and
-  scoring in commit `d6e2fca`, while the large model was still being tuned.
+  scoring while the large model was still being tuned.
 - [`heldout-everyday-v1.candidate.json`](heldout-everyday-v1.candidate.json) recorded
-  the build (source `de833ea` and the digest of its executable) in commit `b4dbc78`,
-  before its first run on any of the files.
+  the build and the digest of its executable before its first run on any of the files.
 - The `scored` files hold the only scored evaluation: the
   [fast method](heldout-everyday-v1.scored-fast.macos-arm64.json),
   [`xz`, `zstd`, `bzip2` and `7z`](heldout-everyday-v1.scored-general.macos-arm64.json),
   [`brotli` and version 2](heldout-everyday-v1.scored-slow.macos-arm64.json) and
   [`zpaq`](heldout-everyday-v1.scored-zpaq.macos-arm64.json).
-- The model has not changed since. Commit `01a960d` only reserves buffers differently, to
-  save memory. All 52 archives of [that build](heldout-everyday-v1.after-scoring.macos-arm64.json)
-  are identical to the scored ones.
+- The model has not changed since. A [later build](heldout-everyday-v1.after-scoring.macos-arm64.json)
+  reserves its buffers differently, to save memory. All 52 of its archives are identical
+  to the scored ones, and so are those of version 0.3.1.
 
 The author chose the files by kind, name and size and kept this custody without an
-outside reviewer. The terminal stopped the first start of the evaluation within
+outside reviewer. The [commits](../README.md#the-order-of-the-steps) show the order of
+these steps.
+The terminal stopped the first start of the evaluation within
 minutes, before any result was written or shown. It was started again with the same
 executable.
 
@@ -175,21 +176,23 @@ work (load average 16 to 109). `xz` and `zstd -19` gained from more threads only
 joined file.
 
 Other processors, measured on hosted virtual machines with the first 32 MiB of the
-Rust compiler library of each platform (two runs, so rough):
+Rust compiler library of each platform (three runs in all, so rough):
 
 | Processor | Logical processors | Threads | Level 1 archive / restore MB/s | Level 2 archive / restore MB/s |
 | --- | ---: | ---: | ---: | ---: |
-| Apple M2 Pro, macOS | 5 | 1 | 7.9 to 9.5 / 7.3 to 8.8 | 3.3 to 4.5 / 3.4 to 4.4 |
-| Apple M2 Pro, macOS | 5 | 5 | 29.6 to 30.8 / 28.4 to 29.0 | 10.5 to 11.3 / 10.6 to 11.5 |
+| Apple M2 Pro, macOS | 5 | 1 | 7.6 to 9.5 / 7.0 to 8.8 | 2.8 to 4.5 / 3.0 to 4.4 |
+| Apple M2 Pro, macOS | 5 | 5 | 26.6 to 30.8 / 25.5 to 29.0 | 8.1 to 11.3 / 8.2 to 11.5 |
 | AMD EPYC 7763, Linux | 2 | 1 | 3.2 to 3.7 / 3.2 | 1.2 to 1.4 / 1.3 to 1.5 |
 | AMD EPYC 7763, Linux | 2 | 2 | 3.3 to 4.3 / 3.8 to 4.6 | 1.4 to 1.6 / 1.6 to 1.8 |
-| AMD EPYC 7763 or 9V74, Windows | 2 | 1 | 3.4 to 4.4 / 3.5 to 4.5 | 1.3 to 1.6 / 1.5 to 1.7 |
+| AMD EPYC 9V45, Linux, one run | 2 | 1 | 5.2 / 5.5 | 2.2 / 2.3 |
+| AMD EPYC 9V45, Linux, one run | 2 | 2 | 7.6 / 7.4 | 2.3 / 2.8 |
+| AMD EPYC 7763 or 9V74, Windows | 2 | 1 | 3.4 to 4.4 / 3.5 to 4.5 | 1.3 to 1.7 / 1.5 to 1.9 |
 | AMD EPYC 7763 or 9V74, Windows | 2 | 2 | 4.1 to 4.8 / 3.9 to 5.5 | 1.6 to 1.9 / 1.7 to 2.2 |
-| ARM64 server, Linux | 2 | 1 | 3.1 to 3.4 / 3.3 to 3.6 | 1.3 to 1.5 / 1.3 to 1.5 |
-| ARM64 server, Linux | 2 | 2 | 6.1 to 6.3 / 6.1 | 2.3 to 2.4 / 2.3 to 2.5 |
+| ARM64 server, Linux | 2 | 1 | 3.1 to 3.7 / 3.3 to 3.8 | 1.3 to 1.7 / 1.3 to 1.9 |
+| ARM64 server, Linux | 2 | 2 | 6.1 to 7.0 / 6.1 to 7.1 | 2.3 to 3.2 / 2.3 to 3.4 |
 
-**The 10 MB/s are shown for the M4 Pro only.** A virtual M2 Pro restored at 7.3 and
-8.8 MB/s on one thread, and the hosted servers at 3.2 to 4.5 MB/s. x86-64 processors
+**The 10 MB/s are shown for the M4 Pro only.** A virtual M2 Pro restored at 7.0 to
+8.8 MB/s on one thread, and the hosted servers at 3.2 to 5.5 MB/s. x86-64 processors
 without AVX2 use portable code, which took about 4.5 times the cycles of the fast path
 on the M4 Pro.
 
@@ -231,7 +234,7 @@ The peak depends on the number of frames in work and hardly on the size of the f
 
 The scored build did worse. Its buffers grew step by step, and the macOS allocator kept
 what they left behind: archiving the joined file with one thread took between 89 and
-336 MiB at level 1. Commit `01a960d` reserves every buffer once. The table shows that
+336 MiB at level 1. Since then, every buffer is reserved once. The table shows the later
 build, one run each.
 
 ## Development result
@@ -286,15 +289,18 @@ that led to this design.
 
 ## Reproduce
 
-Corpus files are never stored in this repository. `fetch` downloads them from the
+The files are not stored in this repository. `fetch` downloads them from the
 addresses in the manifest, and every command refuses files with other digests.
+`measure.py` needs macOS and the compared programs. `--methods` limits the run to some of
+them, for example `--methods soul-fast-1 xz-9e`. Version 0.3.1 writes the same archives as
+the scored build.
 
 ```sh
-git checkout de833ea && cargo build --release --offline --locked
+cargo build --release --locked
 python3 benchmarks/fast-model/measure.py fetch \
   benchmarks/fast-model/heldout-everyday-v1.json CORPUS_DIR
 python3 benchmarks/fast-model/measure.py run target/release/soul-compress \
   benchmarks/fast-model/heldout-everyday-v1.json CORPUS_DIR result.json \
-  --source-commit de833ea --repeats 3 --zpaq ZPAQ
+  --source-commit 0.3.1 --repeats 3 --zpaq ZPAQ
 python3 benchmarks/fast-model/measure.py table result.json
 ```

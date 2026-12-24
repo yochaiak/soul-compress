@@ -1,40 +1,30 @@
 # Third-party notices
 
-The [Cargo lockfile](Cargo.lock) records the exact source versions. The
-experimental source kit includes those sources and Cargo's relative source
-replacement configuration under `.cargo/config.toml`. The kit inventory
-records the originating commit and hashes of the shipped files.
+SOUL Compress is built with three libraries. [Cargo.lock](Cargo.lock) fixes their exact versions. This repository does not contain their code. The source kit described below does, with the original licence files.
 
-| Source | Locked version | License and attribution |
+| Library | Version | Licence and origin |
 | --- | --- | --- |
-| SOUL Engine `soul-runtime` | 0.3.1 at `6f0b14dcd1c9d95f8560e614985d11563474fa37` | Original software by Yochai Akoka, AGPL-3.0-only. [Source and license](https://github.com/yochaiak/soul-engine/tree/v0.3.1), [upstream rights and credit](https://github.com/yochaiak/soul-engine/blob/v0.3.1/RIGHTS.md) |
-| `crc32fast` | 1.5.6 | MIT OR Apache-2.0. Keep both original license files in `vendor/crc32fast-1.5.6/`. [Versioned source](https://crates.io/crates/crc32fast/1.5.6) |
-| `cfg-if` | 1.0.5 | MIT OR Apache-2.0. Keep both original license files in `vendor/cfg-if-1.0.5/`. [Versioned source](https://crates.io/crates/cfg-if/1.0.5) |
+| `soul-runtime`, a part of SOUL Engine | 0.3.1, commit `6dd068fbaac97f207edb0e5cf2750c8126d1aec4` | Copyright Yochai Akoka, AGPL-3.0-only. [Source and licence](https://github.com/yochaiak/soul-engine/tree/v0.3.1), [rights and credit](https://github.com/yochaiak/soul-engine/blob/v0.3.1/RIGHTS.md) |
+| `crc32fast` | 1.5.6 | MIT OR Apache-2.0. [Source](https://crates.io/crates/crc32fast/1.5.6). Both licence files are in `vendor/crc32fast-1.5.6/` of the source kit |
+| `cfg-if` | 1.0.5 | MIT OR Apache-2.0. [Source](https://crates.io/crates/cfg-if/1.0.5). Both licence files are in `vendor/cfg-if-1.0.5/` of the source kit |
 
-The [AGPL-3.0 text](LICENSE) is identical to the Engine release's software
-license. Original Engine documentation included with the runtime package
-is attributed to Yochai Akoka under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Keep these notices, the license texts and the vendored sources together
-when redistributing the source kit.
+SOUL Compress uses the same [licence text](LICENSE) as SOUL Engine. The documents inside `soul-runtime` are by Yochai Akoka and available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The source kit contains Rust source. Build using a separately installed
-Rust/Cargo toolchain and host linker. A shipped executable also needs a
-distribution review of notices for the actual target and linked Rust
-toolchain components.
+If you pass on the source kit, keep these notices, the licence texts and the sources of the libraries together. If you pass on a built program, you also need the notices of the Rust standard library for its platform.
 
-## Producing and rebuilding the kit
+The files used for the measurements are not part of this repository or of the source kit. The lists in [benchmarks/](benchmarks/README.md) name their origins.
 
-Use Python 3.11 or newer, Git and Cargo on a checkout of the intended
-version. Packaging may fetch the locked dependency sources.
+## The source kit
+
+The source kit is an archive of this repository with the sources of all three libraries. It builds without internet access. `SOURCE-FILES.json` in it lists the commit and the SHA-256 digest of every file.
+
+To make one, you need Git, Cargo and Python 3.11 or newer:
 
 ```sh
-python3.11 -B tools/source_kit.py ../SOUL-Compress-0.3.0-SOURCE.tar.gz --ref HEAD
+python3 -B tools/source_kit.py ../SOUL-Compress-0.3.1-SOURCE.tar.gz --ref HEAD
 ```
 
-Check the archive SHA-256 against the qualification record, then extract it
-into an empty directory and enter `soul-compress`. With the Rust toolchain
-already installed, the kit provides all Cargo dependencies for a build with
-an empty `CARGO_HOME`.
+To use one, compare its SHA-256 digest with the one published beside it. Unpack it into an empty folder, open a terminal in `soul-compress` and run:
 
 ```sh
 cargo test --locked --offline --all-targets
@@ -42,4 +32,4 @@ cargo install --locked --offline --path . --root ./installed --no-track
 python3 -B tests/independent_decoder.py self-test ./installed/bin/soul-compress
 ```
 
-On Windows the executable path is `installed/bin/soul-compress.exe`.
+You still need Rust 1.93 or newer and a linker. On Windows the program is `installed/bin/soul-compress.exe`.

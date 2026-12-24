@@ -101,7 +101,7 @@ jobs:
               source = scratch / "soul-compress"
               manifest = json.loads((source / "SOURCE-FILES.json").read_text(encoding="utf-8"))
               if (source / ".git").exists() or manifest["git_commit"] != os.environ["CANDIDATE_COMMIT"]:
-                  raise RuntimeError("Receiver expected a Git-free archive from the qualification commit")
+                  raise RuntimeError("The source kit holds a .git folder or belongs to another commit")
               print(f'Checking {manifest["git_commit"]} archive {digest}', flush=True)
               cargo_home = scratch / "cargo-home"
               cargo_home.mkdir()

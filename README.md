@@ -1,101 +1,122 @@
 # SOUL Compress
 
-Experimental lossless file archives built with the published SOUL Engine Rust library. The v1 archive uses exact Scope replay for blocks matching its documented coordinate layout and stores other blocks literally. Archiving one file at a time requires no service or retained model.
+SOUL Compress packs a file into less space and restores it exactly. It is a command-line program for macOS, Linux and Windows.
 
-**Current version:** [0.3.0](https://github.com/yochaiak/soul-compress/releases/tag/v0.3.0), an experimental pre-release of 24 December 2026. It adds `--method fast` and archive version 3. What comes next is in [#21](https://github.com/yochaiak/soul-compress/issues/21).
+It learns the structure of a file while it reads it, and needs less space for what it can predict. Its archives are usually smaller than those of `xz` and `zstd`. Restoring them takes much longer.
 
-Two opt-in methods learn each file while reading it. `--method cm` writes the smallest archives: on the held-out Silesia corpus they were 23.8% smaller than those of `xz -9e`, the best general-purpose command tested, at 0.4 to 0.5 MB/s. `--method fast` is about twenty times as fast on one thread and uses all cores. On 26 held-out everyday files its archives were 10.2% smaller than those of `xz -9e` in total, and smaller on 22 of them. Neither method uses SOUL Engine.
+Version 0.3.1 is the first public release. **The program and its archive format are an experiment. Keep your originals.**
 
-## Build and run
+## Is it for you?
 
-Install Rust and Cargo. The first fetch uses the pinned dependencies in `Cargo.lock`. The executable works locally after compilation.
+It can help if you
 
-```sh
-cargo fetch --locked
-cargo build --offline --locked --release
-target/release/soul-compress compress input.bin
-target/release/soul-compress inspect input.bin.soul
-target/release/soul-compress verify input.bin.soul
-target/release/soul-compress decompress input.bin.soul -o restored.bin
-cmp input.bin restored.bin
-target/release/soul-compress analyze input.bin
-target/release/soul-compress benchmark dataset/
-```
+- keep or send large files that are rarely opened, such as logs, databases, tables, maps, programs or source code
+- care more about size than about time
 
-On Windows, use `target/release/soul-compress.exe`. Use `-o` to choose an output path. The CLI preserves existing files and publishes a completed file through a sibling temporary file. The destination filesystem must support hard links. Decoding defaults to a 64 GiB output cap. Set a different cap with `--max-output BYTES`.
+Use another program if you
 
-`inspect` and `verify` read and check the entire archive, including reconstructed bytes, without writing a file. `compress` does not check its own archive, so run `verify` before you delete an original. An archive holds the contents of a file, not its date, permissions or other attributes. An interrupted command can leave a hidden `.soul-compress-*.tmp` file beside the output, which you can delete. The CLI benchmark times archiving and verification for each direct regular file in a directory. The [archive format](docs/FORMAT.md) specifies framing, checksums, resource bounds and the Rust streaming API. Archive versions 1, 2 and 3 are experimental. A stable compatibility contract is a separate release milestone.
+- restore files often. On one processor core, `zstd` restores about 70 times as fast and `xz` about 8 times
+- need archives that other programs can open, or that must still open in ten years
+- want to pack a folder. This program packs one file, so you would need `tar` first
+- have files that are already compressed, such as photos, videos, ZIP files and most PDF files. There is almost nothing left to save
 
-## Learned archives
+## How small and how fast
 
-```sh
-target/release/soul-compress compress input.bin --method fast
-target/release/soul-compress decompress input.bin.soul -o restored.bin
-```
+The test used 26 real files of 26 kinds, 451 MB together. They were chosen before the `fast` method was finished and were not used to improve it. Every program ran on one core of an Apple M4 Pro. Every file came back exactly.
 
-| | `--method fast` | `--method cm` |
-| --- | --- | --- |
-| Archive version | 3 | 2 |
-| Speed in each direction, Apple M4 Pro | 11 MB/s on one thread, 4.7 MB/s at level 2 | 0.4 to 0.5 MB/s |
-| Threads | all cores, or `--threads N` | one |
-| Memory in each direction | up to 45 MiB for each thread, 85 MiB at level 2 | up to 249 MiB |
-| Held-out files, against `xz -9e` | [26 everyday files](benchmarks/fast-model/README.md): 10.2% smaller, 12.6% at level 2 | [Silesia](benchmarks/context-mixing/README.md): 23.8% smaller |
-| Development files, against `xz -9e` | 19.5% smaller, 23.4% at level 2 | 27.4% smaller |
-
-`analyze` and `benchmark` accept `--method` as well. `decompress`, `inspect` and `verify` recognise every archive version. Without `--method`, `compress` writes version 1 as before.
-
-Both methods predict the next piece of the file from several contexts of the bytes already coded, mix the predictions with weights that they keep adjusting and code the piece arithmetically. Neither parses a file format. Restoring repeats the same learning, so it takes about as much time and memory as archiving. `xz` and `zstd` restore many times faster.
-
-### The fast method
-
-`fast` predicts half a byte at a time from 8 contexts and 3 match lengths, or 16 and 7 at level 2. The encoder picks the contexts for each 8 MiB frame from eight sets. It copies noise, such as compressed images, without modelling it. In x86 and ARM64 programs it can replace relative branch targets by absolute ones.
-
-- Frames are independent. That is what lets threads work at once, but data repeated farther apart than 8 MiB is stored again. `xz -9` looks back 64 MiB and won clearly on an archive of related programs.
-- Repeats inside compressed data are missed where the encoder takes a stretch for noise. A network capture and a PDF became larger than with `xz` for this reason.
-- Level 2 is usually smaller than level 1, but it was 39% larger on a 3D model in text form and 9% larger on a log.
-- A file below 8 MiB is one frame and uses one thread.
-- The number of threads does not change the archive.
-- ARM64 processors and x86-64 processors with AVX2 have fast paths. On hosted servers of both kinds one thread restored only 3 to 5 MB/s at level 1. Processors without AVX2 write the same archives several times more slowly.
-
-The [measurements](benchmarks/fast-model/README.md) show where it wins and loses.
-
-### The strongest method
-
-`cm` predicts every bit from sixteen contexts and, in records, from numeric predictions. The encoder chooses between contexts for text, for other binary data and for fixed-length records, once per 1 MiB frame. `--level` sets the memory. Small files need less, and the largest measured file, 51 MB, reached 248 MiB at level 4:
-
-| Level | Peak memory to archive redis-7.2.4.tar | Archive bytes, from 16,732,160 |
-| --- | ---: | ---: |
-| 1 | 68 MiB | 1,735,815 |
-| 2 | 93 MiB | 1,689,774 |
-| 3 | 142 MiB | 1,658,963 |
-| 4 (default) | 233 MiB | 1,643,017 |
-
-| Corpus | Input bytes | `--method cm` | Best general-purpose total | Smaller by |
+| Command | Size of all archives | Against `xz -9e` | Speed of archiving / restoring | Memory for archiving / restoring |
 | --- | ---: | ---: | ---: | ---: |
-| Silesia, held out and scored once | 211,938,580 | 36,937,326 | 48,456,004 (`xz -9e`) | 23.77% |
-| Canterbury, used for development | 2,810,784 | 333,804 | 490,662 (`brotli -q 11`) | 31.97% |
+| `soul-compress`, `--method fast` | 124.3 MB | 10.2% smaller | 11 / 11 MB/s | 42 / 40 MiB |
+| `soul-compress`, `--method fast --level 2` | 121.0 MB | 12.6% smaller | 4.7 / 4.7 MB/s | 80 / 70 MiB |
+| `soul-compress`, `--method cm` | 113.7 MB | 17.9% smaller | 0.3 / 0.3 MB/s | 249 / 226 MiB |
+| `xz -9e` | 138.4 MB | | 2.9 / 86 MB/s | 479 / 48 MiB |
+| `zstd -19` | 148.0 MB | 6.9% larger | 3.9 / 820 MB/s | 93 / 13 MiB |
+| `zstd --ultra -22 --long=27` | 147.0 MB | 6.2% larger | 2.9 / 813 MB/s | 681 / 50 MiB |
 
-The [benchmark report](benchmarks/context-mixing/README.md) has every file, seven compared commands, speeds, memory, losses and limits.
+- **Where `fast` wins:** its archives were smaller than those of `xz` for 22 of the 26 files, and than those of `zstd -19` for 23. It saved 49% against `xz` on a log, 29% on map data, about 20% on programs and databases, and 3% to 8% on plain text.
+- **Where `fast` loses to `xz`:** an archive of related programs became 26% larger, a network capture 13%, a PDF 5% and a video 0.1%.
+- **`cm` was smaller than `xz` for all 26 files,** but it needs between half an hour and an hour for 1 GB, in each direction.
+- **More cores help `fast` with files above 8 MiB.** With ten cores it archived one file of 451 MB at 58 MB/s and restored it at 52 MB/s. That took 319 MiB of memory.
+- **Other computers can be slower.** On rented servers one core restored only 3 to 6 MB/s.
+- **Similar programs exist.** `zpaq -m5` belongs to the same family. It needed 122.2 MB here, at 0.3 MB/s and with 885 MiB of memory. Slower ones, such as paq8px and cmix, were not tested. Expect them to make smaller archives.
 
-## Compare complete archives
+The reports show every file, every loss and the exact commands: [`fast`](benchmarks/fast-model/README.md) and [`cm`](benchmarks/context-mixing/README.md).
+
+## Build and use it
+
+You need [Rust](https://www.rust-lang.org/tools/install) 1.93 or newer. The first build needs internet access. Download or clone this repository, open a terminal in its folder and run three commands:
 
 ```sh
-python3 tests/independent_decoder.py self-test target/release/soul-compress
-python3 tools/compare.py target/release/soul-compress benchmarks/external-development-v1.json
+cargo build --release --locked
+target/release/soul-compress compress FILE
+target/release/soul-compress decompress FILE.soul -o RESTORED
 ```
 
-The comparison downloads the frozen development files, checks each source digest and byte-compares every restoration. It records archive bytes, tool options, warm end-to-end timings and the smallest tested conventional archive per file. Install gzip, LZ4, Zstandard, Brotli, xz and bzip2 for all baseline rows. The published manifest pins source revisions and links each upstream license. Inputs are fetched on demand.
+The second command writes `FILE.soul` beside your file, and the third restores it under a new name. On Windows the program is `target\release\soul-compress.exe`. To call it from any folder, install it with `cargo install --locked --path .`
 
-The first [macOS arm64 run](benchmarks/external-development-v1.macos-arm64.json) restored all five external files exactly. The literal path used 225,680 archive bytes for 225,546 input bytes. The sum of the smallest tested conventional archives per file was 42,940 bytes. These are small development files. The timing includes process startup and file I/O. Milestone scoring uses a separately frozen corpus. The [controlled development measurements](docs/performance-development.md) record warm timings and peak RSS on generated Scope and literal inputs.
+The program uses the method `fast`. For the smallest archives, add `--method cm` and give it much more time.
 
-## Research and delivery
+| Command | What it does |
+| --- | --- |
+| `compress FILE` | Writes `FILE.soul`, or another file with `-o` |
+| `decompress FILE.soul` | Restores `FILE` beside the archive, or another file with `-o` |
+| `verify ARCHIVE`, `inspect ARCHIVE` | Reads and checks the whole archive and shows its sizes |
+| `analyze FILE` | Shows how large the archive would be |
+| `benchmark FOLDER` | Archives and checks every file in a folder and shows the times |
 
-SOUL Research maintains hypotheses, experiments and independent reports. SOUL Engine owns reusable mathematical capabilities. The GitHub Project tracks product qualification and scientific targets. Source is available under AGPL-3.0-only.
+`soul-compress --help` lists all options.
 
-- [SOUL Compress Project](https://github.com/users/yochaiak/projects/5)
-- [Engine 0.3.1](https://github.com/yochaiak/soul-engine/releases/tag/v0.3.1), the version this crate is pinned to. The current Engine release is [0.4.0](https://github.com/yochaiak/soul-engine/releases/tag/v0.4.0).
-- Compression studies in SOUL Research, from the first, [COMPRESS-001](https://github.com/yochaiak/soul-research/tree/main/reproductions/soul-compress-001), to the latest, [COMPRESS-017](https://github.com/yochaiak/soul-research/tree/main/reproductions/soul-compress-017)
+## Good to know
 
-## Rehearse an offline source kit
+**If you delete an original all the same,** run `verify` on its archive first. `compress` does not check its own result.
 
-From a Git checkout with Python 3.12 or newer, run `python3 tools/source_kit.py /tmp/soul-compress-source.tar.gz --ref HEAD`. The packager needs Cargo dependency access. The resulting source archive contains the precise dependency sources and a file inventory. Extract it and run `cargo test --offline --locked` and `cargo install --offline --locked --path .` from the extracted `soul-compress` directory. The hosted source-kit workflow tests the same archive on its receiver matrix. See the [third-party notices](THIRD_PARTY_NOTICES.md).
+**The format can change.** Version 0.3.1 reads all archives that it writes. There is no promise that a later version will. Keep the program together with your archives. The [description of the format](docs/FORMAT.md) is complete, and [tests/](tests) holds a second reader in Python that was written from it.
+
+**What an archive leaves out.** It holds the content of one file. It does not hold the name, the date, the owner, the permissions, access control lists or extended attributes.
+
+**Who can read the results.** An archive gets the permissions of its original, and a restored file gets those of the archive. A file that only you can read stays private, also while the program works. New files belong to whoever runs the command. If the system refuses the group of the original, the group loses its access and the program tells you. On Windows, new files get the access rights of their folder.
+
+Access control lists are not copied, and a folder can add its own to new files. If you use such lists, check who can read the output.
+
+**Files that change.** If a file changes while `compress` reads it, the command fails and leaves no archive. It compares the size and the date before and after, and whether it is still the same file. It cannot see a change that keeps all of that.
+
+**Nothing is overwritten.** If the output already exists, the command fails. A new file gets its name only when it is complete. This needs a disk with hard links. Many USB sticks use FAT or exFAT, which have none. The command then fails at once, and you can choose another disk with `-o`. After an interruption, a hidden file named `.soul-compress-*.tmp` can stay beside the output. You can delete it.
+
+**Damage and limits.** Checksums find accidental damage, and a damaged archive is refused. They do not protect against somebody who changes an archive on purpose. Archives are not encrypted. Restoring stops at 64 GiB unless you set another limit with `--max-output BYTES`.
+
+## The three methods
+
+| | `fast`, the default | `cm` | `scope` |
+| --- | --- | --- | --- |
+| Use it for | Most files | The smallest archives | Nothing but `Scope` data of SOUL Engine |
+| Levels | 1 or 2, normally 1 | 1 to 4, normally 4 | None |
+| Cores | All, or `--threads N` | One | One |
+| Memory | Up to 45 MiB for each core, 85 MiB at level 2 | 70 to 250 MiB, depending on the level | 2 MiB |
+| Archive version | 3 | 2 | 1 |
+
+`fast` and `cm` predict what comes next from what came before. They combine many predictions and learn from every mistake. What they predict well needs little space. Restoring repeats the same learning, so it takes as long as archiving.
+
+`fast` works on pieces of 8 MiB and does not see that something repeats farther away. `xz -9` looks back 64 MiB, which explains the loss on related programs. Level 2 is usually smaller than level 1, but it was 39% larger on a 3D model and 9% larger on a log. The number of cores does not change an archive.
+
+These ideas are published and known as context modelling and mixing. The code was written for this project, without code from other compressors.
+
+## What SOUL Engine has to do with it
+
+SOUL is a group of projects by Yochai Akoka. One of them is the library [SOUL Engine](https://github.com/yochaiak/soul-engine). Only `scope` uses it. **It contributes nothing to `fast` and `cm`.** All of their savings come from known methods and ordinary engineering. A [study of 80 public tables](https://github.com/yochaiak/soul-research/blob/main/reproductions/soul-compress-018/REPORT.md) also found no meaningful saving from the Engine.
+
+`scope` recognises number sequences that the Engine itself produces. None of the ordinary files measured so far contained any. It stores everything else unchanged.
+
+## Check it yourself
+
+```sh
+cargo test --locked
+python3 tests/independent_decoder.py self-test target/release/soul-compress
+```
+
+The first command runs the tests. The second compares the program with the Python reader in both directions. GitHub runs both for every change, on Linux (x86-64 and ARM64), macOS (ARM64) and Windows (x86-64). [benchmarks/](benchmarks/README.md) explains how to repeat the measurements.
+
+## Problems, licence and sources
+
+If something goes wrong, open an issue in this repository. For a security problem, follow [SECURITY.md](SECURITY.md).
+
+Copyright © 2026 Yochai Akoka. SOUL Compress is free software under the [GNU Affero General Public License, version 3 only](LICENSE). It comes without any warranty. [Third-party notices](THIRD_PARTY_NOTICES.md) names the libraries it uses and explains the source kit, which builds without internet access.
