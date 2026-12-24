@@ -36,6 +36,11 @@ const TRANSFORM_SHIFT: u32 = 4;
 
 const FRAME_LOGS: std::ops::RangeInclusive<u8> = 16..=24;
 
+/// Spare room that lets `read_to_end` find the end without a larger buffer.
+/// Buffers that grow step by step leave several times their size behind in
+/// some allocators, so every large one is reserved once.
+const SPARE_BYTES: usize = 32;
+
 /// Encoder settings for a version 3 archive.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Options {
@@ -138,7 +143,7 @@ pub fn compress(
 }
 
 fn read_frame(input: &mut impl Read, frame_bytes: usize) -> io::Result<Vec<u8>> {
-    let mut frame = Vec::new();
+    let mut frame = Vec::with_capacity(frame_bytes + SPARE_BYTES);
     input.take(frame_bytes as u64).read_to_end(&mut frame)?;
     Ok(frame)
 }
@@ -153,7 +158,7 @@ fn encode_frame(mut frame: Vec<u8>, last: bool, size: Size, memory: &mut Memory)
         write_varint(&mut fields, len);
     }
 
-    let mut body = Vec::new();
+    let mut body = Vec::with_capacity(len + len / 8 + 1024);
     let mut coded = false;
     if let Some(choice) = choice::choose(&frame, size, memory) {
         choice.transform.apply(&mut frame, 0);
@@ -233,7 +238,7 @@ pub(crate) fn decompress(
             }
             announced += head.len as u64;
             last = head.last;
-            let mut body = Vec::new();
+            let mut body = Vec::with_capacity(head.body_len + SPARE_BYTES);
             (&mut input)
                 .take(head.body_len as u64)
                 .read_to_end(&mut body)?;
