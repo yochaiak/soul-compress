@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check archives of both versions with Python readers independent of the Rust codec."""
+"""Check archives of all versions with Python readers independent of the Rust codec."""
 
 import argparse
 from io import BytesIO
@@ -15,6 +15,7 @@ from zlib import crc32
 # Also found when this file is loaded with `runpy.run_path`.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import independent_context_mixing as context_mixing
+import independent_fast as fast
 
 
 MAGIC = b"SOULCMP\x01"
@@ -73,6 +74,9 @@ def decode(archive, max_output=None):
     magic = read_exact(archive, len(MAGIC))
     if magic == context_mixing.MAGIC:
         yield from context_mixing.decode(archive, max_output)
+        return
+    if magic == fast.MAGIC:
+        yield from fast.decode(archive, max_output)
         return
     if magic != MAGIC:
         raise ValueError("invalid archive format")
@@ -354,6 +358,101 @@ def self_test_context_mixing(executable):
           f"{len(malformed)} rejected archives.")
 
 
+def fast_samples():
+    """Small generated inputs for every part of the version 3 model."""
+    samples = context_mixing_samples()
+    rng = random.Random(31)
+    prose, rows = samples["prose"], samples["rows"]
+    lines = bytearray((prose + rows) * 7)
+    for place in range(900, len(lines), 1100):
+        lines[place] ^= 1
+    code = bytearray()
+    for _ in range(300):
+        place = len(code)
+        code += rng.choice([b"\x48\x89\xe5", b"\x0f\xb6\xc0\x90", b"\xc3\xcc"])
+        code += b"\xe8" + (rng.randrange(0, 9000, 1000) - place).to_bytes(4, "little", signed=True)
+    calls = b"".join((0x94000000 | (rng.randrange(0, 900, 90) - i) & 0x3FFFFFF).to_bytes(4, "little")
+                     if i % 3 else (0x90000000 | i % 32).to_bytes(4, "little") for i in range(700))
+    return {**samples, "repeats": bytes(lines), "x86": bytes(code), "arm64": calls,
+            "raw-chunk": bytes(rng.getrandbits(8) for _ in range(fast.CHUNK)) + rows + prose}
+
+
+def self_test_fast(executable):
+    rng = random.Random(37)
+
+    def plan(size, transform=fast.NONE):
+        """A plan with random contexts, lengths and evidence."""
+        def pick(count):
+            return bytes(rng.sample(sorted(fast.CONTEXTS), count))
+
+        return fast.Plan(
+            pick(size.contexts), bytes([rng.randrange(1, 9)]) + pick(size.runs - 1), pick(4),
+            bytes(rng.randrange(64, 160) for _ in range(2 * (size.contexts + size.runs))),
+            rng.randrange(1, 40), rng.choice([0, 1, 16, 17, 300]), transform)
+
+    transforms = {"x86": fast.X86, "arm64": fast.ARM64}
+    samples = fast_samples()
+    used = set()
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        output = root / "restored.bin"
+        for number, (name, source) in enumerate(samples.items()):
+            source_path = root / f"{name}.bin"
+            source_path.write_bytes(source)
+            for level in (1, 2) if name in ("prose", "rows", "x86") else (1 + number % 2,):
+                method = ("--method", "fast", "--level", level)
+                candidate = root / f"candidate-{name}-{level}.soul"
+                run(executable, "compress", source_path, "-o", candidate, *method)
+                compare(BytesIO(candidate.read_bytes()), BytesIO(source))
+                analyzed = run(executable, "analyze", source_path, *method, "--threads", 1).stdout
+                if analyzed != run(executable, "inspect", candidate).stdout:
+                    raise ValueError(f"analysis and inspection reported different sizes for {name}")
+
+            for size in (fast.SMALL, fast.LARGE):
+                choice = plan(size, transforms.get(name, fast.NONE))
+                used |= {*choice.contexts, *choice.runs, *choice.direct}
+                raw = {0} if name == "raw-chunk" else ()
+                fixture = root / f"fixture-{name}-{size.contexts}.soul"
+                fixture.write_bytes(fast.encode(source, 16, [choice], raw))
+                run(executable, "decompress", fixture, "-o", output, "--max-output", len(source))
+                if output.read_bytes() != source:
+                    raise ValueError(f"candidate changed independent version 3 fixture {name}")
+                output.unlink()
+        if used != set(fast.CONTEXTS):
+            raise ValueError(f"fixtures without contexts {set(fast.CONTEXTS) - used}")
+
+        whole = (root / "fixture-prose-8.soul").read_bytes()
+        stored = fast.encode(samples["noise"][:5], 16, [])
+        malformed = {
+            "model": whole[:8] + b"\x02" + whole[9:],
+            "frame-size": whole[:9] + b"\x0f" + whole[10:],
+            "reserved-flag": whole[:10] + bytes([whole[10] | 8]) + whole[11:],
+            "transform": whole[:10] + bytes([whole[10] | 48]) + whole[11:],
+            "item": whole[:13] + b"\0" + whole[14:],
+            "payload": whole[:-40] + bytes([whole[-40] ^ 16]) + whole[-39:],
+            "checksum": whole[:-1] + bytes([whole[-1] ^ 1]),
+            "truncated": whole[:-1],
+            "trailing": whole + b"\0",
+            "stored-flag": stored[:10] + bytes([stored[10] | 4]) + stored[11:],
+            "long-varint": stored[:11] + b"\x85\0" + stored[12:],
+            "empty-coded": stored[:10] + b"\x02\0" + stored[12:],
+        }
+        for name, archive in malformed.items():
+            try:
+                b"".join(decode(BytesIO(archive)))
+            except ValueError:
+                pass
+            else:
+                raise ValueError(f"independent reader accepted malformed archive {name}")
+            path = root / f"malformed-{name}.soul"
+            path.write_bytes(archive)
+            run(executable, "decompress", path, "-o", output, success=False)
+            if output.exists():
+                raise ValueError(f"candidate produced output for malformed archive {name}")
+    print(f"Verified {len(samples)} version 3 inputs in both directions with all "
+          f"{len(fast.CONTEXTS)} contexts and {len(malformed)} rejected archives.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -369,6 +468,7 @@ def main():
     else:
         self_test(args.executable.resolve())
         self_test_context_mixing(args.executable.resolve())
+        self_test_fast(args.executable.resolve())
 
 
 if __name__ == "__main__":

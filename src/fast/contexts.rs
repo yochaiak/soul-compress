@@ -89,6 +89,14 @@ pub(super) const fn context(number: u8) -> Option<Context> {
     Some(Context { source, mask })
 }
 
+/// Whether a summary depends on the length of items or of rows.
+pub(super) const fn needs_lengths(source: u8) -> [bool; 2] {
+    [
+        source == ITEM || source == SLOPE,
+        source == ROW || source == ITEM || source == SLOPE,
+    ]
+}
+
 /// Record structure of a frame; a length of zero means there is none.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(super) struct Lengths {
@@ -123,7 +131,7 @@ impl History {
     /// `sources` lists the summaries that will be read.
     pub(super) fn new(sources: impl Iterator<Item = u8>, lengths: Lengths) -> Self {
         let wanted = sources.fold(0, |wanted, source| wanted | 1 << source);
-        History {
+        let mut history = History {
             wanted,
             lengths,
             last: 0,
@@ -143,7 +151,25 @@ impl History {
             field_begin: 0,
             fields: [0; FIELDS],
             fields_above: [0; FIELDS],
-        }
+        };
+        history.restart(&[]);
+        history
+    }
+
+    /// Begin at the end of `data` without a word, a line or a field. What
+    /// followed earlier bytes stays known.
+    pub(super) fn restart(&mut self, data: &[u8]) {
+        let next = data.len();
+        self.last = data[next.saturating_sub(8)..]
+            .iter()
+            .fold(0, |last, &byte| last << 8 | u64::from(byte));
+        (self.word, self.earlier) = (0, [0; 2]);
+        (self.classes, self.marks) = (0, 0);
+        self.phase = next.checked_rem(self.lengths.item).unwrap_or(0);
+        self.column = next.checked_rem(self.lengths.row).unwrap_or(0);
+        (self.line, self.line_above, self.line_start) = (next, next, 0);
+        (self.fields, self.fields_above) = ([0; FIELDS], [0; FIELDS]);
+        self.begin_field(0, next);
     }
 
     #[inline(always)]

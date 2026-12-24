@@ -4,6 +4,8 @@
 //! the decoder can work forwards.
 
 use super::vector::TOTAL_BITS;
+use crate::invalid;
+use std::io::{self, Read};
 
 /// The state never falls below this bound between two symbols.
 const LOWEST: u64 = 1 << 31;
@@ -20,13 +22,43 @@ pub(super) trait Coder {
     const DECODES: bool;
     /// Decoding: the position that selects the next symbol.
     fn position(&self) -> u16;
-    /// Encoding: the next symbol.
-    fn symbol(&self) -> usize;
+    /// Encoding: the current byte.
+    fn byte(&self) -> u8;
+    /// Encoding: its upper or lower half.
+    fn symbol<const HALF: usize>(&self) -> usize;
     /// Move past the symbol with this interval.
     fn advance(&mut self, symbol: Interval);
 }
 
-/// Append the coded form of `symbols`, whose last word is read first.
+/// Append `number` in groups of seven bits, the lowest first.
+pub(super) fn write_varint(output: &mut Vec<u8>, mut number: usize) {
+    while number > 127 {
+        output.push(number as u8 | 128);
+        number >>= 7;
+    }
+    output.push(number as u8);
+}
+
+/// Read a number below 2^28 in its shortest form.
+pub(super) fn read_varint(input: &mut impl Read) -> io::Result<usize> {
+    let mut number = 0;
+    for shift in [0, 7, 14, 21] {
+        let mut byte = [0];
+        input.read_exact(&mut byte)?;
+        number |= usize::from(byte[0] & 127) << shift;
+        if byte[0] < 128 {
+            // A zero in the last group would be a second spelling.
+            if byte[0] == 0 && shift > 0 {
+                break;
+            }
+            return Ok(number);
+        }
+    }
+    Err(invalid("noncanonical integer"))
+}
+
+/// Append the coded form of `symbols`, whose last word is read first. It
+/// begins with one more than the number of words.
 pub(super) fn encode(symbols: &[Interval], words: &mut Vec<u32>, output: &mut Vec<u8>) {
     words.clear();
     let mut state = LOWEST;
@@ -38,6 +70,7 @@ pub(super) fn encode(symbols: &[Interval], words: &mut Vec<u32>, output: &mut Ve
         }
         state = (state / width) << TOTAL_BITS | (state % width + start);
     }
+    write_varint(output, words.len() + 1);
     output.extend(state.to_le_bytes());
     for word in words.iter().rev() {
         output.extend(word.to_le_bytes());
@@ -52,24 +85,17 @@ pub(super) struct Decoder<'a> {
 }
 
 impl<'a> Decoder<'a> {
-    fn new(chunk: &'a [u8]) -> Option<Self> {
-        let (state, words) = chunk.split_first_chunk()?;
-        let (words, rest) = words.as_chunks();
+    /// Split the state and `words` words off `input`.
+    pub(super) fn open(input: &mut &'a [u8], words: usize) -> Option<Self> {
+        let (state, rest) = input.split_first_chunk()?;
+        let (words, rest) = rest.split_at_checked(4 * words)?;
+        *input = rest;
         let state = u64::from_le_bytes(*state);
-        (rest.is_empty() && state >= LOWEST).then_some(Decoder {
+        (state >= LOWEST).then_some(Decoder {
             state,
-            words,
+            words: words.as_chunks().0,
             next: 0,
         })
-    }
-
-    /// Split the first chunk off `input`, which begins with its length.
-    pub(super) fn open(input: &mut &'a [u8]) -> Option<Self> {
-        let (length, rest) = input.split_first_chunk()?;
-        let length = u32::from_le_bytes(*length) as usize;
-        let (chunk, rest) = rest.split_at_checked(length)?;
-        *input = rest;
-        Self::new(chunk)
     }
 
     /// Whether exactly the whole chunk has been used and it was the encoder's.
@@ -86,7 +112,11 @@ impl Coder for Decoder<'_> {
         self.state as u16 & ((1 << TOTAL_BITS) - 1)
     }
 
-    fn symbol(&self) -> usize {
+    fn byte(&self) -> u8 {
+        0
+    }
+
+    fn symbol<const HALF: usize>(&self) -> usize {
         0
     }
 
@@ -108,8 +138,7 @@ impl Coder for Decoder<'_> {
 
 /// Collects the intervals of a chunk, because it is coded backwards.
 pub(super) struct Collector {
-    /// The current byte, its upper half first.
-    pub byte: usize,
+    pub byte: u8,
     pub symbols: Vec<Interval>,
     pub next: usize,
 }
@@ -122,8 +151,18 @@ impl Coder for Collector {
     }
 
     #[inline(always)]
-    fn symbol(&self) -> usize {
-        self.byte >> 4 & 15
+    fn byte(&self) -> u8 {
+        self.byte
+    }
+
+    #[inline(always)]
+    fn symbol<const HALF: usize>(&self) -> usize {
+        let byte = usize::from(self.byte);
+        if HALF == 0 {
+            byte >> 4
+        } else {
+            byte & 15
+        }
     }
 
     #[inline(always)]
@@ -132,6 +171,57 @@ impl Coder for Collector {
             *place = symbol;
         }
         self.next += 1;
-        self.byte <<= 4;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{encode, read_varint, write_varint, Coder, Decoder, Interval, TOTAL_BITS};
+
+    #[test]
+    fn coded_symbols_return_in_order() {
+        let mut state = 1u32;
+        let symbols: Vec<_> = (0..5000)
+            .map(|_| {
+                state = state.wrapping_mul(0x9e37_79b1).wrapping_add(12_345);
+                let width = match state >> 30 {
+                    0 => 1,
+                    1 => (1 << TOTAL_BITS) - 15,
+                    _ => 1 + (state >> 18 & 0x1fff),
+                };
+                let start = (state >> 3) % ((1 << TOTAL_BITS) - width + 1);
+                Interval {
+                    start: start as u16,
+                    width: width as u16,
+                }
+            })
+            .collect();
+        for count in [0, 1, 2, 100, 5000] {
+            let mut output = Vec::new();
+            encode(&symbols[..count], &mut Vec::new(), &mut output);
+            let mut input = &output[..];
+            let words = read_varint(&mut input).unwrap() - 1;
+            let mut decoder = Decoder::open(&mut input, words).unwrap();
+            assert!(input.is_empty());
+            for symbol in &symbols[..count] {
+                let position = decoder.position();
+                assert!(position.wrapping_sub(symbol.start) < symbol.width);
+                decoder.advance(*symbol);
+            }
+            assert!(decoder.is_finished());
+        }
+    }
+
+    #[test]
+    fn numbers_have_one_spelling() {
+        for number in [0, 1, 127, 128, 16_383, 16_384, (1 << 28) - 1] {
+            let mut output = Vec::new();
+            write_varint(&mut output, number);
+            assert_eq!(read_varint(&mut &output[..]).unwrap(), number);
+            assert!(read_varint(&mut &output[..output.len() - 1]).is_err());
+        }
+        for damaged in [&[128, 0][..], &[255, 128, 0], &[128, 128, 128, 128, 1]] {
+            assert!(read_varint(&mut &damaged[..]).is_err());
+        }
     }
 }
