@@ -10,7 +10,7 @@ the method.
 | Development files, 50 | Used for tuning | 97,608,824 | 18,586,909 | 17,669,594 | 23,082,268 (`xz -9e`) | 19.5% / 23.4% |
 
 On one thread of an Apple M4 Pro, level 1 restores at 11.2 MB/s and archives at
-11.1 MB/s, so the goal of 10 MB/s is met. That is more than 20 times the speed of
+11.1 MB/s, so the goal of 10 MB/s is met on this computer. That is more than 20 times the speed of
 version 2 and 1.4 to 1.6 times that of `7z` PPMd, whose archives are larger. It archives
 3.8 times as fast as `xz -9e` and restores 7.7 times more slowly. Level 2 takes 2.4
 times as long as level 1 for archives that are 2.6% smaller.
@@ -175,22 +175,47 @@ work (load average 16 to 109). `xz` and `zstd -19` gained from more threads only
 joined file.
 
 Other processors, measured on hosted virtual machines with the first 32 MiB of the
-Rust compiler library of each platform (one run, so rough):
+Rust compiler library of each platform (two runs, so rough):
 
-| Processor | Threads | Level 1 archive / restore MB/s | Level 2 archive / restore MB/s |
-| --- | ---: | ---: | ---: |
-| Apple M2 Pro, macOS | 1 | 9.5 / 8.8 | 4.5 / 4.4 |
-| Apple M2 Pro, macOS | all | 30.8 / 28.4 | 11.3 / 11.5 |
-| AMD EPYC 9V74, Windows | 1 | 4.4 / 4.5 | 1.6 / 1.7 |
-| AMD EPYC 9V74, Windows | all | 4.8 / 5.5 | 1.9 / 2.2 |
-| AMD EPYC 7763, Linux | 1 | 3.7 / 3.2 | 1.4 / 1.5 |
-| AMD EPYC 7763, Linux | all | 4.3 / 4.6 | 1.6 / 1.8 |
-| ARM64 server, Linux | 1 | 3.1 / 3.3 | 1.3 / 1.3 |
-| ARM64 server, Linux | all | 6.1 / 6.1 | 2.3 / 2.3 |
+| Processor | Logical processors | Threads | Level 1 archive / restore MB/s | Level 2 archive / restore MB/s |
+| --- | ---: | ---: | ---: | ---: |
+| Apple M2 Pro, macOS | 5 | 1 | 7.9 to 9.5 / 7.3 to 8.8 | 3.3 to 4.5 / 3.4 to 4.4 |
+| Apple M2 Pro, macOS | 5 | 5 | 29.6 to 30.8 / 28.4 to 29.0 | 10.5 to 11.3 / 10.6 to 11.5 |
+| AMD EPYC 7763, Linux | 2 | 1 | 3.2 to 3.7 / 3.2 | 1.2 to 1.4 / 1.3 to 1.5 |
+| AMD EPYC 7763, Linux | 2 | 2 | 3.3 to 4.3 / 3.8 to 4.6 | 1.4 to 1.6 / 1.6 to 1.8 |
+| AMD EPYC 7763 or 9V74, Windows | 2 | 1 | 3.4 to 4.4 / 3.5 to 4.5 | 1.3 to 1.6 / 1.5 to 1.7 |
+| AMD EPYC 7763 or 9V74, Windows | 2 | 2 | 4.1 to 4.8 / 3.9 to 5.5 | 1.6 to 1.9 / 1.7 to 2.2 |
+| ARM64 server, Linux | 2 | 1 | 3.1 to 3.4 / 3.3 to 3.6 | 1.3 to 1.5 / 1.3 to 1.5 |
+| ARM64 server, Linux | 2 | 2 | 6.1 to 6.3 / 6.1 | 2.3 to 2.4 / 2.3 to 2.5 |
 
-**The 10 MB/s hold for Apple processors only.** One thread of a hosted server reached
-3 to 5 MB/s at level 1. x86-64 processors without AVX2 use portable code, which took
-about 4.5 times the cycles of the fast path on the M4 Pro.
+**The 10 MB/s are shown for the M4 Pro only.** A virtual M2 Pro restored at 7.3 and
+8.8 MB/s on one thread, and the hosted servers at 3.2 to 4.5 MB/s. x86-64 processors
+without AVX2 use portable code, which took about 4.5 times the cycles of the fast path
+on the M4 Pro.
+
+### 10 MiB and 100 MiB, warm and cold
+
+[`restore.py`](../context-mixing/restore.py) restores prefixes of the held-out files,
+joined in manifest order, with one thread. Three warm runs follow a read of the archive,
+and two cold runs use a disk image mounted afresh each time. The computer was busy in
+both the [first run](restore-v1.macos-arm64.json) and the
+[repeat](restore-v1.repeat.macos-arm64.json), and the repeat ran on battery power.
+
+| Run | Input | Level | Archive bytes | Archive s | Warm restore s | Warm MB/s | Cold restore s | First output s | Peak restore MiB | Load |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| First | 10 MiB | 1 | 1,672,448 | 1.1 | 1.1–1.2 | 8.9 | 1.3 | 0.9–1.1 | 28 | 16–25 |
+| First | 10 MiB | 2 | 1,611,192 | 2.8 | 2.9–3.0 | 3.6 | 6.1–6.6 | 2.2–5.5 | 66 | 25–31 |
+| First | 100 MiB | 1 | 15,876,752 | 20.7 | 13.2–19.9 | 7.8 | 13.3–15.4 | 1.0–1.4 | 33 | 27–32 |
+| First | 100 MiB | 2 | 14,850,355 | 38.4 | 37.0–44.2 | 2.5 | 44.4–46.7 | 2.8–4.0 | 69 | 40–92 |
+| Repeat | 10 MiB | 1 | 1,672,448 | 1.2 | 1.1–1.2 | 8.8 | 1.0–1.4 | 0.8–1.2 | 27 | 18–19 |
+| Repeat | 10 MiB | 2 | 1,611,192 | 2.2 | 2.5 | 4.2 | 2.4–2.7 | 1.9–2.2 | 65 | 19–25 |
+| Repeat | 100 MiB | 1 | 15,876,752 | 10.7 | 10.0–11.7 | 10.4 | 10.1–11.1 | 0.8–1.2 | 35 | 25–29 |
+| Repeat | 100 MiB | 2 | 14,850,355 | 26.8 | 32.4–39.4 | 3.1 | 36.5–50.2 | 2.1–3.8 | 67 | 31–101 |
+
+Under these conditions level 1 is at the edge of 10 MB/s: 10.4 MB/s for 100 MiB in the
+repeat, 7.8 in the first run, and 8.8 to 8.9 for 10 MiB. The first output waits for a
+whole frame of 8 MiB, since a frame is checked before it is written. Starting the process
+and verifying an empty archive takes 7 ms.
 
 ## Memory
 

@@ -55,7 +55,7 @@ Both methods predict the next piece of the file from several contexts of the byt
 - Level 2 is usually smaller than level 1, but it was 39% larger on a 3D model in text form and 9% larger on a log.
 - A file below 8 MiB is one frame and uses one thread.
 - The number of threads does not change the archive.
-- ARM64 processors and x86-64 processors with AVX2 have fast paths. On hosted servers of both kinds one thread reached only 3 to 5 MB/s. Processors without AVX2 write the same archives several times more slowly.
+- ARM64 processors and x86-64 processors with AVX2 have fast paths. On hosted servers of both kinds one thread restored only 3 to 5 MB/s at level 1. Processors without AVX2 write the same archives several times more slowly.
 
 The [measurements](benchmarks/fast-model/README.md) show where it wins and loses.
 
