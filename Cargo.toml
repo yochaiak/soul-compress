@@ -8,7 +8,7 @@ description = "Experimental lossless compression that learns the structure of a 
 
 [dependencies]
 crc32fast = "1.5"
-soul-runtime = { git = "https://github.com/yochaiak/soul-engine", rev = "6f0b14dcd1c9d95f8560e614985d11563474fa37", version = "=0.3.1" }
+soul-runtime = { git = "https://github.com/yochaiak/soul-engine", rev = "6dd068fbaac97f207edb0e5cf2750c8126d1aec4", version = "=0.3.1" }
 
 # The learned model takes millions of steps per test. Optimised development
 # builds keep their overflow and debug assertions.

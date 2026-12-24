@@ -4,7 +4,7 @@ SOUL Compress is built with three libraries. [Cargo.lock](Cargo.lock) fixes thei
 
 | Library | Version | Licence and origin |
 | --- | --- | --- |
-| `soul-runtime`, a part of SOUL Engine | 0.3.1, commit `6f0b14dcd1c9d95f8560e614985d11563474fa37` | Copyright Yochai Akoka, AGPL-3.0-only. [Source and licence](https://github.com/yochaiak/soul-engine/tree/v0.3.1), [rights and credit](https://github.com/yochaiak/soul-engine/blob/v0.3.1/RIGHTS.md) |
+| `soul-runtime`, a part of SOUL Engine | 0.3.1, commit `6dd068fbaac97f207edb0e5cf2750c8126d1aec4` | Copyright Yochai Akoka, AGPL-3.0-only. [Source and licence](https://github.com/yochaiak/soul-engine/tree/v0.3.1), [rights and credit](https://github.com/yochaiak/soul-engine/blob/v0.3.1/RIGHTS.md) |
 | `crc32fast` | 1.5.6 | MIT OR Apache-2.0. [Source](https://crates.io/crates/crc32fast/1.5.6). Both licence files are in `vendor/crc32fast-1.5.6/` of the source kit |
 | `cfg-if` | 1.0.5 | MIT OR Apache-2.0. [Source](https://crates.io/crates/cfg-if/1.0.5). Both licence files are in `vendor/cfg-if-1.0.5/` of the source kit |
 
