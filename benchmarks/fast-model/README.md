@@ -36,8 +36,8 @@ other compressors. This is a product result, not a new compression principle.
   to the scored ones, and so are those of version 0.3.1.
 
 The author chose the files by kind, name and size and kept this custody without an
-outside reviewer. The history that shows the order of these steps
-[is not public](../README.md#what-you-cannot-check-here), so readers cannot check it.
+outside reviewer. The [commits](../README.md#the-order-of-the-steps) show the order of
+these steps.
 The terminal stopped the first start of the evaluation within
 minutes, before any result was written or shown. It was started again with the same
 executable.

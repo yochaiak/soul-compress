@@ -44,9 +44,8 @@ of 10 to 54, and up to 177 for short periods of the timing repeat. Each result f
 - [`heldout-silesia-v1.macos-arm64.json`](heldout-silesia-v1.macos-arm64.json) is the
   only scored evaluation. The model has not changed since.
 
-The author kept this custody without an outside reviewer. The history that shows the
-order of these steps [is not public](../README.md#what-you-cannot-check-here), so readers
-cannot check it. Silesia is a public corpus whose composition was known; no member had
+The author kept this custody without an outside reviewer. The
+[commits](../README.md#the-order-of-the-steps) show the order of these steps. Silesia is a public corpus whose composition was known; no member had
 been opened, run or tuned on.
 
 | File | Input | soul-cm | xz-9e | zstd-19 | zstd-22-long | brotli-11-lw24 | bzip2-9 | 7z-ppmd | zpaq-m5 | against best general |

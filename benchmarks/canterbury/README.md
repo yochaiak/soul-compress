@@ -16,7 +16,7 @@ The site still does not answer reliably. These links lead to copies in the Inter
 
 This repository holds the results, the digests, and the versions and options of all programs, but not the files. Whether each single file may be passed on was not examined.
 
-The comparison ran SOUL Compress 0.1.0 on `macOS-26.2-arm64-arm-64bit`. The SHA-256 digest of its executable is `7ad6419effffd0cfb687701487bcb736e237675cf346957b1e13db41fe5b5ac7`. The manifest also names commits of a history that [is not public](../README.md#what-you-cannot-check-here).
+The comparison ran SOUL Compress 0.1.0 on `macOS-26.2-arm64-arm-64bit`. The SHA-256 digest of its executable is `7ad6419effffd0cfb687701487bcb736e237675cf346957b1e13db41fe5b5ac7`. The manifest names commits by [an earlier hash](../README.md#the-order-of-the-steps).
 
 The [manifest](canterbury-development-v1.json) lists the files. Its SHA-256 digest is `27a2cd35b97533fecaef92750d52ec0c834edd1b9a68ebb12d384e522087f3f9`. The [results](canterbury-comparison-0.1.0.macos-arm64.json) hold every check and every time.
 
