@@ -27,6 +27,10 @@ were byte-identical. These are single-host warm development measurements on
 a known generator and a pseudorandom control. Cold-cache, concurrent
 and held-out data performance remain open.
 
+**Note of 24 December 2026.** This page records the first archive version. For
+version 0.2.0, held-out files and restores with a cold cache were measured, see
+the [benchmark report](../benchmarks/context-mixing/README.md).
+
 ## Reproduction
 
 From the measured commit, build `cargo build --release --locked --offline`
