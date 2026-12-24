@@ -40,3 +40,20 @@ jobs:
           binary=target/release/soul-compress
           if [[ "$RUNNER_OS" == Windows ]]; then binary="$binary.exe"; fi
           python3 tests/independent_decoder.py self-test "$binary"
+      - name: Time the fast method on a part of the compiler
+        shell: bash
+        run: |
+          binary=target/release/soul-compress
+          sysroot="$(rustc --print sysroot)"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            binary="$binary.exe"
+            sysroot="$(cygpath -u "$sysroot")"
+          fi
+          grep -m1 "model name" /proc/cpuinfo || sysctl -n machdep.cpu.brand_string || true
+          mkdir -p target/timing
+          compiler="$(find "$sysroot" -type f -name '*rustc_driver-*' -size +40000k | head -n 1)"
+          head -c 33554432 "$compiler" > target/timing/compiler
+          for options in "--level 1 --threads 1" "--level 2 --threads 1" "--level 1" "--level 2"; do
+            echo "$options"
+            "$binary" benchmark target/timing --method fast $options
+          done
