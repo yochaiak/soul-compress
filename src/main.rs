@@ -1,38 +1,42 @@
 #![forbid(unsafe_code)]
 
+mod files;
+
 use std::env;
 use std::ffi::OsString;
-use std::fs::{self, File, OpenOptions};
-use std::io::{self, BufReader, BufWriter, Write};
+use std::fs;
+use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::thread;
 use std::time::Instant;
 
+use files::{private_file, publish, store, Source};
 use soul_compress::{cm, compress, decode_with_threads, fast, Report};
 
 const DEFAULT_LIMIT: u64 = 64 * 1024 * 1024 * 1024;
 const MAX_THREADS: usize = 256;
 const USAGE: &str = "Usage:
-  soul-compress compress INPUT [-o ARCHIVE] [METHOD] [--threads N]
-  soul-compress decompress ARCHIVE [-o OUTPUT] [--max-output BYTES] [--threads N]
+  soul-compress compress FILE [-o ARCHIVE] [METHOD] [--threads N]
+  soul-compress decompress ARCHIVE [-o FILE] [--max-output BYTES] [--threads N]
   soul-compress verify ARCHIVE [--max-output BYTES] [--threads N]
   soul-compress inspect ARCHIVE [--max-output BYTES] [--threads N]
-  soul-compress analyze INPUT [METHOD] [--threads N]
-  soul-compress benchmark DIRECTORY [METHOD] [--threads N]
+  soul-compress analyze FILE [METHOD] [--threads N]
+  soul-compress benchmark FOLDER [METHOD] [--threads N]
 
 METHOD:
-  --method scope               version 1 archive with Scope and literal blocks (default)
-  --method cm [--level 1-4]    version 2 archive with an online-learned context-mixing
-                               model; about 0.5 MB/s, with 70 to 250 MiB of memory for
-                               levels 1 to 4 (default 4)
-  --method fast [--level 1-2]  version 3 archive with a fast learned model; about 10 MB/s
-                               for each thread on an Apple M4 Pro, or 5 MB/s with level 2
-                               (default 1)
+  --method fast [--level 1-2]  Small archives. About 10 MB/s for each core of an Apple
+                               M4 Pro, or 5 MB/s with level 2. Normally level 1.
+  --method cm [--level 1-4]    The smallest archives, at about 0.5 MB/s. Needs 70 to
+                               250 MiB of memory for levels 1 to 4. Normally level 4.
+  --method scope               The default. Only for data of SOUL Engine. It does not
+                               make ordinary files smaller.
 
-Version 3 archives use all processor cores, or as many threads as --threads allows. Each
-thread needs up to 45 MiB, or 85 MiB with level 2. The number of threads does not change
-the archive.";
+The method fast uses all cores, or as many as --threads allows. Each one needs up to
+45 MiB of memory, or 85 MiB with level 2. The number does not change the archive.
+Restoring stops at 64 GiB unless --max-output sets another limit.
+
+The archive format is experimental. Run verify before you delete an original.";
 
 #[derive(Clone, Copy)]
 enum Method {
@@ -48,51 +52,6 @@ fn all_cores() -> usize {
 
 fn invalid(message: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidInput, message)
-}
-
-struct TemporaryFile(PathBuf);
-
-impl Drop for TemporaryFile {
-    fn drop(&mut self) {
-        let _ = fs::remove_file(&self.0);
-    }
-}
-
-fn publish(
-    destination: &Path,
-    write: impl FnOnce(&mut BufWriter<File>) -> io::Result<Report>,
-) -> io::Result<Report> {
-    let directory = destination.parent().unwrap_or_else(|| Path::new("."));
-    if destination.symlink_metadata().is_ok() {
-        return Err(io::Error::new(
-            io::ErrorKind::AlreadyExists,
-            "output already exists",
-        ));
-    }
-    for attempt in 0..100 {
-        let path = directory.join(format!(
-            ".soul-compress-{}-{attempt}.tmp",
-            std::process::id()
-        ));
-        let file = match OpenOptions::new().write(true).create_new(true).open(&path) {
-            Ok(file) => file,
-            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => continue,
-            Err(error) => return Err(error),
-        };
-        let temp = TemporaryFile(path);
-        let mut writer = BufWriter::new(file);
-        let report = write(&mut writer)?;
-        writer.flush()?;
-        writer.get_ref().sync_all()?;
-        drop(writer);
-        // A sibling hard link publishes the completed file without replacing a destination.
-        fs::hard_link(&temp.0, destination)?;
-        return Ok(report);
-    }
-    Err(io::Error::new(
-        io::ErrorKind::AlreadyExists,
-        "could not reserve an output temporary file",
-    ))
 }
 
 fn print_report(report: Report) {
@@ -128,28 +87,23 @@ fn sizes(report: &Report) -> (u64, u64) {
     }
 }
 
-fn input(path: &Path) -> io::Result<BufReader<File>> {
-    if !fs::metadata(path)?.is_file() {
-        return Err(invalid("input must be a regular file"));
-    }
-    let file = File::open(path)?;
-    if !file.metadata()?.is_file() {
-        return Err(invalid("input must be a regular file"));
-    }
-    Ok(BufReader::new(file))
-}
-
-fn encode(path: &Path, output: impl Write, method: Method, threads: usize) -> io::Result<Report> {
-    let source = input(path)?;
-    match method {
-        Method::Scope => compress(source, output).map(Report::V1),
+/// Archive a source, or fail if it changed while it was read.
+fn encode(
+    source: &Source,
+    output: impl Write,
+    method: Method,
+    threads: usize,
+) -> io::Result<Report> {
+    let input = source.reader();
+    let report = match method {
+        Method::Scope => compress(input, output).map(Report::V1),
         Method::ContextMixing(level) => {
             let options = cm::Options {
                 level,
-                input_bytes: Some(source.get_ref().metadata()?.len()),
+                input_bytes: Some(source.bytes()),
                 ..cm::Options::default()
             };
-            cm::compress(source, output, options).map(Report::V2)
+            cm::compress(input, output, options).map(Report::V2)
         }
         Method::Fast(level) => {
             let options = fast::Options {
@@ -157,9 +111,11 @@ fn encode(path: &Path, output: impl Write, method: Method, threads: usize) -> io
                 threads,
                 ..fast::Options::default()
             };
-            fast::compress(source, output, options).map(Report::V3)
+            fast::compress(input, output, options).map(Report::V3)
         }
-    }
+    }?;
+    source.check_unchanged()?;
+    Ok(report)
 }
 
 fn benchmark(directory: &Path, method: Method, threads: usize) -> io::Result<()> {
@@ -176,20 +132,16 @@ fn benchmark(directory: &Path, method: Method, threads: usize) -> io::Result<()>
         if !entry.file_type()?.is_file() {
             continue;
         }
-        let path = entry.path();
-        let archive_path = env::temp_dir().join(format!(
-            ".soul-compress-benchmark-{}.soul",
-            std::process::id()
-        ));
         let start = Instant::now();
-        let report = publish(&archive_path, |writer| {
-            encode(&path, writer, method, threads)
-        })?;
-        let archive = TemporaryFile(archive_path);
+        let source = Source::open(&entry.path())?;
+        let (temporary, file) = private_file(&env::temp_dir())?;
+        let report = store(&file, |writer| encode(&source, writer, method, threads))?;
+        drop(file);
         let encode_time = start.elapsed();
         let (original_bytes, archive_bytes) = sizes(&report);
         let start = Instant::now();
-        let decoded = decode_with_threads(input(&archive.0)?, io::sink(), original_bytes, threads)?;
+        let archive = Source::open(&temporary.0)?;
+        let decoded = decode_with_threads(archive.reader(), io::sink(), original_bytes, threads)?;
         let decode_time = start.elapsed();
         if report != decoded {
             return Err(io::Error::other(
@@ -298,9 +250,15 @@ fn run() -> io::Result<()> {
                 name.push(".soul");
                 PathBuf::from(name)
             });
-            print_report(publish(&destination, |writer| {
-                encode(&path, writer, method, threads)
-            })?);
+            let source = Source::open(&path)?;
+            let report = publish(&source, &destination, |writer| {
+                encode(&source, writer, method, threads)
+            })?;
+            print_report(report);
+            let (original_bytes, archive_bytes) = sizes(&report);
+            if matches!(method, Method::Scope) && archive_bytes >= original_bytes {
+                eprintln!("soul-compress: this method saved nothing; try --method fast");
+            }
         }
         "decompress" => {
             let destination = match destination {
@@ -314,19 +272,24 @@ fn run() -> io::Result<()> {
                 }
                 None => return Err(invalid("use -o when the archive has no .soul extension")),
             };
-            print_report(publish(&destination, |writer| {
-                decode_with_threads(input(&path)?, writer, limit, threads)
+            let archive = Source::open(&path)?;
+            print_report(publish(&archive, &destination, |writer| {
+                decode_with_threads(archive.reader(), writer, limit, threads)
             })?);
         }
         "verify" | "inspect" => {
+            let archive = Source::open(&path)?;
             print_report(decode_with_threads(
-                input(&path)?,
+                archive.reader(),
                 io::sink(),
                 limit,
                 threads,
             )?);
         }
-        "analyze" => print_report(encode(&path, io::sink(), method, threads)?),
+        "analyze" => {
+            let source = Source::open(&path)?;
+            print_report(encode(&source, io::sink(), method, threads)?);
+        }
         "benchmark" => benchmark(&path, method, threads)?,
         _ => return Err(invalid(USAGE)),
     }
@@ -340,5 +303,113 @@ fn main() -> ExitCode {
             eprintln!("soul-compress: {error}");
             ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs::{File, OpenOptions};
+    use std::time::{Duration, SystemTime};
+
+    const CONTENT: &[u8] = b"the first state of a file that somebody writes to";
+    const METHODS: [Method; 3] = [Method::Scope, Method::ContextMixing(1), Method::Fast(1)];
+
+    /// Hands everything on, but does something else before the first write.
+    struct Interrupted<W, F: FnOnce()> {
+        output: W,
+        interruption: Option<F>,
+    }
+
+    impl<W: Write, F: FnOnce()> Write for Interrupted<W, F> {
+        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+            if let Some(interruption) = self.interruption.take() {
+                interruption();
+            }
+            self.output.write(bytes)
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            self.output.flush()
+        }
+    }
+
+    /// Archive a file with every method while something happens to it. Returns
+    /// the results, and checks that a failure leaves nothing behind.
+    fn archive_during(name: &str, event: impl Fn(&Path)) -> Vec<io::Result<Report>> {
+        let folder = env::temp_dir().join(format!("soul-compress-{}-{name}", std::process::id()));
+        let results = METHODS.map(|method| {
+            let _ = fs::remove_dir_all(&folder);
+            fs::create_dir(&folder).unwrap();
+            let path = folder.join("source");
+            fs::write(&path, CONTENT).unwrap();
+
+            let source = Source::open(&path).unwrap();
+            let archive = folder.join("archive");
+            let result = publish(&source, &archive, |output| {
+                let interruption = Some(|| event(&path));
+                let output = Interrupted {
+                    output,
+                    interruption,
+                };
+                encode(&source, output, method, 2)
+            });
+            assert_eq!(archive.exists(), result.is_ok(), "{name}");
+            let _ = fs::remove_file(&archive);
+            let _ = fs::remove_file(&path);
+            assert_eq!(fs::read_dir(&folder).unwrap().count(), 0, "{name}");
+            result
+        });
+        fs::remove_dir(&folder).unwrap();
+        results.into()
+    }
+
+    fn writable(path: &Path) -> File {
+        OpenOptions::new().write(true).open(path).unwrap()
+    }
+
+    #[test]
+    fn a_source_that_stays_the_same_is_archived() {
+        for result in archive_during("read", |path| assert_eq!(fs::read(path).unwrap(), CONTENT)) {
+            assert_eq!(sizes(&result.unwrap()).0, CONTENT.len() as u64);
+        }
+    }
+
+    #[test]
+    fn a_source_that_changes_is_refused() {
+        let date = |path: &Path| fs::metadata(path).unwrap().modified().unwrap();
+        let later = SystemTime::now() + Duration::from_secs(10);
+        let refused = |name: &str, event: &dyn Fn(&Path)| {
+            for result in archive_during(name, event) {
+                let message = result.expect_err(name).to_string();
+                assert!(
+                    message.contains("source changed while it was read"),
+                    "{message}"
+                );
+            }
+        };
+        // Every change shows in one property alone.
+        for (name, bytes) in [("shorter", 9), ("longer", 99)] {
+            refused(name, &|path| {
+                let before = date(path);
+                let file = writable(path);
+                file.set_len(bytes).unwrap();
+                file.set_modified(before).unwrap();
+            });
+        }
+        refused("same-size", &|path| {
+            let mut file = writable(path);
+            file.write_all(b"THE").unwrap();
+            file.set_modified(later).unwrap();
+        });
+        refused("removed", &|path| fs::remove_file(path).unwrap());
+        refused("replaced", &|path| {
+            // Windows may give the new file the creation date of the old one.
+            let date = if cfg!(unix) { date(path) } else { later };
+            let other = path.with_extension("new");
+            fs::write(&other, CONTENT.to_ascii_uppercase()).unwrap();
+            writable(&other).set_modified(date).unwrap();
+            fs::rename(&other, path).unwrap();
+        });
     }
 }
