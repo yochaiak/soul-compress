@@ -140,6 +140,7 @@ pub fn publish<T>(
     }
     let directory = destination.parent().unwrap_or_else(|| Path::new("."));
     let (temporary, file) = private_file(directory)?;
+    check_links(&temporary.0)?;
     let result = store(&file, write)?;
     if let Err(error) = copy_permissions(&source.file, &file) {
         eprintln!(
@@ -151,6 +152,23 @@ pub fn publish<T>(
     // A sibling hard link publishes the completed file without replacing a destination.
     fs::hard_link(&temporary.0, destination)?;
     Ok(result)
+}
+
+/// Fail before the work, not after it, if the disk cannot publish the result.
+fn check_links(temporary: &Path) -> io::Result<()> {
+    let link = temporary.with_extension("link.tmp");
+    match fs::hard_link(temporary, &link) {
+        Ok(()) => fs::remove_file(&link),
+        // Left over from an interrupted run. The disk has links then.
+        Err(error) if error.kind() == io::ErrorKind::AlreadyExists => Ok(()),
+        Err(error) => Err(io::Error::new(
+            error.kind(),
+            format!(
+                "the output needs a disk with hard links, which FAT and exFAT do not have; \
+                 choose another one with -o ({error})"
+            ),
+        )),
+    }
 }
 
 /// Give a file of ours the group and the permissions of another one.
@@ -186,10 +204,33 @@ fn permitted(mode: u32, same_group: bool) -> u32 {
     (mode & 0o700) | (both << 3) | both
 }
 
-#[cfg(all(test, unix))]
+#[cfg(test)]
 mod tests {
-    use super::permitted;
+    use super::*;
 
+    #[test]
+    fn a_disk_without_links_is_named_before_the_work() {
+        let (temporary, _) = private_file(&std::env::temp_dir()).unwrap();
+        let link = temporary.0.with_extension("link.tmp");
+        check_links(&temporary.0).unwrap();
+        assert!(temporary.0.exists() && !link.exists());
+
+        // A file of somebody else stays.
+        fs::write(&link, b"left over").unwrap();
+        check_links(&temporary.0).unwrap();
+        assert_eq!(fs::read(&link).unwrap(), b"left over");
+        fs::remove_file(&link).unwrap();
+
+        // No link can be made to a file that is gone, as on a disk without links.
+        fs::remove_file(&temporary.0).unwrap();
+        let message = check_links(&temporary.0).unwrap_err().to_string();
+        assert!(
+            message.contains("needs a disk with hard links"),
+            "{message}"
+        );
+    }
+
+    #[cfg(unix)]
     #[test]
     fn no_permission_is_added_and_no_special_bit_is_kept() {
         for mode in 0..0o10000 {

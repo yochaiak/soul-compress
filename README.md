@@ -80,7 +80,7 @@ Access control lists are not copied, and a folder can add its own to new files. 
 
 **Files that change.** If a file changes while `compress` reads it, the command fails and leaves no archive. It compares the size and the date before and after, and whether it is still the same file. It cannot see a change that keeps all of that.
 
-**Nothing is overwritten.** If the output already exists, the command fails. A new file gets its name only when it is complete. This needs a disk with hard links. Many USB sticks use FAT or exFAT, which have none. After an interruption, a hidden file named `.soul-compress-*.tmp` can stay beside the output. You can delete it.
+**Nothing is overwritten.** If the output already exists, the command fails. A new file gets its name only when it is complete. This needs a disk with hard links. Many USB sticks use FAT or exFAT, which have none. The command then fails at once, and you can choose another disk with `-o`. After an interruption, a hidden file named `.soul-compress-*.tmp` can stay beside the output. You can delete it.
 
 **Damage and limits.** Checksums find accidental damage, and a damaged archive is refused. They do not protect against somebody who changes an archive on purpose. Archives are not encrypted. Restoring stops at 64 GiB unless you set another limit with `--max-output BYTES`.
 
