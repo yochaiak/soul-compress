@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "corpus": "The 26 everyday files joined into one",
+ "manifest_sha256": "7efc40c4d0a7c4ccc24e66ce9ed549f21df10e9af2798d87d1d449b994e4f900",
+ "started_utc": "2026-12-24T11:30:45+00:00",
+ "candidate": {
+  "source_commit": "de833ea340c65018de037515e4295de7017216ea",
+  "sha256": "23a15a497c3b95af0f34db6904d5663755cb907433669ef7be4393594715c746"
+ },
+ "host": {
+  "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 14,
+  "uptime_at_start": "13:30  up 1 day,  3:02, 2 users, load averages: 105.75 62.64 40.21",
+  "power_at_start": "Now drawing from 'AC Power'",
+  "uptime_at_end": "13:34  up 1 day,  3:06, 2 users, load averages: 38.21 54.82 42.13",
+  "power_at_end": "Now drawing from 'AC Power'"
+ },
+ "tools": {
+  "xz": "xz (XZ Utils) 5.8.4",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "brotli": "brotli 1.1.0",
+  "bzip2": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.",
+  "7z": "7-Zip [64] 17.05 : Copyright (c) 1999-2021 Igor Pavlov : 2017-08-28"
+ },
+ "threads": 4,
+ "repeats": 2,
+ "files": {
+  "everyday-26-files": {
+   "bytes": 451304289,
+   "methods": {
+    "soul-fast-1": {
+     "archive_bytes": 124815767,
+     "archive_sha256": "4e9a4c9ea69c85d5e95447d32b03319c7e9614a050f1b936295605acdc8bfa90",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 12.5587,
+       "cpu_seconds": 49.56,
+       "peak_rss_bytes": 513081344,
+       "load_1m": 109.1
+      },
+      {
+       "wall_seconds": 13.6379,
+       "cpu_seconds": 52.41,
+       "peak_rss_bytes": 451592192,
+       "load_1m": 57.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 13.0426,
+       "cpu_seconds": 50.97,
+       "peak_rss_bytes": 199213056,
+       "load_1m": 96.7
+      },
+      {
+       "wall_seconds": 12.5938,
+       "cpu_seconds": 49.07,
+       "peak_rss_bytes": 168787968,
+       "load_1m": 51.8
+      }
+     ]
+    },
+    "soul-fast-2": {
+     "archive_bytes": 121370408,
+     "archive_sha256": "88a208e87f770f20622579739964dc3435a580a0e5fc30024a5eadd4fca303a1",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 35.9629,
+       "cpu_seconds": 139.49,
+       "peak_rss_bytes": 494387200,
+       "load_1m": 106.1
+      },
+      {
+       "wall_seconds": 37.5084,
+       "cpu_seconds": 144.93,
+       "peak_rss_bytes": 361922560,
+       "load_1m": 46.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 37.1905,
+       "cpu_seconds": 142.44,
+       "peak_rss_bytes": 342196224,
+       "load_1m": 69.8
+      },
+      {
+       "wall_seconds": 38.3986,
+       "cpu_seconds": 149.22,
+       "peak_rss_bytes": 296714240,
+       "load_1m": 38.2
+      }
+     ]
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-24T11:34:07+00:00"
+}

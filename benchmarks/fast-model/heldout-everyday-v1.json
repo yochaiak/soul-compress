@@ -1,0 +1,326 @@
+{
+ "version": 1,
+ "corpus": "SOUL Compress everyday files, 26 real files",
+ "scope": "Held-out generalization set for the fast method (archive version 3).",
+ "frozen_utc": "2026-12-24T07:44:40+00:00",
+ "selection": "One file each for 26 kinds of data that people keep or exchange in large files, chosen by name and size alone. Each comes from a fixed public release or revision. WebAssembly, minified JavaScript, a network capture, neural weights, a font and a volume scan are kinds that the development data does not have. The set also holds cases that should go against this design: related programs whose code repeats at long distances, and a video, which is already compressed. No file belongs to the Silesia, Canterbury, Calgary or enwik corpora or to the development files. Apart from those files, development used only pictures, sounds, videos and PDF files of macOS, to set the threshold from which on data counts as noise.",
+ "custody": "The files were downloaded and hashed on the day of this manifest. None was compressed, analysed or scored before the candidate record was committed, and only names and sizes were printed. Kinds and names were known to the author, and the servers' compressed sizes of some downloads were visible.",
+ "development_manifests_sha256": {
+  "canterbury": "27a2cd35b97533fecaef92750d52ec0c834edd1b9a68ebb12d384e522087f3f9",
+  "development-extra": "1feca1e4d3b3adb162db3bb235266d181ec5f4196545b7f9b85b34c7870fe7f5",
+  "development-extra-2": "f832d690db7d3f251fece5e6e4aea1b4741299fc525d6da14af2b1578bd7ded7"
+ },
+ "protocol": {
+  "candidate_freeze": "The source commit and the digest of the executable are recorded before their first run on any of the files.",
+  "evaluations": "One scored evaluation of the frozen build. Archive bytes do not depend on the run, so timing may be repeated with the same executable. A later change of the model needs a newly frozen corpus for a new generalization claim.",
+  "primary": "Sum of complete archive bytes over all files with --method fast --level 1, compared with the smallest total among the five general-purpose commands.",
+  "speed": "Restoring at level 1 with one thread: all bytes divided by the sum of the fastest run of each file, of three runs of the whole command. The goal is 10 MB/s.",
+  "secondary": [
+   "The same totals with --level 2.",
+   "Every file: wins and losses against every command, and the mean over files of the size relative to xz -9e.",
+   "Archive and restore speed with one thread and with several, peak resident memory and machine load, for every method.",
+   "Archive version 2 (--method cm --level 4), 7z PPMd and zpaq -m5 are references from the same family of methods."
+  ],
+  "exactness": "Every archive from every method is restored and compared byte for byte."
+ },
+ "baselines": {
+  "general_purpose": {
+   "xz-9e": {
+    "encode": "xz -9e --threads=1 -c",
+    "decode": "xz -dc --threads=1"
+   },
+   "zstd-19": {
+    "encode": "zstd -q -19 --single-thread -c",
+    "decode": "zstd -q -dc"
+   },
+   "zstd-22-long": {
+    "encode": "zstd -q --ultra -22 --long=27 --single-thread -c",
+    "decode": "zstd -q -dc --long=27"
+   },
+   "brotli-11-lw24": {
+    "encode": "brotli -q 11 --large_window=24 -c",
+    "decode": "brotli -dc --large_window=24"
+   },
+   "bzip2-9": {
+    "encode": "bzip2 -9 -c",
+    "decode": "bzip2 -dc"
+   }
+  },
+  "references": {
+   "soul-cm-4": {
+    "encode": "soul-compress compress FILE -o ARCHIVE --method cm --level 4",
+    "decode": "soul-compress decompress ARCHIVE -o FILE"
+   },
+   "7z-ppmd": {
+    "encode": "7z a -m0=PPMd:o=8:mem=192m -mmt=off -mtm=off ARCHIVE FILE",
+    "decode": "7z x -so ARCHIVE"
+   },
+   "zpaq-m5": {
+    "encode": "zpaq a ARCHIVE FILE -m5 -t1",
+    "decode": "zpaq x ARCHIVE -t1"
+   }
+  }
+ },
+ "files": [
+  {
+   "file": "git-2.47.1.tar",
+   "kind": "source code tree",
+   "bytes": 48209920,
+   "sha256": "43977f697e482f202da100edba29a73d058fd9b016602325a3805b55caefce06",
+   "url": "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.47.1.tar.xz",
+   "download_bytes": 7654244,
+   "download_sha256": "f3d8f9bb23ae392374e91cd9d395970dabc5b9c5ee72f39884613cd84a6ed310",
+   "unpack": "xz"
+  },
+  {
+   "file": "yq_linux_amd64",
+   "kind": "x86-64 Linux program, Go",
+   "bytes": 10297496,
+   "sha256": "0c2b24e645b57d8e7c0566d18643a6d4f5580feeea3878127354a46f2a1e4598",
+   "url": "https://github.com/mikefarah/yq/releases/download/v4.44.6/yq_linux_amd64",
+   "download_bytes": 10297496,
+   "download_sha256": "0c2b24e645b57d8e7c0566d18643a6d4f5580feeea3878127354a46f2a1e4598",
+   "unpack": "none"
+  },
+  {
+   "file": "libonnxruntime.1.20.1.dylib",
+   "kind": "ARM64 macOS library, C++",
+   "bytes": 25477864,
+   "sha256": "530cdb5a0de774677d369a83ec8912b0242e9769acd12d34b61412ee6ae368ae",
+   "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-osx-arm64-1.20.1.tgz",
+   "download_bytes": 7878242,
+   "download_sha256": "b678fc3c2354c771fea4fba420edeccfba205140088334df801e7fc40e83a57a",
+   "unpack": "gzip:onnxruntime-osx-arm64-1.20.1/lib/libonnxruntime.1.20.1.dylib"
+  },
+  {
+   "file": "cmake.exe",
+   "kind": "x86-64 Windows program, C++",
+   "bytes": 12077008,
+   "sha256": "aac16a0aa6c28f03879d9b102a60a0463cb5a16eb05e4924d336d5ab95154fc8",
+   "url": "https://github.com/Kitware/CMake/releases/download/v3.31.2/cmake-3.31.2-windows-x86_64.zip",
+   "download_bytes": 46563542,
+   "download_sha256": "109c29a744d648863d3637b4963c90088045c8d92799c68c9b9d8713407776c8",
+   "unpack": "zip:cmake-3.31.2-windows-x86_64/bin/cmake.exe"
+  },
+  {
+   "file": "wabt-1.0.36.tar",
+   "kind": "several related x86-64 programs in one archive",
+   "bytes": 23367680,
+   "sha256": "d5ea9691b136a054619fefccfba89962c193f6103e5b13fd4c052e4b6b064ec3",
+   "url": "https://github.com/WebAssembly/wabt/releases/download/1.0.36/wabt-1.0.36-ubuntu-20.04.tar.gz",
+   "download_bytes": 4771968,
+   "download_sha256": "4aa0929db06c2376cc76f6d9e920dbde2ea6f1fd55bbaed6cd65167e9e39ecd3",
+   "unpack": "gzip"
+  },
+  {
+   "file": "ffmpeg-core.wasm",
+   "kind": "WebAssembly program",
+   "bytes": 32129114,
+   "sha256": "2390efa7fb66e7e42dbae15427571a5ffc96b829480904c30f471f0a78967f61",
+   "url": "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm",
+   "download_bytes": 32129114,
+   "download_sha256": "2390efa7fb66e7e42dbae15427571a5ffc96b829480904c30f471f0a78967f61",
+   "unpack": "none"
+  },
+  {
+   "file": "editor.main.js",
+   "kind": "minified JavaScript",
+   "bytes": 3766654,
+   "sha256": "90b588bc0b624e24052a576e1bcab2eaffec7bc666895188862eebd9c9745782",
+   "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js",
+   "download_bytes": 3766654,
+   "download_sha256": "90b588bc0b624e24052a576e1bcab2eaffec7bc666895188862eebd9c9745782",
+   "unpack": "none"
+  },
+  {
+   "file": "2015-01-01-15.json",
+   "kind": "event log, JSON lines",
+   "bytes": 26129991,
+   "sha256": "472b030e957bccc9f322e1191f0e877636fb2cf22decce39bfd9ee30b89e080f",
+   "url": "https://data.gharchive.org/2015-01-01-15.json.gz",
+   "download_bytes": 3844072,
+   "download_sha256": "dc50a9e7cf6fd56cfbb7fa11381a6bcf3657a1e279131b66888ebbfb58652e76",
+   "unpack": "gzip"
+  },
+  {
+   "file": "covid19-confirmed-us.csv",
+   "kind": "wide numeric table, CSV",
+   "bytes": 17801222,
+   "sha256": "e8fe5837b1a7ce09e6187ef778bf69fdcfa9fcd7015b1ba597f248b0736d8cf3",
+   "url": "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/4360e50239b4eb6b22f3a1759323748f36752177/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_US.csv",
+   "download_bytes": 17801222,
+   "download_sha256": "e8fe5837b1a7ce09e6187ef778bf69fdcfa9fcd7015b1ba597f248b0736d8cf3",
+   "unpack": "none"
+  },
+  {
+   "file": "HealthApp.log",
+   "kind": "phone application log",
+   "bytes": 23529930,
+   "sha256": "d9d76ad2fb8f34ebba9ceda27d4ec9577ad7d5a3ec711f3396680e41d3f0d29c",
+   "url": "https://zenodo.org/records/8196385/files/HealthApp.tar.gz",
+   "download_bytes": 2296618,
+   "download_sha256": "157f5ae299b2cc3ece65d61541ade6f5f4282d428bb0cddb50f6b466d3ee6ffd",
+   "unpack": "gzip:HealthApp.log"
+  },
+  {
+   "file": "osm-hour-070000.osc",
+   "kind": "map changes, XML",
+   "bytes": 29662261,
+   "sha256": "3d671fbff9704b9eadab7d68459ec17d3acf6e3308191380af413ed734821eb0",
+   "url": "https://planet.openstreetmap.org/replication/hour/000/070/000.osc.gz",
+   "download_bytes": 2708173,
+   "download_sha256": "be8cf51cc2bb822861526bbb0da0962dada81a940f25310bb6b6b3e5419eff36",
+   "unpack": "gzip"
+  },
+  {
+   "file": "world.sqlite3",
+   "kind": "SQLite database",
+   "bytes": 19685376,
+   "sha256": "7b9b12e5d005a59dcae94f933d1c192607b43101fcba717cb294ace12c79069c",
+   "url": "https://raw.githubusercontent.com/dr5hn/countries-states-cities-database/2e18b2e2773724395f1d2cead57aec05030a6f96/sqlite/world.sqlite3",
+   "download_bytes": 19685376,
+   "download_sha256": "7b9b12e5d005a59dcae94f933d1c192607b43101fcba717cb294ace12c79069c",
+   "unpack": "none"
+  },
+  {
+   "file": "emacs-devel-2020-10.mbox",
+   "kind": "mailbox",
+   "bytes": 11796919,
+   "sha256": "875ea385b6f49898cf4699f10d5b48bf3032e46d63218ace1d8df76a34d0a2df",
+   "url": "https://lists.gnu.org/archive/mbox/emacs-devel/2020-10",
+   "download_bytes": 11796919,
+   "download_sha256": "875ea385b6f49898cf4699f10d5b48bf3032e46d63218ace1d8df76a34d0a2df",
+   "unpack": "none"
+  },
+  {
+   "file": "globalvoices-ar.txt",
+   "kind": "Arabic news text",
+   "bytes": 15150908,
+   "sha256": "588021eda50736bc73d80f7c3c434f9080d8491107abcc828aede0ef76e4a2a4",
+   "url": "https://object.pouta.csc.fi/OPUS-GlobalVoices/v2018q4/mono/ar.txt.gz",
+   "download_bytes": 4635794,
+   "download_sha256": "288be9f80879497730ab28d37b36bf96d2678bacc10895327a53059ea9dc4163",
+   "unpack": "gzip"
+  },
+  {
+   "file": "i1040gi-2022.pdf",
+   "kind": "PDF document",
+   "bytes": 4277211,
+   "sha256": "fcd5f84c414ca4d9553779bb558172554299807b3fe2649825aa2c06723de4c9",
+   "url": "https://www.irs.gov/pub/irs-prior/i1040gi--2022.pdf",
+   "download_bytes": 4277211,
+   "download_sha256": "fcd5f84c414ca4d9553779bb558172554299807b3fe2649825aa2c06723de4c9",
+   "unpack": "none"
+  },
+  {
+   "file": "NotoSansCJKjp-Regular.otf",
+   "kind": "font",
+   "bytes": 16467736,
+   "sha256": "68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5",
+   "url": "https://github.com/notofonts/noto-cjk/raw/Sans2.004/Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf",
+   "download_bytes": 16467736,
+   "download_sha256": "68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5",
+   "unpack": "none"
+  },
+  {
+   "file": "saccharomyces-cerevisiae-R64.fa",
+   "kind": "yeast genome",
+   "bytes": 12360704,
+   "sha256": "35cc97fccb91762c7a1f0f71b4adb1037b143d48b63fbd3b3f8bad45e5afa44c",
+   "url": "https://ftp.ensembl.org/pub/release-110/fasta/saccharomyces_cerevisiae/dna/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz",
+   "download_bytes": 3784201,
+   "download_sha256": "a9953096d6a041a01a4cb5352b0232ee9373bf4c050fb23cb7ae673b2e1bb528",
+   "unpack": "gzip"
+  },
+  {
+   "file": "sub-01_T1w.nii",
+   "kind": "MRI volume",
+   "bytes": 11796832,
+   "sha256": "850813c7fc31722ebcc21d5a777116301523e49b72d5878d7086940d7f540483",
+   "url": "https://s3.amazonaws.com/openneuro.org/ds000001/sub-01/anat/sub-01_T1w.nii.gz",
+   "download_bytes": 5663237,
+   "download_sha256": "bdb7022ae229c5b8edd16425928c9243c562f84082b9b8e6f97cdba8b9354a98",
+   "unpack": "gzip"
+  },
+  {
+   "file": "N46E008.hgt",
+   "kind": "elevation grid",
+   "bytes": 25934402,
+   "sha256": "dc98088f2eb13b9713edff1d8f3f8e858b2f8f29d515b2d185ad1efcca72bd40",
+   "url": "https://elevation-tiles-prod.s3.amazonaws.com/skadi/N46/N46E008.hgt.gz",
+   "download_bytes": 17461331,
+   "download_sha256": "79b5b5e78f7e0edb7aca4e1f74f235c18ba6bd82557b92ab1ec42d8e37600c86",
+   "unpack": "gzip"
+  },
+  {
+   "file": "heic0515a.tif",
+   "kind": "space telescope photograph",
+   "bytes": 30692506,
+   "sha256": "8a4a08d56893e1a03339b2705dc41acb177693da75e21858800bdb584c5901c6",
+   "url": "https://esahubble.org/media/archives/images/original/heic0515a.tif",
+   "download_bytes": 30692506,
+   "download_sha256": "8a4a08d56893e1a03339b2705dc41acb177693da75e21858800bdb584c5901c6",
+   "unpack": "none"
+  },
+  {
+   "file": "armadillo.obj",
+   "kind": "3-D mesh, text",
+   "bytes": 4634780,
+   "sha256": "d2fd040334c12b16804fbcb9962391232cc24708244617f931baaa871210563e",
+   "url": "https://raw.githubusercontent.com/alecjacobson/common-3d-test-models/8a4f8642acaf43f9cd7b67858a1502e1055ef202/data/armadillo.obj",
+   "download_bytes": 4634780,
+   "download_sha256": "d2fd040334c12b16804fbcb9962391232cc24708244617f931baaa871210563e",
+   "unpack": "none"
+  },
+  {
+   "file": "bert-tiny.bin",
+   "kind": "weights of a neural network",
+   "bytes": 17756393,
+   "sha256": "dab2c2bddcfb48ea430ef63fd76d46d67d704487844d967256a50dd7d7fd0a66",
+   "url": "https://huggingface.co/prajjwal1/bert-tiny/resolve/6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837/pytorch_model.bin",
+   "download_bytes": 17756393,
+   "download_sha256": "dab2c2bddcfb48ea430ef63fd76d46d67d704487844d967256a50dd7d7fd0a66",
+   "unpack": "none"
+  },
+  {
+   "file": "alpine-minirootfs-3.21.0.tar",
+   "kind": "container image layer",
+   "bytes": 8130560,
+   "sha256": "d518df1fda359413a0bd3fad8144b3e922ea63cc86fefe6dfa8762cdc37965c4",
+   "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/releases/x86_64/alpine-minirootfs-3.21.0-x86_64.tar.gz",
+   "download_bytes": 3509360,
+   "download_sha256": "55ea3e5a7c2c35e6268c5dcbb8e45a9cd5b0e372e7b4e798499a526834f7ed90",
+   "unpack": "gzip"
+  },
+  {
+   "file": "smallFlows.pcap",
+   "kind": "network capture",
+   "bytes": 9444731,
+   "sha256": "77d06d3f33f1a95fb9f2610f20ead8ce978449077d6ba22d4945b85bd48f75d1",
+   "url": "https://s3.amazonaws.com/tcpreplay-pcap-files/smallFlows.pcap",
+   "download_bytes": 9444731,
+   "download_sha256": "77d06d3f33f1a95fb9f2610f20ead8ce978449077d6ba22d4945b85bd48f75d1",
+   "unpack": "none"
+  },
+  {
+   "file": "Piano.ff.C4.aiff",
+   "kind": "sound recording",
+   "bytes": 6353718,
+   "sha256": "92f65bcbfb326257869017ea88da346bda98285183f13a78394f5d1c83218e0f",
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Piano_Other/piano/Piano.ff.C4.aiff",
+   "download_bytes": 6353718,
+   "download_sha256": "92f65bcbfb326257869017ea88da346bda98285183f13a78394f5d1c83218e0f",
+   "unpack": "none"
+  },
+  {
+   "file": "sintel_trailer-480p.mp4",
+   "kind": "video, already compressed",
+   "bytes": 4372373,
+   "sha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254",
+   "url": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4",
+   "download_bytes": 4372373,
+   "download_sha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254",
+   "unpack": "none"
+  }
+ ]
+}

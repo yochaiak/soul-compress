@@ -1,0 +1,712 @@
+{
+ "version": 1,
+ "corpus": "SOUL Compress everyday files, 26 real files",
+ "manifest_sha256": "6f3caf7970bb1b03a3f0d20bd8d459cb809af7ebab7fb66fa96ddec8999825a2",
+ "started_utc": "2026-12-24T09:13:52+00:00",
+ "candidate": {
+  "source_commit": "de833ea340c65018de037515e4295de7017216ea",
+  "sha256": "23a15a497c3b95af0f34db6904d5663755cb907433669ef7be4393594715c746"
+ },
+ "host": {
+  "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 14,
+  "uptime_at_start": "11:13  up 1 day, 45 mins, 1 user, load averages: 15.88 28.61 58.26",
+  "power_at_start": "Now drawing from 'Battery Power'",
+  "uptime_at_end": "12:02  up 1 day,  1:34, 2 users, load averages: 9.66 11.70 16.98",
+  "power_at_end": "Now drawing from 'AC Power'"
+ },
+ "tools": {
+  "xz": "xz (XZ Utils) 5.8.4",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "brotli": "brotli 1.1.0",
+  "bzip2": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.",
+  "7z": "7-Zip [64] 17.05 : Copyright (c) 1999-2021 Igor Pavlov : 2017-08-28",
+  "zpaq": {
+   "version": "zpaq v7.15 journaling archiver, compiled Aug 17 2016",
+   "sha256": "9a5c86a496a7b428523454874446df4e615378b07b7cf81da96ef7bdeca485f0"
+  }
+ },
+ "threads": 1,
+ "repeats": 1,
+ "files": {
+  "git-2.47.1.tar": {
+   "bytes": 48209920,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 5596385,
+     "archive_sha256": "c35fdc28730734fe27c99675c92ec88e8a84cfd7fd72e3c00ed741f0494a8d13",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 98.7147,
+       "cpu_seconds": 97.06,
+       "peak_rss_bytes": 880508928,
+       "load_1m": 13.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 109.2125,
+       "cpu_seconds": 105.47,
+       "peak_rss_bytes": 928350208,
+       "load_1m": 13.4
+      }
+     ]
+    }
+   }
+  },
+  "yq_linux_amd64": {
+   "bytes": 10297496,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 2773523,
+     "archive_sha256": "f00ef18df8ef84c60a4c513614a064c3b3dcf1d8e92d792c65657ad5472a92a8",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 22.5801,
+       "cpu_seconds": 22.06,
+       "peak_rss_bytes": 289423360,
+       "load_1m": 13.6
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 24.0832,
+       "cpu_seconds": 23.54,
+       "peak_rss_bytes": 290242560,
+       "load_1m": 13.7
+      }
+     ]
+    }
+   }
+  },
+  "libonnxruntime.1.20.1.dylib": {
+   "bytes": 25477864,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 3893134,
+     "archive_sha256": "70ef32ea89699d9178a71a4d4a50b9e0324e400db9ca1abed47ddc86d16ae990",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 73.8923,
+       "cpu_seconds": 67.74,
+       "peak_rss_bytes": 483246080,
+       "load_1m": 19.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 72.0052,
+       "cpu_seconds": 69.41,
+       "peak_rss_bytes": 477396992,
+       "load_1m": 16.9
+      }
+     ]
+    }
+   }
+  },
+  "cmake.exe": {
+   "bytes": 12077008,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 3157367,
+     "archive_sha256": "5cc19409fb7ff6214bf5a1da40ace1d909d28b2ea9b87c62a3fa2dcbfdd79ab9",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 34.5686,
+       "cpu_seconds": 33.02,
+       "peak_rss_bytes": 283983872,
+       "load_1m": 18.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 42.1598,
+       "cpu_seconds": 36.26,
+       "peak_rss_bytes": 293715968,
+       "load_1m": 30.3
+      }
+     ]
+    }
+   }
+  },
+  "wabt-1.0.36.tar": {
+   "bytes": 23367680,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 1618089,
+     "archive_sha256": "29d015f4a82472f031f9e5d3b701b36d217b87168ab42d4ae4d06534848031d5",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 69.1251,
+       "cpu_seconds": 56.31,
+       "peak_rss_bytes": 475185152,
+       "load_1m": 43.7
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 62.9094,
+       "cpu_seconds": 56.65,
+       "peak_rss_bytes": 487964672,
+       "load_1m": 29.9
+      }
+     ]
+    }
+   }
+  },
+  "ffmpeg-core.wasm": {
+   "bytes": 32129114,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 6236906,
+     "archive_sha256": "db86bbedd25e9001434056277b76d9972be0a63ccda8cde8d6a5d7f96afd2d56",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 97.7563,
+       "cpu_seconds": 83.88,
+       "peak_rss_bytes": 492421120,
+       "load_1m": 35.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 87.8174,
+       "cpu_seconds": 79.08,
+       "peak_rss_bytes": 517439488,
+       "load_1m": 35.4
+      }
+     ]
+    }
+   }
+  },
+  "editor.main.js": {
+   "bytes": 3766654,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 553250,
+     "archive_sha256": "e96153432c4769080d67ebfa2b1de98bd5d304975752dfe653a32e1070366fe7",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 11.7895,
+       "cpu_seconds": 11.21,
+       "peak_rss_bytes": 135839744,
+       "load_1m": 33.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 14.6252,
+       "cpu_seconds": 13.23,
+       "peak_rss_bytes": 128172032,
+       "load_1m": 31.5
+      }
+     ]
+    }
+   }
+  },
+  "2015-01-01-15.json": {
+   "bytes": 26129991,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 1501254,
+     "archive_sha256": "02d0722fd17ed5fc1afad9ce95e316c43ab806bacae799c5440a48934a8ba79a",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 85.7453,
+       "cpu_seconds": 79.19,
+       "peak_rss_bytes": 460275712,
+       "load_1m": 34.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 101.6811,
+       "cpu_seconds": 85.59,
+       "peak_rss_bytes": 452837376,
+       "load_1m": 36.5
+      }
+     ]
+    }
+   }
+  },
+  "covid19-confirmed-us.csv": {
+   "bytes": 17801222,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 2060593,
+     "archive_sha256": "6d07bff0dcb49c955101c0476d80aeceb368642ee70cea460892e09f00ff0730",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 82.5956,
+       "cpu_seconds": 70.75,
+       "peak_rss_bytes": 367738880,
+       "load_1m": 28.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 79.9552,
+       "cpu_seconds": 74.89,
+       "peak_rss_bytes": 374734848,
+       "load_1m": 23.4
+      }
+     ]
+    }
+   }
+  },
+  "HealthApp.log": {
+   "bytes": 23529930,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 799227,
+     "archive_sha256": "e6b80b1c58c555b6b3c4e4f528d2d1dc27d77fe90062b09c0c023d9d8dfadc86",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 75.6237,
+       "cpu_seconds": 70.6,
+       "peak_rss_bytes": 445808640,
+       "load_1m": 17.3
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 78.3073,
+       "cpu_seconds": 69.8,
+       "peak_rss_bytes": 423936000,
+       "load_1m": 34.1
+      }
+     ]
+    }
+   }
+  },
+  "osm-hour-070000.osc": {
+   "bytes": 29662261,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 932006,
+     "archive_sha256": "59a7c8bc2672ed765f4b6a1ad7276acc9c1909c50d08819d236c1f1a633ab1e0",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 94.8549,
+       "cpu_seconds": 90.68,
+       "peak_rss_bytes": 431620096,
+       "load_1m": 16.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 67.8893,
+       "cpu_seconds": 66.7,
+       "peak_rss_bytes": 440057856,
+       "load_1m": 12.5
+      }
+     ]
+    }
+   }
+  },
+  "world.sqlite3": {
+   "bytes": 19685376,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 3090474,
+     "archive_sha256": "3940a7cd1d0df2929e888a36bb56f36fd53faad3e2659ede24d5b27b80ad0a58",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 54.6676,
+       "cpu_seconds": 53.49,
+       "peak_rss_bytes": 478756864,
+       "load_1m": 11.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 54.7,
+       "cpu_seconds": 52.96,
+       "peak_rss_bytes": 493191168,
+       "load_1m": 13.5
+      }
+     ]
+    }
+   }
+  },
+  "emacs-devel-2020-10.mbox": {
+   "bytes": 11796919,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 2682230,
+     "archive_sha256": "f66ccca6bf8e7d5365bb6293dcc425cd57dd9e7d37a802ce749f2b3610aebdeb",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 44.2759,
+       "cpu_seconds": 41.36,
+       "peak_rss_bytes": 283213824,
+       "load_1m": 25.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 42.4274,
+       "cpu_seconds": 38.29,
+       "peak_rss_bytes": 270712832,
+       "load_1m": 46.3
+      }
+     ]
+    }
+   }
+  },
+  "globalvoices-ar.txt": {
+   "bytes": 15150908,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 2586052,
+     "archive_sha256": "9df9606e2a2ffc18bd0dd5c95530cf46a04437b1b5c98c6ffdbe9e6813330414",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 60.943,
+       "cpu_seconds": 55.86,
+       "peak_rss_bytes": 311230464,
+       "load_1m": 35.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 58.0896,
+       "cpu_seconds": 54.94,
+       "peak_rss_bytes": 294174720,
+       "load_1m": 23.2
+      }
+     ]
+    }
+   }
+  },
+  "i1040gi-2022.pdf": {
+   "bytes": 4277211,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 3710392,
+     "archive_sha256": "a8a72aafe029aed0ee8b53a90a60bcf0626349b6e7e0bbec691ee935c5b6b24c",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 20.0302,
+       "cpu_seconds": 19.5,
+       "peak_rss_bytes": 185876480,
+       "load_1m": 21.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 22.0465,
+       "cpu_seconds": 21.61,
+       "peak_rss_bytes": 184827904,
+       "load_1m": 19.7
+      }
+     ]
+    }
+   }
+  },
+  "NotoSansCJKjp-Regular.otf": {
+   "bytes": 16467736,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 10207951,
+     "archive_sha256": "3a80b580813b83558d191ddbdce5a410b7ef2cb5b5f54de34e8072613be73f55",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 73.2627,
+       "cpu_seconds": 72.39,
+       "peak_rss_bytes": 292175872,
+       "load_1m": 13.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 71.8974,
+       "cpu_seconds": 70.54,
+       "peak_rss_bytes": 302530560,
+       "load_1m": 13.8
+      }
+     ]
+    }
+   }
+  },
+  "saccharomyces-cerevisiae-R64.fa": {
+   "bytes": 12360704,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 2945530,
+     "archive_sha256": "b7f6e18735942c922f576312f7ccae1485d75870738957c91ae2756315744675",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 53.029,
+       "cpu_seconds": 51.93,
+       "peak_rss_bytes": 224526336,
+       "load_1m": 13.0
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 49.0905,
+       "cpu_seconds": 48.5,
+       "peak_rss_bytes": 223395840,
+       "load_1m": 11.9
+      }
+     ]
+    }
+   }
+  },
+  "sub-01_T1w.nii": {
+   "bytes": 11796832,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 3794688,
+     "archive_sha256": "d3b554f04a81b09690d824218f7f2fa14c03c7ac678b6e56494c8ae1b1e1d23a",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 36.8379,
+       "cpu_seconds": 36.38,
+       "peak_rss_bytes": 240812032,
+       "load_1m": 10.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 26.9101,
+       "cpu_seconds": 26.75,
+       "peak_rss_bytes": 234897408,
+       "load_1m": 10.9
+      }
+     ]
+    }
+   }
+  },
+  "N46E008.hgt": {
+   "bytes": 25934402,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 6954911,
+     "archive_sha256": "39fb1d5c5c507b5c300a4cc9000bae1a33d3369a1ac4b41cebfbb57c552a39a7",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 95.1335,
+       "cpu_seconds": 92.5,
+       "peak_rss_bytes": 414269440,
+       "load_1m": 12.5
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 77.6014,
+       "cpu_seconds": 76.67,
+       "peak_rss_bytes": 396197888,
+       "load_1m": 14.3
+      }
+     ]
+    }
+   }
+  },
+  "heic0515a.tif": {
+   "bytes": 30692506,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 28794520,
+     "archive_sha256": "8bd30f1a90f4f94f575e5c8aa51631372c1160b3d1cd720a88b1707ccec92094",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 112.3653,
+       "cpu_seconds": 111.11,
+       "peak_rss_bytes": 488505344,
+       "load_1m": 12.4
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 135.1294,
+       "cpu_seconds": 131.11,
+       "peak_rss_bytes": 492503040,
+       "load_1m": 13.5
+      }
+     ]
+    }
+   }
+  },
+  "armadillo.obj": {
+   "bytes": 4634780,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 1096455,
+     "archive_sha256": "d5976cab6ca04ebd785a38bbc5de81eefac6aea026921fc6aefcc3fe5e4510e8",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 19.4772,
+       "cpu_seconds": 18.46,
+       "peak_rss_bytes": 164249600,
+       "load_1m": 17.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 15.6277,
+       "cpu_seconds": 15.34,
+       "peak_rss_bytes": 159793152,
+       "load_1m": 15.8
+      }
+     ]
+    }
+   }
+  },
+  "bert-tiny.bin": {
+   "bytes": 17756393,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 14735817,
+     "archive_sha256": "730b0128e13a4450019fcfd6b4999e427ac4e7cce2db4a509bf4a9b0c39aa628",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 64.4331,
+       "cpu_seconds": 62.62,
+       "peak_rss_bytes": 453361664,
+       "load_1m": 12.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 60.8283,
+       "cpu_seconds": 60.14,
+       "peak_rss_bytes": 456753152,
+       "load_1m": 11.1
+      }
+     ]
+    }
+   }
+  },
+  "alpine-minirootfs-3.21.0.tar": {
+   "bytes": 8130560,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 2483214,
+     "archive_sha256": "b0a7e2753a3181a78e34360404405ee8efc5fba4c59ef877795eeac888561d6d",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 19.5199,
+       "cpu_seconds": 19.34,
+       "peak_rss_bytes": 199966720,
+       "load_1m": 10.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 20.2304,
+       "cpu_seconds": 20.13,
+       "peak_rss_bytes": 193691648,
+       "load_1m": 10.3
+      }
+     ]
+    }
+   }
+  },
+  "smallFlows.pcap": {
+   "bytes": 9444731,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 4671987,
+     "archive_sha256": "bcab5c4c82c710a944549307cb33238abd7304a7eeb8b52bfa73afd1a86dde84",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 26.7552,
+       "cpu_seconds": 26.57,
+       "peak_rss_bytes": 290897920,
+       "load_1m": 9.8
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 29.5835,
+       "cpu_seconds": 29.26,
+       "peak_rss_bytes": 283934720,
+       "load_1m": 9.9
+      }
+     ]
+    }
+   }
+  },
+  "Piano.ff.C4.aiff": {
+   "bytes": 6353718,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 1030293,
+     "archive_sha256": "b30306453792fe29772edf8aa205fc3e8d5358b19bf744eb763256dd74893c17",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 15.3999,
+       "cpu_seconds": 15.36,
+       "peak_rss_bytes": 190709760,
+       "load_1m": 10.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 16.661,
+       "cpu_seconds": 16.57,
+       "peak_rss_bytes": 186040320,
+       "load_1m": 10.0
+      }
+     ]
+    }
+   }
+  },
+  "sintel_trailer-480p.mp4": {
+   "bytes": 4372373,
+   "methods": {
+    "zpaq-m5": {
+     "archive_bytes": 4314347,
+     "archive_sha256": "85e60fe4721ea9b9770e7c009674e71757b6204dde4dd9d5d75226af2b23798b",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 15.4597,
+       "cpu_seconds": 15.36,
+       "peak_rss_bytes": 188170240,
+       "load_1m": 9.9
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 14.5029,
+       "cpu_seconds": 14.42,
+       "peak_rss_bytes": 187645952,
+       "load_1m": 9.7
+      }
+     ]
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-24T10:02:07+00:00"
+}

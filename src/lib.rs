@@ -3,13 +3,17 @@
 //! Version 1 ([`compress`]) stores exact Scope observations or literal blocks
 //! and holds at most one block with its packed observations. Version 2
 //! ([`cm::compress`]) codes every byte with an online-learned context-mixing
-//! model and holds that model plus two frames. [`decode`], [`decompress`] and
-//! [`verify`] read both. File hosts should publish restored output only after
-//! decompression returns success.
+//! model and holds that model plus two frames. Version 3 ([`fast::compress`])
+//! does the same with a model for vector instructions, which is many times
+//! faster, and with independent frames for several threads. [`decode`],
+//! [`decompress`] and [`verify`] read all of them. File hosts should publish
+//! restored output only after decompression returns success.
 
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 pub mod cm;
+pub mod fast;
+mod records;
 mod scope;
 
 use crc32fast::Hasher;
@@ -33,20 +37,27 @@ pub struct Stats {
     pub scope_blocks: u64,
 }
 
-/// Complete accounting for a validated archive of either version.
+/// Complete accounting for a validated archive of any version.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Report {
     V1(Stats),
     V2(cm::Stats),
+    V3(fast::Stats),
 }
 
 impl From<Report> for Stats {
-    /// Version 2 frames kept as raw bytes count as literal blocks. Its coded
-    /// frames have no version 1 counterpart and appear only in [`cm::Stats`].
+    /// Frames kept as raw bytes count as literal blocks. Coded frames have no
+    /// version 1 counterpart and appear only in the version's own statistics.
     fn from(report: Report) -> Self {
         match report {
             Report::V1(stats) => stats,
             Report::V2(stats) => Stats {
+                original_bytes: stats.original_bytes,
+                archive_bytes: stats.archive_bytes,
+                literal_blocks: stats.stored_frames,
+                scope_blocks: 0,
+            },
+            Report::V3(stats) => Stats {
                 original_bytes: stats.original_bytes,
                 archive_bytes: stats.archive_bytes,
                 literal_blocks: stats.stored_frames,
@@ -97,7 +108,7 @@ pub fn compress(mut input: impl Read, mut output: impl Write) -> io::Result<Stat
     Ok(stats)
 }
 
-/// Reconstruct an archive of either version while enforcing the caller's total output limit.
+/// Reconstruct an archive of any version while enforcing the caller's total output limit.
 ///
 /// This writes blocks after checking each block's checksum. An error may
 /// leave previously decoded blocks in the output. Hosts publishing a file
@@ -111,16 +122,24 @@ pub fn decompress(
 }
 
 /// Like [`decompress`], but report the accounting native to the archive's version.
-pub fn decode(
+pub fn decode(input: impl Read, output: impl Write, max_output_bytes: u64) -> io::Result<Report> {
+    decode_with_threads(input, output, max_output_bytes, 1)
+}
+
+/// Like [`decode`], but work on as many frames of a version 3 archive at once.
+/// Every thread holds a model and up to three frames.
+pub fn decode_with_threads(
     mut input: impl Read,
     output: impl Write,
     max_output_bytes: u64,
+    threads: usize,
 ) -> io::Result<Report> {
     let mut header = [0; MAGIC.len()];
     input.read_exact(&mut header)?;
     match &header {
         MAGIC => decompress_v1(input, output, max_output_bytes).map(Report::V1),
         cm::MAGIC => cm::decompress(input, output, max_output_bytes).map(Report::V2),
+        fast::MAGIC => fast::decompress(input, output, max_output_bytes, threads).map(Report::V3),
         _ => Err(invalid("unsupported archive signature or version")),
     }
 }

@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "corpus": "The 26 everyday files joined into one",
+ "manifest_sha256": "7efc40c4d0a7c4ccc24e66ce9ed549f21df10e9af2798d87d1d449b994e4f900",
+ "started_utc": "2026-12-24T11:29:02+00:00",
+ "candidate": {
+  "source_commit": "de833ea340c65018de037515e4295de7017216ea",
+  "sha256": "23a15a497c3b95af0f34db6904d5663755cb907433669ef7be4393594715c746"
+ },
+ "host": {
+  "system": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "Apple M4 Pro",
+  "logical_cpus": 14,
+  "uptime_at_start": "13:29  up 1 day,  3:01, 2 users, load averages: 46.81 41.54 30.81",
+  "power_at_start": "Now drawing from 'AC Power'",
+  "uptime_at_end": "13:30  up 1 day,  3:02, 2 users, load averages: 105.75 62.64 40.21",
+  "power_at_end": "Now drawing from 'AC Power'"
+ },
+ "tools": {
+  "xz": "xz (XZ Utils) 5.8.4",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "brotli": "brotli 1.1.0",
+  "bzip2": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.",
+  "7z": "7-Zip [64] 17.05 : Copyright (c) 1999-2021 Igor Pavlov : 2017-08-28"
+ },
+ "threads": 14,
+ "repeats": 2,
+ "files": {
+  "everyday-26-files": {
+   "bytes": 451304289,
+   "methods": {
+    "soul-fast-1": {
+     "archive_bytes": 124815767,
+     "archive_sha256": "4e9a4c9ea69c85d5e95447d32b03319c7e9614a050f1b936295605acdc8bfa90",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 7.1814,
+       "cpu_seconds": 72.55,
+       "peak_rss_bytes": 700235776,
+       "load_1m": 49.0
+      },
+      {
+       "wall_seconds": 7.1722,
+       "cpu_seconds": 74.54,
+       "peak_rss_bytes": 770785280,
+       "load_1m": 82.1
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 8.1962,
+       "cpu_seconds": 80.44,
+       "peak_rss_bytes": 417300480,
+       "load_1m": 54.4
+      },
+      {
+       "wall_seconds": 8.3309,
+       "cpu_seconds": 82.43,
+       "peak_rss_bytes": 422199296,
+       "load_1m": 84.9
+      }
+     ]
+    },
+    "soul-fast-2": {
+     "archive_bytes": 121370408,
+     "archive_sha256": "88a208e87f770f20622579739964dc3435a580a0e5fc30024a5eadd4fca303a1",
+     "exact": true,
+     "encode": [
+      {
+       "wall_seconds": 18.5754,
+       "cpu_seconds": 185.26,
+       "peak_rss_bytes": 1192148992,
+       "load_1m": 70.9
+      },
+      {
+       "wall_seconds": 16.6089,
+       "cpu_seconds": 163.62,
+       "peak_rss_bytes": 1258520576,
+       "load_1m": 92.2
+      }
+     ],
+     "decode": [
+      {
+       "wall_seconds": 17.5779,
+       "cpu_seconds": 174.94,
+       "peak_rss_bytes": 998506496,
+       "load_1m": 76.8
+      },
+      {
+       "wall_seconds": 17.5153,
+       "cpu_seconds": 176.39,
+       "peak_rss_bytes": 999014400,
+       "load_1m": 105.8
+      }
+     ]
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-24T11:30:44+00:00"
+}
